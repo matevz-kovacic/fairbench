@@ -1,0 +1,950 @@
+{
+  "schema": 1,
+  "documents": {
+    "main": {
+      "path": "paper/build/manuscript.tex",
+      "inventory": {
+        "sha256": "d1e0529c4aa3429ca045d286d2c055d9c69a871b50d4f6557ace40b915c62a3f",
+        "labels": [
+          "fig:protocol",
+          "fig:main",
+          "sec:publication-support",
+          "tab:publication-support",
+          "tab:reassessment-accuracy",
+          "eq:fairbench",
+          "sec:cohort",
+          "tab:cohort"
+        ],
+        "inputs": [
+          "../results-work/removal-values.tex",
+          "../results-work/layer2-values.tex",
+          "../results-work/table-publication-support.tex",
+          "../results-work/table-reassessment-included.tex",
+          "../results-work/table-cohort.tex",
+          "../results-work/table-removal.tex"
+        ],
+        "figures": [
+          "figure-protocol-schematic.pdf",
+          "figure-main-results.pdf",
+          "figure-time-accuracy.pdf"
+        ],
+        "headings": [
+          "Results",
+          "Later knowledge-database releases raise causal-gene ranking accuracy",
+          "Knowledge-database updates change both candidate availability and ranking",
+          "Knowledge accumulation includes findings from benchmark publications",
+          "The system authors' published benchmarks change with the knowledge-database release",
+          "Discussion",
+          "Online Methods",
+          "The Fairbench protocol",
+          "Controlled comparison of dated knowledge resources",
+          "Identifying database findings linked to the tested patients",
+          "Checking how those findings enter scoring",
+          "Accounting for accuracy in the identified patient groups",
+          "Removing sole-source associations at the final knowledge-database release",
+          "Baseline annotation status and between-system comparisons",
+          "Reassessment of published benchmarks",
+          "Accuracy measures and statistical analysis",
+          "Patient cohort for the main experiment",
+          "Knowledge resources and snapshot selection",
+          "Established-association sensitivity",
+          "Use of large language models",
+          "Data availability",
+          "Code availability",
+          "Funding",
+          "Author contributions",
+          "Ethics",
+          "Competing interests",
+          "Extended Data"
+        ]
+      }
+    },
+    "supplement": {
+      "path": "paper/results-work/supplementary.tex",
+      "inventory": {
+        "sha256": "830ece62165c6864a0ee97eb27475ad63f0dc95b0f369f0aaf9e982522e6d3f9",
+        "labels": [
+          "fig:all-pairs",
+          "fig:time-supporting",
+          "fig:reassessments-supporting",
+          "tab:resource-scope",
+          "tab:endpoint-sensitivity",
+          "tab:presence-contributions",
+          "tab:baseline-status",
+          "tab:baseline-accuracy",
+          "tab:between-systems",
+          "tab:recency",
+          "tab:representation",
+          "tab:balanced",
+          "tab:donor-sensitivity",
+          "tab:february-step",
+          "tab:established-basis",
+          "tab:publication-support-endpoint",
+          "tab:publication-support-complement",
+          "tab:removal-directions"
+        ],
+        "inputs": [
+          "provenance-endpoint-values.tex",
+          "removal-values.tex",
+          "layer2-values.tex",
+          "table-review-endpoint.tex",
+          "table-review-candidate-presence.tex",
+          "table-baseline-status.tex",
+          "table-baseline-accuracy.tex",
+          "table-between-systems.tex",
+          "table-review-recency.tex",
+          "table-review-representation.tex",
+          "table-review-balanced.tex",
+          "table-review-donor-sensitivity.tex",
+          "table-february-step.tex",
+          "table-review-established-basis.tex",
+          "table-provenance-endpoint.tex",
+          "table-publication-support-complement.tex",
+          "table-removal-directions.tex"
+        ],
+        "figures": [
+          "figure-S2-all-snapshot-pairs.pdf",
+          "figure-S3-supporting-trajectories.pdf",
+          "figure-reassessments-included.pdf"
+        ],
+        "headings": [
+          "Supporting figures and tables",
+          "Supplementary Notes",
+          "Scope of historical knowledge-database comparisons",
+          "Published-benchmark reconstruction",
+          "Clinical applicability and historical interpretation",
+          "Supplementary Methods",
+          "Patient sources, inputs and eligibility",
+          "Patient dates and baseline selection",
+          "Implementations and reproducible execution",
+          "Knowledge-database conversion and temporal scope",
+          "Accuracy, decomposition and uncertainty",
+          "Supporting analyses of temporal comparisons",
+          "Release dependence and cohort concentration",
+          "Candidate presence and ranking changes",
+          "Baseline annotation status",
+          "Between-system comparisons on the identical patients",
+          "Recent baseline releases",
+          "Recorded phenotype compatibility",
+          "Condition concentration and patient identity",
+          "Observed release transitions",
+          "Established associations and dating evidence",
+          "Publication sources and native scoring",
+          "How the four-system publication-support table was calculated",
+          "How much final accuracy occurs in each publication-support group",
+          "Native phenotype scoring and full-output checks",
+          "Example: a patient-linked association in LIRICAL scoring",
+          "NF1 and the Exomiser release components",
+          "Source removal: the exact rule and what it changed",
+          "Locating the supporting records"
+        ]
+      }
+    }
+  },
+  "commands": {
+    "package": {
+      "shell": "bash code/release_tools/review.sh check",
+      "implementation": [
+        "code/release_tools/control.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "prepare": {
+      "shell": "bash code/release_tools/review.sh download",
+      "implementation": [
+        "code/common/data/__init__.py",
+        "code/patients/catalogue.py",
+        "code/patients/temporal_policy.py",
+        "code/release_tools/acquire_dates.py",
+        "code/common/data/profile.yaml"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "exomiser": {
+      "shell": "bash code/release_tools/review.sh run exomiser",
+      "implementation": [
+        "code/exomiser/measurement/__init__.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "lirical": {
+      "shell": "bash code/release_tools/review.sh run lirical",
+      "implementation": [
+        "code/lirical/measurement/__init__.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "phrank": {
+      "shell": "bash code/release_tools/review.sh run phrank",
+      "implementation": [
+        "code/phrank/measurement/__init__.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "phen2disease": {
+      "shell": "bash code/release_tools/review.sh run phen2disease",
+      "implementation": [
+        "code/phen2disease/measurement/__init__.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "reassessment-exomiser": {
+      "shell": "bash code/release_tools/review.sh run reassessment-exomiser",
+      "implementation": [
+        "code/original_benchmarks/exomiser/__main__.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "reassessment-lirical": {
+      "shell": "bash code/release_tools/review.sh run reassessment-lirical",
+      "implementation": [
+        "code/original_benchmarks/lirical/__main__.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "reassessment-phen2disease": {
+      "shell": "bash code/release_tools/review.sh run reassessment-phen2disease",
+      "implementation": [
+        "code/original_benchmarks/phen2disease/__main__.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "phen2gene-check": {
+      "shell": "bash code/release_tools/review.sh run reassessment-phen2gene",
+      "implementation": [
+        "code/original_benchmarks/phen2gene/__main__.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "analyze-main": {
+      "shell": "bash code/release_tools/review.sh analyze-main",
+      "implementation": [
+        "code/analysis/fresh_analysis.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "verify-main": {
+      "shell": "bash code/release_tools/review.sh verify-main",
+      "implementation": [
+        "code/analysis/fresh_analysis.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "analyze": {
+      "shell": "bash code/release_tools/review.sh analyze",
+      "implementation": [
+        "code/analysis/fresh_analysis.py",
+        "code/analysis/fresh_supplement.py",
+        "code/analysis/fresh_nf1.py",
+        "code/analysis/fresh_established.py",
+        "code/analysis/fresh_reassessments.py",
+        "code/analysis/fresh_displays.py",
+        "code/analysis/fresh_review.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "verify": {
+      "shell": "bash code/release_tools/review.sh verify",
+      "implementation": [
+        "code/release_tools/claim_coverage.py",
+        "code/analysis/fresh_analysis.py",
+        "code/analysis/fresh_supplement.py",
+        "code/analysis/fresh_established.py",
+        "code/analysis/fresh_reassessments.py",
+        "code/analysis/fresh_displays.py",
+        "code/source_proof/proof_verify.py",
+        "code/analysis/fresh_conversions.py",
+        "code/analysis/fresh_review.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "proof": {
+      "shell": "bash code/release_tools/review.sh proof",
+      "implementation": [
+        "code/source_proof/proof_profiles.py",
+        "code/source_proof/proof_verify.py",
+        "code/analysis/lirical_components.py",
+        "code/analysis/exomiser_components.py",
+        "code/analysis/proof_stats.py",
+        "code/source_proof/capture_entry.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "conversion": {
+      "shell": "bash code/release_tools/review.sh verify conversions",
+      "implementation": [
+        "code/analysis/fresh_conversions.py",
+        "code/exomiser/dataset_inspection/__init__.py",
+        "code/lirical/dataset_inspection/__init__.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Dispatch and relevant software regression tests are checked separately from scientific execution. A complete clean-server run is still required; command coverage alone does not certify its results."
+    },
+    "removal-experiment": {
+      "shell": "bash ../layers/phrank-removal-20261119-r1/removal/run-removal.sh check | acquire | run | verify | tables",
+      "implementation": [],
+      "fresh_dispatch": "tested",
+      "limitation": "A separate sealed layer outside this source tree. Its files are verified against the layer's own manifest and its execution against the finished main experiment (REPRODUCE.md, section 3)."
+    },
+    "removal-displays": {
+      "shell": "python3 -I ../layers/layer2-analyses-20261123-r1/layer2/removal_displays.py EXECUTION OUTPUT",
+      "implementation": [],
+      "fresh_dispatch": "tested",
+      "limitation": "Copies values from the verified outputs of the removal experiment; computes nothing except table margins."
+    },
+    "follow-up-analyses": {
+      "shell": "bash ../layers/layer2-analyses-20261123-r1/layer2/run-layer2.sh analysis_c.py | analysis_e.py | analysis_d.py, each again with --verify",
+      "implementation": [],
+      "fresh_dispatch": "tested",
+      "limitation": "Reads the saved outputs of the main experiment and of the removal experiment and public original files; executes no system (REPRODUCE.md, section 4)."
+    },
+    "follow-up-displays": {
+      "shell": "python3 -I ../layers/layer2-analyses-20261123-r1/layer2/layer2_displays.py OUTPUT DISPLAYS",
+      "implementation": [],
+      "fresh_dispatch": "tested",
+      "limitation": "Copies values from the verified outputs of the follow-up analyses; computes nothing except table totals."
+    },
+    "paper-figures": {
+      "shell": "python -B ../paper/draw_figures.py paper/results-work TABLES OUTPUT, in the analysis image (REPRODUCE.md, section 6)",
+      "implementation": [
+        "paper/results-work/figures.py"
+      ],
+      "fresh_dispatch": "tested",
+      "limitation": "Draws from the figure source tables that the analyze stage wrote and computes no estimate. The drawn files are compared with the figure files of the manuscript; the record is release/figure-check.json at the root of the repository."
+    }
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "summary": "Catalogue, corrected eligibility and system/shared cohorts",
+      "kind": "empirical",
+      "commands": [
+        "prepare",
+        "exomiser",
+        "lirical",
+        "phrank",
+        "phen2disease",
+        "analyze-main",
+        "verify-main"
+      ],
+      "verification": "Account for every source record; validate dated baselines and strict-before rule; join retained patients; reconcile exclusions and full schedules.",
+      "labels": [
+        "main:tab:cohort",
+        "main:sec:cohort"
+      ],
+      "assets": [
+        "main:../results-work/table-cohort.tex"
+      ],
+      "locations": "Results, opening paragraph; Online Methods, 'Patient cohort for the main experiment' (cohort table); Supplementary Methods, 'Patient sources, inputs and eligibility' and 'Patient dates and baseline selection'"
+    },
+    {
+      "id": "C02",
+      "summary": "Main Top-1/3/10 temporal contrasts and publication-cluster intervals",
+      "kind": "empirical",
+      "commands": [
+        "exomiser",
+        "lirical",
+        "phrank",
+        "phen2disease",
+        "analyze-main",
+        "verify-main",
+        "paper-figures"
+      ],
+      "verification": "Recompute fractional credits from integer higher/tie counts; preserve failed cells as null; pair same patients; reproduce all uncertainty draws and denominators.",
+      "labels": [
+        "main:fig:main"
+      ],
+      "assets": [
+        "main:figure-main-results.pdf"
+      ],
+      "locations": "Abstract; Introduction, summary of the experiments; Results, 'Later knowledge-database releases raise causal-gene ranking accuracy' (main results figure, rows of all eligible cases); Discussion, first paragraph"
+    },
+    {
+      "id": "C03",
+      "summary": "Identical-patient comparison across four systems",
+      "kind": "empirical",
+      "commands": [
+        "analyze-main",
+        "verify-main",
+        "paper-figures"
+      ],
+      "verification": "Intersect corrected patient sets independently and recompute paired Top-1/3/10 estimates and intervals.",
+      "labels": [
+        "main:fig:main"
+      ],
+      "assets": [
+        "main:figure-main-results.pdf"
+      ],
+      "locations": "Results, opening paragraph and 'Later knowledge-database releases raise causal-gene ranking accuracy' (main results figure, shared-cohort rows); Discussion, first paragraph"
+    },
+    {
+      "id": "C04",
+      "summary": "Illustrative trajectories and publication/gene concentration",
+      "kind": "empirical",
+      "commands": [
+        "analyze",
+        "verify",
+        "paper-figures"
+      ],
+      "verification": "Reconstruct declared fixed figure groups; reproduce every plotted point, denominator and NF1/ANKRD11/publication concentration count.",
+      "labels": [
+        "supplement:fig:time-supporting"
+      ],
+      "assets": [
+        "main:figure-time-accuracy.pdf",
+        "supplement:figure-S3-supporting-trajectories.pdf"
+      ],
+      "locations": "Results, 'Later knowledge-database releases raise causal-gene ranking accuracy' (third paragraph); Extended Data Fig. 1; supplement, 'Supporting figures and tables'"
+    },
+    {
+      "id": "C05",
+      "summary": "All observed snapshot comparisons",
+      "kind": "empirical",
+      "commands": [
+        "analyze",
+        "verify",
+        "paper-figures"
+      ],
+      "verification": "Every nonbaseline native cell has its own patient's verified baseline; no zero imputation for unevaluated releases.",
+      "labels": [
+        "supplement:fig:all-pairs"
+      ],
+      "assets": [
+        "supplement:figure-S2-all-snapshot-pairs.pdf"
+      ],
+      "locations": ""
+    },
+    {
+      "id": "C06",
+      "summary": "January fixed cohorts and endpoint dependence",
+      "kind": "empirical",
+      "commands": [
+        "analyze",
+        "verify"
+      ],
+      "verification": "Distinguish baseline-before-January cohort from observed-at-January cohort; recompute January/February/final contrasts and intervals.",
+      "labels": [
+        "supplement:tab:endpoint-sensitivity"
+      ],
+      "assets": [
+        "supplement:table-review-endpoint.tex"
+      ],
+      "locations": ""
+    },
+    {
+      "id": "C07",
+      "summary": "Candidate availability and ranking decomposition",
+      "kind": "empirical",
+      "commands": [
+        "analyze-main",
+        "verify-main"
+      ],
+      "verification": "Partition present/absent states from actual native outcomes; group contributions sum to total change before rounding.",
+      "labels": [
+        "supplement:tab:presence-contributions"
+      ],
+      "assets": [
+        "supplement:table-review-candidate-presence.tex"
+      ],
+      "locations": ""
+    },
+    {
+      "id": "C08",
+      "summary": "30/90/180-day baseline sensitivity and elapsed-time summaries",
+      "kind": "empirical",
+      "commands": [
+        "analyze-main",
+        "verify-main"
+      ],
+      "verification": "Derive elapsed days from admissible source dates and resource starts; uncertainty bounds must preserve subset eligibility.",
+      "labels": [
+        "supplement:tab:recency"
+      ],
+      "assets": [
+        "supplement:table-review-recency.tex"
+      ],
+      "locations": ""
+    },
+    {
+      "id": "C09",
+      "summary": "Missing/mapped phenotype sensitivity",
+      "kind": "empirical",
+      "commands": [
+        "analyze-main",
+        "verify-main"
+      ],
+      "verification": "Use recorded patient-to-native term mappings at both endpoints; lack of a diagnostic field is not absence of missing terms.",
+      "labels": [
+        "supplement:tab:representation"
+      ],
+      "assets": [
+        "supplement:table-review-representation.tex"
+      ],
+      "locations": ""
+    },
+    {
+      "id": "C10",
+      "summary": "Equal gene/publication/disease weighting",
+      "kind": "empirical",
+      "commands": [
+        "analyze-main",
+        "verify-main"
+      ],
+      "verification": "Average patient credits within each declared unit before averaging units; reproduce concentration statistics.",
+      "labels": [
+        "supplement:tab:balanced"
+      ],
+      "assets": [
+        "supplement:table-review-balanced.tex"
+      ],
+      "locations": ""
+    },
+    {
+      "id": "C11",
+      "summary": "Identity-screen candidates and exclusion sensitivity",
+      "kind": "empirical",
+      "commands": [
+        "prepare",
+        "analyze",
+        "verify"
+      ],
+      "verification": "Rebuild cross-publication phenotype/genotype screen and retain finite source-evidence adjudications; recalculate exclusion sensitivity. Similarity alone does not prove duplicates.",
+      "labels": [],
+      "assets": [],
+      "locations": "Supplement: Condition concentration and patient identity (17 flagged records)"
+    },
+    {
+      "id": "C12",
+      "summary": "Genomic backgrounds and donor-cluster sensitivity",
+      "kind": "empirical",
+      "commands": [
+        "prepare",
+        "analyze",
+        "verify"
+      ],
+      "verification": "Link each consumed VCF hash to its generated preparation receipt and background donor; verify unchanged inputs across releases; bootstrap donors independently of publication clustering.",
+      "labels": [
+        "supplement:tab:donor-sensitivity"
+      ],
+      "assets": [
+        "supplement:table-review-donor-sensitivity.tex"
+      ],
+      "locations": ""
+    },
+    {
+      "id": "C13",
+      "summary": "First observed transitions and reversals",
+      "kind": "empirical",
+      "commands": [
+        "analyze-main",
+        "verify-main"
+      ],
+      "verification": "Scan complete ordered per-patient schedules for candidate entry, positive credit, full credit and reversals; distinguish observed release interval from discovery date.",
+      "labels": [],
+      "assets": [],
+      "locations": "Supplement: Observed release transitions"
+    },
+    {
+      "id": "C14",
+      "summary": "Established-evidence sensitivity and EHMT1 concentration",
+      "kind": "empirical",
+      "commands": [
+        "prepare",
+        "analyze",
+        "verify"
+      ],
+      "verification": "Reconstruct original evidence-basis labels from authentic historical sources; do not substitute current GenCC. Recompute curated/source-case strata and EHMT1 exclusion.",
+      "labels": [
+        "supplement:tab:established-basis"
+      ],
+      "assets": [
+        "supplement:table-review-established-basis.tex"
+      ],
+      "locations": "Online Methods: Established-association sensitivity; Supplement: Established associations and dating evidence"
+    },
+    {
+      "id": "C15",
+      "summary": "Four-system source linkage and paired score accounting",
+      "kind": "empirical",
+      "commands": [
+        "proof",
+        "analyze",
+        "verify"
+      ],
+      "verification": "Classify unioned recorded references conservatively before joining results. Exact native disease/phenotype pairs, full cohort denominators and jointly bootstrapped combined groups required.",
+      "labels": [
+        "main:sec:publication-support",
+        "main:tab:publication-support"
+      ],
+      "assets": [
+        "main:../results-work/table-publication-support.tex"
+      ],
+      "locations": "Abstract; Introduction, summary of the experiments; Results, 'Knowledge accumulation includes findings from benchmark publications' (publication-support table); Online Methods, 'Identifying database findings linked to the tested patients' and 'Accounting for accuracy in the identified patient groups'; supplement, 'How the four-system publication-support table was calculated'"
+    },
+    {
+      "id": "C16",
+      "summary": "Phrank/Phen2Disease four-group endpoint credit accounting",
+      "kind": "empirical",
+      "commands": [
+        "proof",
+        "analyze",
+        "verify"
+      ],
+      "verification": "All/some/none/unannotated groups partition corrected cohorts; recompute endpoint contributions, shares and temporal contributions in every draw; independently check zero-baseline equality and shared patient identities.",
+      "labels": [
+        "supplement:tab:publication-support-endpoint"
+      ],
+      "assets": [
+        "supplement:provenance-endpoint-values.tex",
+        "supplement:table-provenance-endpoint.tex"
+      ],
+      "locations": ""
+    },
+    {
+      "id": "C17",
+      "summary": "Phrank/Phen2Disease provenance-to-consumed-profile identity",
+      "kind": "empirical",
+      "commands": [
+        "proof",
+        "verify"
+      ],
+      "verification": "Rebuild native profiles from original audited upstream annotations and compare hashes with the actual fresh scorer's inputs.",
+      "labels": [],
+      "assets": [],
+      "locations": ""
+    },
+    {
+      "id": "C18",
+      "summary": "Exomiser native phenotype components and complete-output parity",
+      "kind": "empirical",
+      "commands": [
+        "exomiser",
+        "proof",
+        "verify"
+      ],
+      "verification": "Replay all corrected final inputs with native model loader/matcher; compare selected full diagnostic outputs, term components and model scores; distinguish absent causal gene from full-ranking confirmation.",
+      "labels": [],
+      "assets": [],
+      "locations": "Online Methods scoring checks; Supplement native phenotype scoring (5886 inputs, 16 components, two retained models)"
+    },
+    {
+      "id": "C19",
+      "summary": "LIRICAL signed native components and complete-output parity",
+      "kind": "empirical",
+      "commands": [
+        "lirical",
+        "proof",
+        "verify"
+      ],
+      "verification": "Replay observed and explicitly absent terms; compare all selected full-output components with native replay; never infer signed behavior from observed-only inputs.",
+      "labels": [],
+      "assets": [],
+      "locations": "Supplement native phenotype scoring (1090 inputs, 198 components)"
+    },
+    {
+      "id": "C20",
+      "summary": "LIRICAL NAV3 scoring witness",
+      "kind": "empirical",
+      "commands": [
+        "lirical",
+        "proof",
+        "verify"
+      ],
+      "verification": "Join PMID_38977784_F01_II_1, OMIM:621182 and HP:0000486 exclusive source assertion to native LR 3.2823875404796876 (printed in the supplement to five significant digits, 3.2824) and preserved full trace. The row is in native-source-witnesses.csv of the final LIRICAL data state (hg38_2026-09-03), which bash code/release_tools/review.sh components lirical writes as part of the proof command; the table is regenerated, not released. LR is not an accuracy-change estimate.",
+      "labels": [],
+      "assets": [],
+      "locations": "Results, 'Knowledge accumulation includes findings from benchmark publications' (native scoring checks); Online Methods, 'Checking how those findings enter scoring'; supplement, 'Example: a patient-linked association in LIRICAL scoring'"
+    },
+    {
+      "id": "C21",
+      "summary": "Exomiser declared upstream source versions",
+      "kind": "empirical",
+      "commands": [
+        "exomiser",
+        "proof",
+        "verify"
+      ],
+      "verification": "Acquire provider source-version evidence and exact matching native profiles; link 2602 to 2026-01-08 HPOA. Older unresolvable releases remain unresolved, not inferred from nearby dates.",
+      "labels": [],
+      "assets": [],
+      "locations": ""
+    },
+    {
+      "id": "C22",
+      "summary": "NF1 resource-member changes, rank transitions and exclusion sensitivity",
+      "kind": "empirical",
+      "commands": [
+        "exomiser",
+        "analyze",
+        "verify"
+      ],
+      "verification": "Derive native archive member hashes, rank transitions and first-credit events; verify 157-case cohort and fixed components; recalculate excluded-publication estimate. No causal attribution to an untraced variant record.",
+      "labels": [],
+      "assets": [],
+      "locations": "Extended Data Fig. 1 (legend); supplement, 'NF1 and the Exomiser release components'"
+    },
+    {
+      "id": "C23",
+      "summary": "Exomiser/PhEval reference reproduction and temporal reassessment",
+      "kind": "empirical",
+      "commands": [
+        "reassessment-exomiser",
+        "analyze",
+        "verify"
+      ],
+      "verification": "Fetch public deposited outcomes and original cases, reproduce four-decimal scores/worst ties, verify sole mismatch, retain 2744 eligible pairs, distinguish 4676-case and paired-subset averages.",
+      "labels": [
+        "main:tab:reassessment-accuracy"
+      ],
+      "assets": [
+        "main:../results-work/table-reassessment-included.tex"
+      ],
+      "locations": ""
+    },
+    {
+      "id": "C24",
+      "summary": "LIRICAL reconstructed published-case reassessment",
+      "kind": "empirical",
+      "commands": [
+        "reassessment-lirical",
+        "analyze",
+        "verify"
+      ],
+      "verification": "Produce all 384 inclusion decisions and 313 pairs with one signed-input policy; native disease endpoint; explicitly distinguish recovered 2022 reference from unrecovered 2019.",
+      "labels": [],
+      "assets": [],
+      "locations": ""
+    },
+    {
+      "id": "C25",
+      "summary": "Phen2Disease reconstructed reassessments by collection",
+      "kind": "empirical",
+      "commands": [
+        "reassessment-phen2disease",
+        "analyze",
+        "verify"
+      ],
+      "verification": "Account for all 2051 source entries and 615 paired cases in three collections; recompute gene endpoint and fractional ties separately per collection.",
+      "labels": [],
+      "assets": [],
+      "locations": ""
+    },
+    {
+      "id": "C26",
+      "summary": "Excluded Phen2Gene reconstruction claim",
+      "kind": "empirical",
+      "commands": [
+        "phen2gene-check",
+        "verify"
+      ],
+      "verification": "Reproduce 281 released outputs and document failed term-table/weight reconstruction, with all input identities and decisions. This is distinct from using Phen2Gene patients in Phen2Disease.",
+      "labels": [],
+      "assets": [],
+      "locations": ""
+    },
+    {
+      "id": "C27",
+      "summary": "Reassessment Top-3/10 and figure",
+      "kind": "empirical",
+      "commands": [
+        "analyze",
+        "verify",
+        "paper-figures"
+      ],
+      "verification": "Regenerate all reference/historical Top-1/3/10 panels, paired denominators and intervals from each fresh native reassessment.",
+      "labels": [
+        "supplement:fig:reassessments-supporting"
+      ],
+      "assets": [
+        "supplement:figure-reassessments-included.pdf"
+      ],
+      "locations": ""
+    },
+    {
+      "id": "C28",
+      "summary": "Historical conversion preservation",
+      "kind": "empirical",
+      "commands": [
+        "conversion",
+        "verify"
+      ],
+      "verification": "Retain native and normalized field/value checks for every evaluated release; validate all 32 Exomiser snapshots and distinguish preserved fields from deliberately unused fields.",
+      "labels": [],
+      "assets": [],
+      "locations": ""
+    },
+    {
+      "id": "C29",
+      "summary": "Signed LIRICAL inputs and known conflict exclusion",
+      "kind": "empirical",
+      "commands": [
+        "prepare",
+        "lirical",
+        "analyze",
+        "verify"
+      ],
+      "verification": "Recompute sign counts from original phenopackets; confirm all native signed fields; require null failed credits, source-confirmed conflict and complete patient exclusion from primary paired analysis.",
+      "labels": [],
+      "assets": [],
+      "locations": ""
+    },
+    {
+      "id": "C30",
+      "summary": "Fixed inputs/configurations and varied resource scope",
+      "kind": "empirical",
+      "commands": [
+        "prepare",
+        "exomiser",
+        "lirical",
+        "phrank",
+        "phen2disease",
+        "verify"
+      ],
+      "verification": "Compare per-patient consumed input hashes and frozen implementation/settings across states; verify varied archive catalogue and explicitly retain historical-availability limits.",
+      "labels": [
+        "supplement:tab:resource-scope"
+      ],
+      "assets": [],
+      "locations": ""
+    },
+    {
+      "id": "N01",
+      "summary": "Fairbench definition and clinical interpretation limits",
+      "kind": "interpretation",
+      "commands": [
+        "paper-figures"
+      ],
+      "verification": "Normative protocol and limits of inference; supported by explicit Methods, not a new experimental result.",
+      "labels": [
+        "main:eq:fairbench",
+        "main:fig:protocol"
+      ],
+      "assets": [
+        "main:figure-protocol-schematic.pdf"
+      ],
+      "locations": "Introduction (protocol figure); Online Methods, 'The Fairbench protocol'; Discussion; supplement, 'Clinical applicability and historical interpretation'"
+    },
+    {
+      "id": "N02",
+      "summary": "Prior work and novelty attribution",
+      "kind": "literature",
+      "commands": [],
+      "verification": "Primary cited publications require source review; this study's commands cannot reproduce or certify others' findings.",
+      "labels": [],
+      "assets": [],
+      "locations": "Introduction, Discussion and bibliography"
+    },
+    {
+      "id": "N03",
+      "summary": "Availability, funding, competing interests and reproducibility promises",
+      "kind": "administrative",
+      "commands": [
+        "package"
+      ],
+      "verification": "Author and release metadata must be finalized. A package-integrity pass alone cannot certify scientific reproduction.",
+      "labels": [],
+      "assets": [],
+      "locations": "Data availability, Code availability, Funding, Author contributions, Ethics and Competing interests; supplement, 'Implementations and reproducible execution' (where the printed file paths are in the release) and 'Locating the supporting records'"
+    },
+    {
+      "id": "R01",
+      "summary": "Phrank source removal at the final release: accuracy with and without associations that only the patient's own publication supports",
+      "kind": "empirical",
+      "commands": [
+        "removal-experiment",
+        "removal-displays"
+      ],
+      "verification": "Every record of the execution is checked against the release's own provenance audit and the main experiment's cells; each removed model is rebuilt from the audit's table and must have the recorded SHA-256; credits are exact fractions; intervals are publication-cluster intervals.",
+      "labels": [
+        "supplement:tab:removal-directions"
+      ],
+      "assets": [
+        "main:../results-work/table-removal.tex",
+        "main:../results-work/removal-values.tex",
+        "supplement:removal-values.tex",
+        "supplement:table-removal-directions.tex"
+      ],
+      "locations": "Introduction, summary of the experiments; Results, 'Knowledge accumulation includes findings from benchmark publications' (last paragraph); Online Methods, 'Removing sole-source associations at the final knowledge-database release'; Extended Data Table 1; supplement, 'Source removal: the exact rule and what it changed'"
+    },
+    {
+      "id": "L01",
+      "summary": "Baseline status of the causal gene against the provenance class of its final association",
+      "kind": "empirical",
+      "commands": [
+        "follow-up-analyses",
+        "follow-up-displays"
+      ],
+      "verification": "The tables recombine in the observed data and in every bootstrap draw; the analysis regenerates identically; its accounting by class equals the main experiment's provenance tables.",
+      "labels": [
+        "supplement:tab:baseline-status",
+        "supplement:tab:baseline-accuracy"
+      ],
+      "assets": [
+        "supplement:table-baseline-status.tex",
+        "supplement:table-baseline-accuracy.tex",
+        "main:../results-work/layer2-values.tex",
+        "supplement:layer2-values.tex"
+      ],
+      "locations": "Results, 'Knowledge-database updates change both candidate availability and ranking' (second paragraph); Online Methods, 'Baseline annotation status and between-system comparisons'; supplement, 'Baseline annotation status'"
+    },
+    {
+      "id": "L02",
+      "summary": "Paired differences between systems on identical patients; patients with and without exclusive own-publication support; the resource step into February 2026",
+      "kind": "empirical",
+      "commands": [
+        "follow-up-analyses",
+        "follow-up-displays"
+      ],
+      "verification": "Shared-cohort accuracies equal the main summary; the complement group with exclusive support equals the main experiment's publication-support table; the analysis regenerates identically.",
+      "labels": [
+        "supplement:tab:between-systems",
+        "supplement:tab:february-step",
+        "supplement:tab:publication-support-complement"
+      ],
+      "assets": [
+        "supplement:table-between-systems.tex",
+        "supplement:table-february-step.tex",
+        "supplement:table-publication-support-complement.tex"
+      ],
+      "locations": "Online Methods, 'Baseline annotation status and between-system comparisons'; supplement, 'Between-system comparisons on the identical patients', 'Observed release transitions' (February step table) and 'How much final accuracy occurs in each publication-support group' (complement table)"
+    },
+    {
+      "id": "L03",
+      "summary": "Agreement of the Exomiser arm with an independent group's public Exomiser outputs",
+      "kind": "empirical",
+      "commands": [
+        "follow-up-analyses",
+        "follow-up-displays"
+      ],
+      "verification": "Phenotype scores of the causal gene are compared to the deposit's printed precision for every shared patient; the deposit files are accepted only with the pinned size and SHA-256; the analysis regenerates identically.",
+      "labels": [],
+      "assets": [],
+      "locations": "Supplement, 'Native phenotype scoring and full-output checks' (last paragraph)"
+    }
+  ],
+  "policy": "All empirical manuscript/supplement claim families reviewed, including repeated abstract and introduction claims. Citation and protocol statements are explicitly distinguished. The removal experiment and the follow-up analyses are separate layers with their own commands and verification records.",
+  "review_informed_additions": {
+    "plan": "code/release_tools/rerun-plan.json",
+    "commands": [
+      "bash code/release_tools/review.sh freeze",
+      "bash code/release_tools/review.sh analyze-review",
+      "bash code/release_tools/review.sh verify-review"
+    ],
+    "scope": "Additional observation and descriptive accounting, no new annotation-removal conditions"
+  }
+}

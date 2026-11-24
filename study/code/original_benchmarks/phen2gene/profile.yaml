@@ -1,0 +1,13 @@
+# Original-paper reconstruction; separate from all main-experiment directories.
+# The dedicated Docker service will mount only the original_benchmarks data/results.
+study:
+  id: original_benchmark_2026-10-30
+  as_of: 2026-10-30
+
+data:
+  root: ../../data/original_benchmarks
+
+results:
+  root: ../../results/original_benchmarks
+
+resources: resources.json

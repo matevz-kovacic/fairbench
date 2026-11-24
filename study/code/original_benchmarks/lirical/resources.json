@@ -1,0 +1,2570 @@
+{
+  "paper": {
+    "doi": "10.1016/j.ajhg.2020.06.021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7477017/",
+    "original_ontology": "2019-09-06",
+    "original_annotations": "downloaded 2019-10-16; exact bytes unavailable"
+  },
+  "engine": {
+    "version": "1.0.0",
+    "source_commit": "5d11e750e9faf403e0aeb027ae14cfef8511189f",
+    "artifact": {
+      "url": "https://github.com/TheJacksonLaboratory/LIRICAL/releases/download/v1.0.0/LIRICAL.jar",
+      "sha256": "59149443de98490ef7551f65a4e7d6dfee00d9fb0362e49070b309ebc841e33c",
+      "bytes": 51370999
+    }
+  },
+  "cohorts": [
+    {
+      "id": "public384",
+      "format": "phenopackets",
+      "expected": 384,
+      "artifact": {
+        "url": "https://zenodo.org/api/records/3905420/files/phenopackets.zip/content",
+        "sha256": "f40ce986861f6b3b22695caa9935ebcf65e7b9e67e83b8cfaa4128ab1615966a",
+        "bytes": 572349
+      }
+    }
+  ],
+  "reference": {
+    "date": "2022-10-05",
+    "exact_paper_inputs": false,
+    "artifacts": {
+      "hp.obo": {
+        "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2022-10-05/hp.obo",
+        "sha256": "02f133a766a389b8f04974c0b6c7ac15d3822730d0e993c6a0ee8c6e5134a5b1",
+        "bytes": 7903446
+      },
+      "phenotype.hpoa": {
+        "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2022-10-05/phenotype.hpoa",
+        "sha256": "c6432abeb304c61b6d781baeee6d411e17adbbfbf57b87987ad25cb67f18a4fc",
+        "bytes": 30048558
+      }
+    }
+  },
+  "history": [
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2009-1/hp_annotations.tab.gz",
+      "date": "2009-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-1/hp_annotations.tab.gz",
+      "git_blob_sha1": "da1819496463a792bb5e158b2edb974804aef11a",
+      "bytes": 557500
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2009-2/hp_annotations.tab.gz",
+      "date": "2009-02-28",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-2/hp_annotations.tab.gz",
+      "git_blob_sha1": "3ad36e9449f816fa7e7f67301108884b364a177a",
+      "bytes": 557452
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2009-3/hp_annotations.tab.gz",
+      "date": "2009-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-3/hp_annotations.tab.gz",
+      "git_blob_sha1": "d33433a59ed0a920421e558aa3de3ec820dbd1bc",
+      "bytes": 585958
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2009-4/hp_annotations.tab.gz",
+      "date": "2009-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-4/hp_annotations.tab.gz",
+      "git_blob_sha1": "8dcdd82e4bb0aa8a1023598b1bfac4bf0766fb43",
+      "bytes": 591152
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2009-5/hp_annotations.tab.gz",
+      "date": "2009-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-5/hp_annotations.tab.gz",
+      "git_blob_sha1": "8dcdd82e4bb0aa8a1023598b1bfac4bf0766fb43",
+      "bytes": 591152
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2009-6/hp_annotations.tab.gz",
+      "date": "2009-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-6/hp_annotations.tab.gz",
+      "git_blob_sha1": "8dcdd82e4bb0aa8a1023598b1bfac4bf0766fb43",
+      "bytes": 591152
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2009-7/hp_annotations.tab.gz",
+      "date": "2009-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-7/hp_annotations.tab.gz",
+      "git_blob_sha1": "a42b2aa2de4cc64c34f63c1e789c3442266ce8cb",
+      "bytes": 602071
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2009-8/hp_annotations.tab.gz",
+      "date": "2009-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-8/hp_annotations.tab.gz",
+      "git_blob_sha1": "cb6195f8b3baa0a8dd7814a2d4b4572b1b63028c",
+      "bytes": 552324
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2009-9/hp_annotations.tab.gz",
+      "date": "2009-09-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-9/hp_annotations.tab.gz",
+      "git_blob_sha1": "cb6195f8b3baa0a8dd7814a2d4b4572b1b63028c",
+      "bytes": 552324
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2009-10/hp_annotations.tab.gz",
+      "date": "2009-10-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-10/hp_annotations.tab.gz",
+      "git_blob_sha1": "ba7c8a652dd83c7d39b5c0e50c1128d551bb0f7f",
+      "bytes": 552439
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2009-11/hp_annotations.tab.gz",
+      "date": "2009-11-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-11/hp_annotations.tab.gz",
+      "git_blob_sha1": "0dd0424156366910ab3d4eb6f45c40de4e519433",
+      "bytes": 550022
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2009-12/hp_annotations.tab.gz",
+      "date": "2009-12-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-12/hp_annotations.tab.gz",
+      "git_blob_sha1": "0dd0424156366910ab3d4eb6f45c40de4e519433",
+      "bytes": 550022
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2010-1/hp_annotations.tab.gz",
+      "date": "2010-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-1/hp_annotations.tab.gz",
+      "git_blob_sha1": "0dd0424156366910ab3d4eb6f45c40de4e519433",
+      "bytes": 550022
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2010-2/hp_annotations.tab.gz",
+      "date": "2010-02-28",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-2/hp_annotations.tab.gz",
+      "git_blob_sha1": "0dd0424156366910ab3d4eb6f45c40de4e519433",
+      "bytes": 550022
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2010-3/hp_annotations.tab.gz",
+      "date": "2010-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-3/hp_annotations.tab.gz",
+      "git_blob_sha1": "0dd0424156366910ab3d4eb6f45c40de4e519433",
+      "bytes": 550022
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2010-4/hp_annotations.tab.gz",
+      "date": "2010-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-4/hp_annotations.tab.gz",
+      "git_blob_sha1": "0dd0424156366910ab3d4eb6f45c40de4e519433",
+      "bytes": 550022
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2010-5/hp_annotations.tab.gz",
+      "date": "2010-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-5/hp_annotations.tab.gz",
+      "git_blob_sha1": "5ad7b439b9bb2fd9f59fb3f52c6ae7cddbaf77dd",
+      "bytes": 560715
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2010-6/hp_annotations.tab.gz",
+      "date": "2010-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-6/hp_annotations.tab.gz",
+      "git_blob_sha1": "5ad7b439b9bb2fd9f59fb3f52c6ae7cddbaf77dd",
+      "bytes": 560715
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2010-7/hp_annotations.tab.gz",
+      "date": "2010-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-7/hp_annotations.tab.gz",
+      "git_blob_sha1": "e3fe0619ff09f51bb4699dd6cf1ffa907de583d2",
+      "bytes": 617224
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2010-8/hp_annotations.tab.gz",
+      "date": "2010-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-8/hp_annotations.tab.gz",
+      "git_blob_sha1": "e9b4c38d353c237c2d665c1164f29a4a9bb9494c",
+      "bytes": 619164
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2010-9/hp_annotations.tab.gz",
+      "date": "2010-09-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-9/hp_annotations.tab.gz",
+      "git_blob_sha1": "e9b4c38d353c237c2d665c1164f29a4a9bb9494c",
+      "bytes": 619164
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2010-10/hp_annotations.tab.gz",
+      "date": "2010-10-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-10/hp_annotations.tab.gz",
+      "git_blob_sha1": "c26a57cee5e516047ff73af9a0b9019d4baea902",
+      "bytes": 619164
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2010-11/hp_annotations.tab.gz",
+      "date": "2010-11-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-11/hp_annotations.tab.gz",
+      "git_blob_sha1": "fef6543aeb8f877727f4a675d4920cc72c1245ae",
+      "bytes": 619164
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2010-12/hp_annotations.tab.gz",
+      "date": "2010-12-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-12/hp_annotations.tab.gz",
+      "git_blob_sha1": "5a6a77bae051e7d615d593d735f76e1dc6cd317c",
+      "bytes": 619166
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2011-1/hp_annotations.tab.gz",
+      "date": "2011-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-1/hp_annotations.tab.gz",
+      "git_blob_sha1": "8c75eadf754c9e1f17178e586726801e6daa181f",
+      "bytes": 619166
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2011-2/hp_annotations.tab.gz",
+      "date": "2011-02-28",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-2/hp_annotations.tab.gz",
+      "git_blob_sha1": "9af980ba2ee9124ff8dc3ec66cd81b0e8601a9e1",
+      "bytes": 623789
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2011-3/hp_annotations.tab.gz",
+      "date": "2011-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-3/hp_annotations.tab.gz",
+      "git_blob_sha1": "9af980ba2ee9124ff8dc3ec66cd81b0e8601a9e1",
+      "bytes": 623789
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2011-4/hp_annotations.tab.gz",
+      "date": "2011-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-4/hp_annotations.tab.gz",
+      "git_blob_sha1": "9af980ba2ee9124ff8dc3ec66cd81b0e8601a9e1",
+      "bytes": 623789
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2011-5/hp_annotations.tab.gz",
+      "date": "2011-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-5/hp_annotations.tab.gz",
+      "git_blob_sha1": "9af980ba2ee9124ff8dc3ec66cd81b0e8601a9e1",
+      "bytes": 623789
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2011-6/hp_annotations.tab.gz",
+      "date": "2011-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-6/hp_annotations.tab.gz",
+      "git_blob_sha1": "9af980ba2ee9124ff8dc3ec66cd81b0e8601a9e1",
+      "bytes": 623789
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2011-7/hp_annotations.tab.gz",
+      "date": "2011-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-7/hp_annotations.tab.gz",
+      "git_blob_sha1": "0ab85474c0953089fd1ec55dca2a93c525f91888",
+      "bytes": 627746
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2011-8/hp_annotations.tab.gz",
+      "date": "2011-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-8/hp_annotations.tab.gz",
+      "git_blob_sha1": "0ab85474c0953089fd1ec55dca2a93c525f91888",
+      "bytes": 627746
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2011-9/hp_annotations.tab.gz",
+      "date": "2011-09-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-9/hp_annotations.tab.gz",
+      "git_blob_sha1": "0ab85474c0953089fd1ec55dca2a93c525f91888",
+      "bytes": 627746
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2011-10/hp_annotations.tab.gz",
+      "date": "2011-10-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-10/hp_annotations.tab.gz",
+      "git_blob_sha1": "0ab85474c0953089fd1ec55dca2a93c525f91888",
+      "bytes": 627746
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2011-11/hp_annotations.tab.gz",
+      "date": "2011-11-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-11/hp_annotations.tab.gz",
+      "git_blob_sha1": "0ab85474c0953089fd1ec55dca2a93c525f91888",
+      "bytes": 627746
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2011-12/hp_annotations.tab.gz",
+      "date": "2011-12-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-12/hp_annotations.tab.gz",
+      "git_blob_sha1": "fe65c36927600e2f0811094099527b2543fb2d35",
+      "bytes": 662712
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2012-1/hp_annotations.tab.gz",
+      "date": "2012-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-1/hp_annotations.tab.gz",
+      "git_blob_sha1": "2ee97e1f294342f94abf053cae455c9049656650",
+      "bytes": 618219
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2012-2/hp_annotations.tab.gz",
+      "date": "2012-02-29",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-2/hp_annotations.tab.gz",
+      "git_blob_sha1": "ecd25fe1522d29bfb4cb7c8f5f448f817b68ee2f",
+      "bytes": 616086
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2012-3/hp_annotations.tab.gz",
+      "date": "2012-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-3/hp_annotations.tab.gz",
+      "git_blob_sha1": "ecd25fe1522d29bfb4cb7c8f5f448f817b68ee2f",
+      "bytes": 616086
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2012-4/hp_annotations.tab.gz",
+      "date": "2012-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-4/hp_annotations.tab.gz",
+      "git_blob_sha1": "ecd25fe1522d29bfb4cb7c8f5f448f817b68ee2f",
+      "bytes": 616086
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2012-5/hp_annotations.tab.gz",
+      "date": "2012-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-5/hp_annotations.tab.gz",
+      "git_blob_sha1": "961a26ca7da3ae1fa4bbc35fc07594905737c829",
+      "bytes": 603604
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2012-6/hp_annotations.tab.gz",
+      "date": "2012-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-6/hp_annotations.tab.gz",
+      "git_blob_sha1": "961a26ca7da3ae1fa4bbc35fc07594905737c829",
+      "bytes": 603604
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2012-7/hp_annotations.tab.gz",
+      "date": "2012-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-7/hp_annotations.tab.gz",
+      "git_blob_sha1": "961a26ca7da3ae1fa4bbc35fc07594905737c829",
+      "bytes": 603604
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2012-8/hp_annotations.tab.gz",
+      "date": "2012-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-8/hp_annotations.tab.gz",
+      "git_blob_sha1": "e3a136eb1e10419ed9fd70a281ca6379742619d0",
+      "bytes": 603558
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2012-9/hp_annotations.tab.gz",
+      "date": "2012-09-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-9/hp_annotations.tab.gz",
+      "git_blob_sha1": "e3a136eb1e10419ed9fd70a281ca6379742619d0",
+      "bytes": 603558
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2012-10/hp_annotations.tab.gz",
+      "date": "2012-10-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-10/hp_annotations.tab.gz",
+      "git_blob_sha1": "bfc91e5061475460e1b2f9e9fbff7ec58fa5f27d",
+      "bytes": 1011942
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2012-11/hp_annotations.tab.gz",
+      "date": "2012-11-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-11/hp_annotations.tab.gz",
+      "git_blob_sha1": "d07ccd708485830ca27056f808a5c2c1ff13040c",
+      "bytes": 999030
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2012-12/hp_annotations.tab.gz",
+      "date": "2012-12-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-12/hp_annotations.tab.gz",
+      "git_blob_sha1": "06c6990c544c320bdf648af93fb03fca1192ace7",
+      "bytes": 1029024
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2013-01/hp_annotations.tab.gz",
+      "date": "2013-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-01/hp_annotations.tab.gz",
+      "git_blob_sha1": "61f24f2359618d945b7427c455ae8a97905f66c1",
+      "bytes": 1030367
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2013-02/hp_annotations.tab.gz",
+      "date": "2013-02-28",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-02/hp_annotations.tab.gz",
+      "git_blob_sha1": "89a898e21844612154800bb2644cf0e0594e37dd",
+      "bytes": 1054332
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2013-03/hp_annotations.tab.gz",
+      "date": "2013-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-03/hp_annotations.tab.gz",
+      "git_blob_sha1": "6645e80339c463b76ea31bdb2be703f498f0bd0b",
+      "bytes": 1064961,
+      "sha256": "5169e4985b73d4578467f2b9be4bda68b3875d4df9e9c0dedfd2f72dd426cdca"
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2013-04/hp_annotations.tab.gz",
+      "date": "2013-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-04/hp_annotations.tab.gz",
+      "git_blob_sha1": "bfc6549a56e83b2c4322cc002bc9ad6e487ddc9c",
+      "bytes": 1072933,
+      "sha256": "a0d35072c7614fdb2344567042938c25b79bf2b4ab4855dddbc6ae983d0539b0"
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2013-05/hp_annotations.tab.gz",
+      "date": "2013-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-05/hp_annotations.tab.gz",
+      "git_blob_sha1": "69602e59387e8cb49e3037dedfda9007f21d45d9",
+      "bytes": 1093587
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2013-06/hp_annotations.tab.gz",
+      "date": "2013-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-06/hp_annotations.tab.gz",
+      "git_blob_sha1": "d3a515f0dc008f1e7b616b1e854a1c50dc67f2af",
+      "bytes": 1109322
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2013-07/hp_annotations.tab.gz",
+      "date": "2013-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-07/hp_annotations.tab.gz",
+      "git_blob_sha1": "221b5fc1e7e1e825b1cc0cc662f5a5e3e3d598c0",
+      "bytes": 1126709
+    },
+    {
+      "kind": "annotations",
+      "path": "2009-2013/hpo-2013-08/hp_annotations.tab.gz",
+      "date": "2013-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-08/hp_annotations.tab.gz",
+      "git_blob_sha1": "eafd6e4239c0649c2b3039993f3db217bb4ce1b8",
+      "bytes": 1129256,
+      "sha256": "06f5e268b85f3db84a1d553b59d4856efa94982e1c6384ac7d39d207c895694b"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_1/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-01-12",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_1/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "36da8ab71cd372122e67d40ba948259d6285881d",
+      "bytes": 1208019,
+      "sha256": "e5428e816c5750935e91adbd65b703ce3f12fb8778521ce74de0a11c69a31c83"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_30/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-08-03",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_30/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "be7025aaf3f111e76740cb73a7b3b5f41ef3be25",
+      "bytes": 1171670
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_31/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-08-10",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_31/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "469286b81f719c5992d7a3324a9556e25d66b7ad",
+      "bytes": 1171710
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_32/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-08-17",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_32/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "7e945eda4db7ad57f25e3b8d4aefedfc1ea67caa",
+      "bytes": 1172694
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_33/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-08-24",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_33/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "83bb7465522f68c2162a10408b34dbc9c66306c2",
+      "bytes": 1172630,
+      "sha256": "36d7a15d7f2893351b3792b03867e627bfa7440e9e891f085106bbafef7fb665"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_34/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-08-31",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_34/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "c133c52e3052fa4790e6a3ff220ad3551f245e16",
+      "bytes": 1172662,
+      "sha256": "7efd3024ade5241fb2c2f57bc11afa092690da7d007caa7edf4c2a0cb694e8df"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_35/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-09-07",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_35/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "e74aa35d10a392acdba0b20f257233ebea04a23f",
+      "bytes": 1177955
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_36/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-09-14",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_36/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "6e1473cb6f283d63722fdcbbf0859e16335a0e73",
+      "bytes": 1179773
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_37/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-09-21",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_37/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "7456553c99cf9904063d2288ba27250f11ce0a45",
+      "bytes": 1179785
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_38/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-09-28",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_38/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "64be6975156dbf57b1493c74ec80a7fc65116e63",
+      "bytes": 1179743
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_39/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-10-05",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_39/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "a475bc74ac960899c1e8d54173857ca6da6beda5",
+      "bytes": 1183277
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_40/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-10-12",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_40/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "9fe0eeb016c0d75d3e995534fa356ac4cf634e32",
+      "bytes": 1183501
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_41/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-10-19",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_41/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "d583d08018f002dfa12709d909dc381420bcf4f1",
+      "bytes": 1112580
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_42/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-10-26",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_42/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "0fdaa3bf8cb02a3bfcf0b447ca0f8ae63ac67da6",
+      "bytes": 1110820
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_43/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-11-02",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_43/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "2957d61e7c77ce77b90b76acce8aecbcb2cda183",
+      "bytes": 1110792
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_44/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-11-09",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_44/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "1037bcffa43d26df0bed702d95876d25dc2ff4f0",
+      "bytes": 1110583
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_45/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-11-16",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_45/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "6cce7628ab763f6bb42ea1a87d35d47906bb5e2c",
+      "bytes": 1110446,
+      "sha256": "2ef08f8b2bd05512712aad066e37cf3e2df7c1bb3cf5f4f491bfe7ec6304392f"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_46/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-11-23",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_46/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "f48f5e7a46d6f8a3f1e03af1efa6aa6e00687eb5",
+      "bytes": 1065920
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_47/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-11-30",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_47/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "408ad4c24a10d42c5b606b0264fbee47b34ddfbb",
+      "bytes": 1065788,
+      "sha256": "dcd595e6ddb4454a2c93b1aaed24dbdb4912113f67e1c833fc02ed89e5cfc984"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_48/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-12-07",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_48/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "43728c6bd851b235cfd4c341e295208bb2eeae0d",
+      "bytes": 1079120
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_49/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-12-14",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_49/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "875a856226684e6267056f098b735aebeadb620b",
+      "bytes": 1207723,
+      "sha256": "15d41718a60da9f41d57ee18c7d1cced85b87920fbf3b5f454ed112c8e521492"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_50/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-12-21",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_50/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "3336acd0928cd42ba1a66b2b520564420a28e86a",
+      "bytes": 1207739
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_51/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2014-12-28",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_51/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "be7b0413ed8b34974254b6071a2f795709e7b544",
+      "bytes": 1207875,
+      "sha256": "214598576ca44054ba6315fe39b038f9d1b6d89adb0b6c8119d808844c6b40c0"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2014_week_52/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-01-04",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_52/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "d7f0496846bd1dfc85809bef552381da362917e4",
+      "bytes": 1207992
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_1/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-01-11",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_1/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "f2008890c55f70c961c132d0580893b5644704b8",
+      "bytes": 1208458
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_2/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-01-18",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_2/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "520634c54bcbca201bf3369d2344477499174ccf",
+      "bytes": 1213488
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_3/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-01-25",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_3/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "e2df14ce171ee2935b696face1a78325ab8c613c",
+      "bytes": 1213943
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_4/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-02-01",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_4/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "ad857bea94090c933c586f6ab341f95a90353927",
+      "bytes": 1219113
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_5/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-02-08",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_5/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "1da0bd44519aaf30973ff6b80a83bfe9b697fa1b",
+      "bytes": 1225517
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_6/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-02-15",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_6/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "931faa345e3bda980736399717d21b71d107e5a8",
+      "bytes": 1225376
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_7/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-02-22",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_7/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "405964b7c06cb0cf64f314c39fcd63552d5f1de7",
+      "bytes": 1225448
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_8/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-03-01",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_8/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "88ddc7365ad0146b29c103967ff2992967b5f302",
+      "bytes": 1225077
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_9/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-03-08",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_9/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "8bb219f47d683f94b5d3f2ce16b98c00ca0d72cb",
+      "bytes": 1229117
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_10/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-03-15",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_10/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "ddd9f81f0fc4410bab406acff6d8045fc1fb2788",
+      "bytes": 1228413,
+      "sha256": "d1610373bff9a0d611be7081b10ee15396293c1aa92dc055c3ccef53e9f75038"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_11/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-03-22",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_11/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "c9158fd6ec55880d1167a6d310b416dcb78da84d",
+      "bytes": 1228420
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_12/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-03-29",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_12/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "d4df599366c6712c6dff2d01aaabeb0f6c19fe17",
+      "bytes": 1227882
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_13/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-04-05",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_13/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "40283a8e7c7a8371a0b55ef10aacc1cd293084e4",
+      "bytes": 1227904
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_14/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-04-12",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_14/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "30be76103bcccbf3ee2a65812a082ff6bad0dc7e",
+      "bytes": 1229607
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_15/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-04-19",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_15/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "032a8a2a884a15441e9944264a8e12f9abd73c22",
+      "bytes": 1233269
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_16/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-04-26",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_16/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "d80b1ce5060b37e2a8614aac7208527153c5e709",
+      "bytes": 1233252
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_17/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-05-03",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_17/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "c65da812abb64dfa27b91d638fa3727ea8e970b9",
+      "bytes": 1233962
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_18/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-05-10",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_18/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "600865dce578946102caecc7316e0f5cfc019c71",
+      "bytes": 1234675,
+      "sha256": "a22f0e0da94f922d34a317e0400bb76d8b7ff1083d04ce37a1a1ffceb26a49e4"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_19/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-05-17",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_19/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "23f3ae7fd1b1de9c420f642c67ed13618e1f2820",
+      "bytes": 1234731
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_20/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-05-24",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_20/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "3f1b30f9d3688dbc3778f3f7674c06f448057f56",
+      "bytes": 1235970
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_21/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-05-31",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_21/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "c4c0a6349e6103f0a537a49ae31de00be54210fd",
+      "bytes": 1235934,
+      "sha256": "686b5980ce3d4f47f9dbaa473554ef2390e8324fddd71e13914ab45ef1d1ea8d"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_22/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-06-07",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_22/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "753ee5bf82d635e690ffe11021582f8b51adf389",
+      "bytes": 1235682
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_23/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-06-14",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_23/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "9cc259e873b9927bf05ea21f0eb29f437bb8c20d",
+      "bytes": 1239435
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_24/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-06-21",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_24/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "381b2a6b7d86c3b6bf37c9501f2a108e5e1df554",
+      "bytes": 1239444
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_25/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-06-28",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_25/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "d2461fe25aadba2afeb35a5f487d3cadd15aea76",
+      "bytes": 1239304
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_26/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-07-05",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_26/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "c128b8c425f4c5bd29cbffcb803c0b8d562ef807",
+      "bytes": 1243064
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_27/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-07-12",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_27/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "b9316d93062e19bde91ad88d2f94c9c2e16ff392",
+      "bytes": 1243264
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_28/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-07-19",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_28/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "bebea2c7e1d0054f5c9d583747f86b3af7396c6d",
+      "bytes": 1244246
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_29/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-07-26",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_29/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "646aefc531c27fbdaee8007d5e792bd277fe23ea",
+      "bytes": 1244234,
+      "sha256": "f3de6564be261418f4ddab4e01b69bf2d527c03ee25802ae3109e024a37e6939"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_30/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-08-02",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_30/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "f7b14858dad5e69ce1521d7917980a1a4f4792f7",
+      "bytes": 1243899
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_31/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-08-09",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_31/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "fdcab6f1c779a213a0ffee93d1883e5396558db2",
+      "bytes": 1248492
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_32/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-08-16",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_32/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "7cd6f207b010feb38c2e1352c2cd0c8069f907a5",
+      "bytes": 1250861
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_33/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-08-23",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_33/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "1711de390ea8819ffe10df40274eb651ebfc2023",
+      "bytes": 1250885
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_34/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-08-30",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_34/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "44cf848a3202fd979933ad2e3466a5f4bc58331d",
+      "bytes": 1253849,
+      "sha256": "5019c236b84ed21729eea90f344442ddf751fe07fc65216aa488f5186df987b4"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_37/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-09-20",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_37/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "6dd3fd938499fc0e23c6cbc540c2a77d9e272444",
+      "bytes": 1256569
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_38/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-09-27",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_38/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "9c77b989a814c96ef31926f12ac8d8f1d60fabb6",
+      "bytes": 1258274
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_39/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-10-04",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_39/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "efa2dcced662bc85e5b74a31a29d6c70d0b591c2",
+      "bytes": 1259023,
+      "sha256": "f24b24eb1d979e23517f007ffd0aaa3d9305cd922a2612f0b788665b855faa17"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_40/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-10-11",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_40/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "3a74bbfb1b791b5384f4fee0e1155c52c8d98dee",
+      "bytes": 1259415,
+      "sha256": "eef1194ecbf18d6379b219199da6cf20f2135d2d9a9666dd2747abae6abf0204"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_41/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-10-18",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_41/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "a1f654b0cc007241f1cb4df6127859066972523d",
+      "bytes": 1261884
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_42/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-10-25",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_42/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "de6789dc41533c5fa5bba60d5ddba0a230de7458",
+      "bytes": 1262569,
+      "sha256": "a8f32af5c362cb032905d4dcf5f02f2cf542bd49ec5957da699910057897bbd0"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_43/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-11-01",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_43/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "5139d2dc1535cb598a8c30c8915665204b53f5e9",
+      "bytes": 1262628
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_44/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-11-08",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_44/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "68c2959d12e1ce23a2ccd8e5b539421c36d7ab1a",
+      "bytes": 1262615,
+      "sha256": "64580cc2d50f985ba62835e805c4983d7420d9a2ee657cb5c31788c6783f156c"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_45/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-11-15",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_45/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "df962bc40f91ce10ca15d4080f5644d7e967c3e2",
+      "bytes": 1263547,
+      "sha256": "7fc3e7345d822424340bdc7380536fba9e876dd9b413bc87a2592829063aafaf"
+    },
+    {
+      "kind": "annotations",
+      "path": "2014-2015/2015_week_46/annotations/artefacts/phenotype_annotation.tab.gz",
+      "date": "2015-11-22",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_46/annotations/artefacts/phenotype_annotation.tab.gz",
+      "git_blob_sha1": "50e90b838351c93278cb4a62422e373f01879af7",
+      "bytes": 1263520
+    },
+    {
+      "kind": "annotations",
+      "path": "2016-2017/annotations/1231/archive.zip",
+      "member": "archive/misc/phenotype_annotation.tab",
+      "date": "2015-12-01",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/annotations/1231/archive.zip",
+      "git_blob_sha1": "398ba4bcaf782c7cc5c9e6acb63de5cf351ceb46",
+      "bytes": 2098253,
+      "sha256": "df2f1ec80c4ce56ca5efa746d6a16b6a5b0a99c8c25a9256372a028f155c4e96"
+    },
+    {
+      "kind": "annotations",
+      "path": "2016-2017/annotations/1233/archive.zip",
+      "member": "archive/misc/phenotype_annotation.tab",
+      "date": "2016-01-13",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/annotations/1233/archive.zip",
+      "git_blob_sha1": "16b3234b7da5936b978429e85dac0548eabdbd33",
+      "bytes": 2097478,
+      "sha256": "b3b3c9648549d574d229ac886c67b4c8e4ce2acf0a142eabfb1e1cd295ddf186"
+    },
+    {
+      "kind": "annotations",
+      "path": "2016-2017/annotations/1235/archive.zip",
+      "member": "archive/misc/phenotype_annotation.tab",
+      "date": "2017-01-23",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/annotations/1235/archive.zip",
+      "git_blob_sha1": "91c7e70b4c42fd9b74bf7b012e01bfce9642e16b",
+      "bytes": 1937017,
+      "sha256": "1c1f1c8e01e15ba10fb45eb9e5d69ab623b613d3856a9f00de964741f0f899aa"
+    },
+    {
+      "kind": "annotations",
+      "path": "2016-2017/annotations/1236/archive.zip",
+      "member": "archive/misc/phenotype_annotation.tab",
+      "date": "2017-02-24",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/annotations/1236/archive.zip",
+      "git_blob_sha1": "500c72d9c42239dc66407c8aa7ec9dba27816832",
+      "bytes": 1942870,
+      "sha256": "4c030aad774975d413e037ada08f2a1b86f9e3f908cc5a09cf3e1927b87c8177"
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-1/hp.obo.gz",
+      "date": "2009-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-1/hp.obo.gz",
+      "git_blob_sha1": "0cefb0646ec654bbb55767a43d9caeec95aa14f0",
+      "bytes": 208276
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-2/hp.obo.gz",
+      "date": "2009-02-28",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-2/hp.obo.gz",
+      "git_blob_sha1": "671c25e00f409b6481bd49a8333bdbc71b056ca7",
+      "bytes": 231334
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-3/hp.obo.gz",
+      "date": "2009-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-3/hp.obo.gz",
+      "git_blob_sha1": "274568c6999d04e08c2edb50cd9ecc5aa62b3b8a",
+      "bytes": 246641
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-4/hp.obo.gz",
+      "date": "2009-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-4/hp.obo.gz",
+      "git_blob_sha1": "2bd82e97e1da9fb9504b722750b288e99f6c386e",
+      "bytes": 249635
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-5/hp.obo.gz",
+      "date": "2009-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-5/hp.obo.gz",
+      "git_blob_sha1": "e2788ebab3f5b828d1ab9da909a4d5b8c64d36a1",
+      "bytes": 254975
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-6/hp.obo.gz",
+      "date": "2009-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-6/hp.obo.gz",
+      "git_blob_sha1": "be71181dd987da3742ce40af466f2d7653dc2570",
+      "bytes": 263874
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-7/hp.obo.gz",
+      "date": "2009-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-7/hp.obo.gz",
+      "git_blob_sha1": "09836c571b19e8de5e7a0bf454769b0648d0f093",
+      "bytes": 372043
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-8/hp.obo.gz",
+      "date": "2009-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-8/hp.obo.gz",
+      "git_blob_sha1": "46230a089b429c0dae9ec96a18a8c28239eef671",
+      "bytes": 384182
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-9/hp.obo.gz",
+      "date": "2009-09-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-9/hp.obo.gz",
+      "git_blob_sha1": "46230a089b429c0dae9ec96a18a8c28239eef671",
+      "bytes": 384182
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-10/hp.obo.gz",
+      "date": "2009-10-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-10/hp.obo.gz",
+      "git_blob_sha1": "e5259b4f23abd84b8c625596f25f0fcc8c49d62b",
+      "bytes": 402120
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-11/hp.obo.gz",
+      "date": "2009-11-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-11/hp.obo.gz",
+      "git_blob_sha1": "c023ec0ca09c4b66345ff7af4200518c95c26ae7",
+      "bytes": 417557
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-12/hp.obo.gz",
+      "date": "2009-12-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-12/hp.obo.gz",
+      "git_blob_sha1": "112405218238af5d164d6101bf65d9a0f39695bd",
+      "bytes": 418467
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-1/hp.obo.gz",
+      "date": "2010-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-1/hp.obo.gz",
+      "git_blob_sha1": "a7b98cbef9f2d04f4e889e0645e80e5765e4e786",
+      "bytes": 427160
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-2/hp.obo.gz",
+      "date": "2010-02-28",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-2/hp.obo.gz",
+      "git_blob_sha1": "d25fdaa98655c5d433f532ee5a2fea37d352231f",
+      "bytes": 427205
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-3/hp.obo.gz",
+      "date": "2010-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-3/hp.obo.gz",
+      "git_blob_sha1": "2f21a7915402ef01d36678606639e1720505b33d",
+      "bytes": 431772
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-4/hp.obo.gz",
+      "date": "2010-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-4/hp.obo.gz",
+      "git_blob_sha1": "cf76110bd0f76d1296a058559ad5f06a0772824d",
+      "bytes": 437936
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-5/hp.obo.gz",
+      "date": "2010-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-5/hp.obo.gz",
+      "git_blob_sha1": "7538a3ffa0c8a3c46bdd096140cd3e5e03cfb1c7",
+      "bytes": 447014
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-6/hp.obo.gz",
+      "date": "2010-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-6/hp.obo.gz",
+      "git_blob_sha1": "ddca3aefe2b18d790f857dcad4b164b57ded4f77",
+      "bytes": 451168
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-7/hp.obo.gz",
+      "date": "2010-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-7/hp.obo.gz",
+      "git_blob_sha1": "cb39309a0b27b9485c45b92c673b3335fc29f14a",
+      "bytes": 486736
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-8/hp.obo.gz",
+      "date": "2010-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-8/hp.obo.gz",
+      "git_blob_sha1": "b0becbd34870102aaad135d3f1e6add773da316b",
+      "bytes": 503768
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-9/hp.obo.gz",
+      "date": "2010-09-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-9/hp.obo.gz",
+      "git_blob_sha1": "630ee0342b35baa8809343ada4834bd1bd050e94",
+      "bytes": 512718
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-10/hp.obo.gz",
+      "date": "2010-10-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-10/hp.obo.gz",
+      "git_blob_sha1": "bea834577705c08066b2390e3860ab7574387c48",
+      "bytes": 515720
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-11/hp.obo.gz",
+      "date": "2010-11-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-11/hp.obo.gz",
+      "git_blob_sha1": "f4201f2a9e9ec40b4f27dc3b671e5cfb8d367a6a",
+      "bytes": 516251
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-12/hp.obo.gz",
+      "date": "2010-12-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-12/hp.obo.gz",
+      "git_blob_sha1": "9185871d948447d008faafbb4ca6b903ba4e8f68",
+      "bytes": 519834
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-1/hp.obo.gz",
+      "date": "2011-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-1/hp.obo.gz",
+      "git_blob_sha1": "e344273f99a1b3fe362971fb8a61ba4584fc5f4a",
+      "bytes": 538675
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-2/hp.obo.gz",
+      "date": "2011-02-28",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-2/hp.obo.gz",
+      "git_blob_sha1": "8bdf5f7e6ee0d3995bae8376eb2296d1028630e2",
+      "bytes": 549728
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-3/hp.obo.gz",
+      "date": "2011-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-3/hp.obo.gz",
+      "git_blob_sha1": "2cbff947e9b6ccb6d457a8b718aab69d20a9d757",
+      "bytes": 574506
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-4/hp.obo.gz",
+      "date": "2011-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-4/hp.obo.gz",
+      "git_blob_sha1": "e37d7d85fccac721817cf8ef8112b11788ea9c93",
+      "bytes": 596100
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-5/hp.obo.gz",
+      "date": "2011-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-5/hp.obo.gz",
+      "git_blob_sha1": "b203c15b85b73f14324b4d21ec7cc54575a924d4",
+      "bytes": 596427
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-6/hp.obo.gz",
+      "date": "2011-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-6/hp.obo.gz",
+      "git_blob_sha1": "ec10df74409e4238bdb86493d273e80233d889f6",
+      "bytes": 596757
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-7/hp.obo.gz",
+      "date": "2011-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-7/hp.obo.gz",
+      "git_blob_sha1": "1515af5350fc9aaedb2eba00b11589b2247ac74a",
+      "bytes": 612681
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-8/hp.obo.gz",
+      "date": "2011-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-8/hp.obo.gz",
+      "git_blob_sha1": "495b204157c64a2738710f5d1d636a4360607e83",
+      "bytes": 612811
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-9/hp.obo.gz",
+      "date": "2011-09-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-9/hp.obo.gz",
+      "git_blob_sha1": "0d434132816bb265328e2620a32f138bf47d7325",
+      "bytes": 612978
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-10/hp.obo.gz",
+      "date": "2011-10-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-10/hp.obo.gz",
+      "git_blob_sha1": "85f9d12551b9968d9ff1f78b8cc0ddc299514c7e",
+      "bytes": 612998
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-11/hp.obo.gz",
+      "date": "2011-11-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-11/hp.obo.gz",
+      "git_blob_sha1": "5255af4ba0ab7d0471a0f2b0d7062844c5f75fc8",
+      "bytes": 614539
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-12/hp.obo.gz",
+      "date": "2011-12-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-12/hp.obo.gz",
+      "git_blob_sha1": "4bd1fbaf9e706661bb11c29a61131d6734b1b9d4",
+      "bytes": 619505
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-1/hp.obo.gz",
+      "date": "2012-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-1/hp.obo.gz",
+      "git_blob_sha1": "908edfbddba0fbab5a2f2d2e7e27e58d88a539cd",
+      "bytes": 642778
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-2/hp.obo.gz",
+      "date": "2012-02-29",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-2/hp.obo.gz",
+      "git_blob_sha1": "d84091f51bcb4611e9f312d3e01100cc22b281dc",
+      "bytes": 566912
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-3/hp.obo.gz",
+      "date": "2012-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-3/hp.obo.gz",
+      "git_blob_sha1": "60566eeb099aa2cd602da2eab2994b034b1a7073",
+      "bytes": 567964
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-4/hp.obo.gz",
+      "date": "2012-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-4/hp.obo.gz",
+      "git_blob_sha1": "ed3161bcd24d9b2dee3908b44a08b1c10e60a920",
+      "bytes": 582086
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-5/hp.obo.gz",
+      "date": "2012-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-5/hp.obo.gz",
+      "git_blob_sha1": "b0d631d8ab6cb7346c3f72275aceb9a8ebe28069",
+      "bytes": 625909
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-6/hp.obo.gz",
+      "date": "2012-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-6/hp.obo.gz",
+      "git_blob_sha1": "60bc4d6becf1422b826f6ac7be3fde3f8e2e4f3f",
+      "bytes": 639391
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-7/hp.obo.gz",
+      "date": "2012-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-7/hp.obo.gz",
+      "git_blob_sha1": "558cac1e723804e69580eb0828f1bbbb48e7e045",
+      "bytes": 659408
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-8/hp.obo.gz",
+      "date": "2012-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-8/hp.obo.gz",
+      "git_blob_sha1": "f73f33f8df1ef5d5fa30766f7d099c1b352b9287",
+      "bytes": 672532
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-9/hp.obo.gz",
+      "date": "2012-09-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-9/hp.obo.gz",
+      "git_blob_sha1": "8ce102554256b1a0098634b8b7910c99081f42e0",
+      "bytes": 680718
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-10/hp.obo.gz",
+      "date": "2012-10-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-10/hp.obo.gz",
+      "git_blob_sha1": "7759dcae4cd50a5f9f0a861e7905b7d9a6f83a61",
+      "bytes": 685419
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-11/hp.obo.gz",
+      "date": "2012-11-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-11/hp.obo.gz",
+      "git_blob_sha1": "a8c769921ac40fb4ecea5d532b9098278519866c",
+      "bytes": 685506
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-12/hp.obo.gz",
+      "date": "2012-12-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-12/hp.obo.gz",
+      "git_blob_sha1": "911a60aa86b8b957a712f7832fbff53e50d2c856",
+      "bytes": 686175
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-01/hp.obo.gz",
+      "date": "2013-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-01/hp.obo.gz",
+      "git_blob_sha1": "0f61e1b6cd0d912511b61f8562d5ca8ca69b6dc9",
+      "bytes": 686251
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-02/hp.obo.gz",
+      "date": "2013-02-28",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-02/hp.obo.gz",
+      "git_blob_sha1": "ada259e417706ced9d0214d4f079b394b6c9dbe6",
+      "bytes": 687035
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-03/hp.obo.gz",
+      "date": "2013-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-03/hp.obo.gz",
+      "git_blob_sha1": "970e1ef20675fd04712621843ba10f73a8e8a79b",
+      "bytes": 691026
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-04/hp.obo.gz",
+      "date": "2013-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-04/hp.obo.gz",
+      "git_blob_sha1": "313e81c0456302c925aebfb6b5ecb6b8f6b14c45",
+      "bytes": 693575
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-05/hp.obo.gz",
+      "date": "2013-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-05/hp.obo.gz",
+      "git_blob_sha1": "e921400af12723c76236d5cebd6e0ce5df394230",
+      "bytes": 702305
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-06/hp.obo.gz",
+      "date": "2013-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-06/hp.obo.gz",
+      "git_blob_sha1": "de7a065c3d7d2faa5852508419e59d86e256d498",
+      "bytes": 706052
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-07/hp.obo.gz",
+      "date": "2013-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-07/hp.obo.gz",
+      "git_blob_sha1": "7e61083be83e722b1ab1719fa61806a1ba630b17",
+      "bytes": 711018
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-08/hp.obo.gz",
+      "date": "2013-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "archive_date_bound": "2013-08-31",
+      "header_dates": [
+        "2013-06-14",
+        "2013-07-30"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-08/hp.obo.gz",
+      "git_blob_sha1": "990602188bafd45de740b1800e910dc5ce68f898",
+      "bytes": 711034,
+      "sha256": "39f9464c3be722eaebd104c17defefe8df24d4245cf69a53f1b85f0b02a8d754"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_1/hpo/artefacts/hp.obo.gz",
+      "date": "2014-12-21",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2014-01-12",
+      "header_dates": [
+        "2014-12-21"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_1/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "c7a66afebc75aaf66853c47fd05bde41e824e4a7",
+      "bytes": 856808,
+      "sha256": "f481a8c0bc9080198c751b6fa3a8342d6977a90be9c5ffe85c593c400654b798"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_30/hpo/artefacts/hp.obo.gz",
+      "date": "2014-08-03",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_30/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "28af076c3f817199076bfc4bc1e3667539852615",
+      "bytes": 793323,
+      "sha256": "fc93e8f2a13279ab8d28f5efe16432606a24c83e17e263c9919bf5425abbae14"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_31/hpo/artefacts/hp.obo.gz",
+      "date": "2014-08-10",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_31/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "331c0cd4284ea96c260b3ae30c34c061fb1533e6",
+      "bytes": 794317,
+      "sha256": "c893818b8a5dbe6d8d536d973926c2ed477ccc213bdbbedcb7fd10973c9f2f76"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_32/hpo/artefacts/hp.obo.gz",
+      "date": "2014-08-17",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_32/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "87dc8b0ff71c1b801f3b637d793392a769f904e4",
+      "bytes": 794354,
+      "sha256": "edcae369eaa42fe8173e18af56833b3e81c69a502a48d824fbf43b9f83eaad52"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_33/hpo/artefacts/hp.obo.gz",
+      "date": "2014-08-24",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2014-08-24",
+      "header_dates": [
+        "2014-06-25",
+        "2014-08-11"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_33/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "d74d62984b3045773b23eca3ea52dfebc29c2c60",
+      "bytes": 794352,
+      "sha256": "be41fc8c4d0e7fd4b503a0bd646f5205a61096ac95990fb9f105a76c2c73b096"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_34/hpo/artefacts/hp.obo.gz",
+      "date": "2014-08-31",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2014-08-31",
+      "header_dates": [
+        "2014-06-25",
+        "2014-08-23"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_34/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "ba472e8dc67c33e4717e77e90f8c7e326f04a1b0",
+      "bytes": 795272,
+      "sha256": "2ba39529b7cd49892f3a5e2ddde85c4bdbb31b3ec6e4803484f886941a339195"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_35/hpo/artefacts/hp.obo.gz",
+      "date": "2014-09-07",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_35/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "8bdb491656807ba49f43fe0f12a5c4422a982cc6",
+      "bytes": 803472,
+      "sha256": "b77fd8023a7c0dcbd97c7c643ff1a94e64dae43053992110030f379398593065"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_36/hpo/artefacts/hp.obo.gz",
+      "date": "2014-09-14",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_36/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "8bdb491656807ba49f43fe0f12a5c4422a982cc6",
+      "bytes": 803472,
+      "sha256": "b77fd8023a7c0dcbd97c7c643ff1a94e64dae43053992110030f379398593065"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_37/hpo/artefacts/hp.obo.gz",
+      "date": "2014-09-21",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_37/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "045874fcafee1d9f68cc39d261624f3f7f15c9f4",
+      "bytes": 803473,
+      "sha256": "0b4a3937b6373d8c020312bb05a06e5489dea12d677feac028b9968afa1e8be9"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_38/hpo/artefacts/hp.obo.gz",
+      "date": "2014-09-28",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_38/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "86065e7255387208b3c6e5e9e62b537d9d77919b",
+      "bytes": 806333,
+      "sha256": "206d4ce6b0783a64a361bc338770f54f32518df6b857300fcb2d0bb1606702cf"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_39/hpo/artefacts/hp.obo.gz",
+      "date": "2014-10-05",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_39/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "314b5e17172cbf152eff303e995f2842cc6b13d3",
+      "bytes": 806318,
+      "sha256": "1d457bd31a38e0bc70d038a20002919608c0894588449f7c4d8466cf0ba1beca"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_40/hpo/artefacts/hp.obo.gz",
+      "date": "2014-10-12",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_40/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "585c451d8fc4b2127976074c5145a0b365a87be0",
+      "bytes": 807941,
+      "sha256": "f360f7ea09d1bc7d71199817e570d558501480445175aa76984d0bb8752fd877"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_41/hpo/artefacts/hp.obo.gz",
+      "date": "2014-10-19",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_41/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "6e8c5a4f71776481f2c0b2879a81a765542f17ef",
+      "bytes": 808732,
+      "sha256": "7fb9257215a22818cd596689d39eb01e9917294708202e306b0fce879375a185"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_42/hpo/artefacts/hp.obo.gz",
+      "date": "2014-10-26",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_42/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "87a9186de9aabeb9189378b415ecb38c8d9b0d4c",
+      "bytes": 839001,
+      "sha256": "3a55f5fe493f20219dbec7bf6b3fc470407ffda57bfa74be6ea80170ddf2541d"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_43/hpo/artefacts/hp.obo.gz",
+      "date": "2014-11-02",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_43/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "4deb0dd41bab4ec6432c1655643f56b4aa3f9d77",
+      "bytes": 839559,
+      "sha256": "9d49ca5557568d6e26d6bbf1ba923f130504766e46b265b2d235f89b2806c5e2"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_44/hpo/artefacts/hp.obo.gz",
+      "date": "2014-11-09",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_44/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "20a4793e8e123a25194d316a46bbd50c00d7cb1a",
+      "bytes": 840417,
+      "sha256": "4861a50fc2365e4d8d022b8c974ef45153a84d8caf7dbce70a6bd8cc34f2b6b2"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_45/hpo/artefacts/hp.obo.gz",
+      "date": "2014-11-16",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2014-11-16",
+      "header_dates": [
+        "2014-11-08"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_45/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "0c19f8981ac881b06a9d13da2d41bea9a2131868",
+      "bytes": 841615,
+      "sha256": "e8e63c537d4461a524d7dc17877dc65490e3119220b0a581ce36743c540809ce"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_46/hpo/artefacts/hp.obo.gz",
+      "date": "2014-11-23",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_46/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "b7c596f733b3da33c445542093545f49b8d1077b",
+      "bytes": 843316,
+      "sha256": "693268de7a36b12e33bc9165f38c36ded9d2f0e61a92fe81ca14348d029a63c6"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_47/hpo/artefacts/hp.obo.gz",
+      "date": "2014-11-30",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2014-11-30",
+      "header_dates": [
+        "2014-11-18"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_47/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "73c702ea86f741b735ff44d160db4c52ae08ee80",
+      "bytes": 843848,
+      "sha256": "1c444bf44437bff4451fefb13f6f6003b637ad68ac2bd76fdb69a5f28949ae09"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_48/hpo/artefacts/hp.obo.gz",
+      "date": "2014-12-07",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_48/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "57fd2a616726cd6f9b723a7800e6db96801a3c23",
+      "bytes": 845093,
+      "sha256": "134a55d678f507832787599f440da8162c91b8daf700078c6b412c484334520c"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_49/hpo/artefacts/hp.obo.gz",
+      "date": "2014-12-14",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2014-12-14",
+      "header_dates": [
+        "2014-12-06"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_49/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "f1a44343c8d3ab69986238a5cac9c1d51f5c2cbc",
+      "bytes": 849291,
+      "sha256": "c211fcad74cd5fea66246050419387bc15055efa4306108d57a32932a282b08a"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_50/hpo/artefacts/hp.obo.gz",
+      "date": "2014-12-21",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_50/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "afc63265071aa64cc44d7fb9b709dca2c735dc44",
+      "bytes": 851031,
+      "sha256": "7a77d3f4b1c1470804769399f7aaa13094fedc78450fdc584760a6c4df4b66dd"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_51/hpo/artefacts/hp.obo.gz",
+      "date": "2014-12-28",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2014-12-28",
+      "header_dates": [
+        "2014-12-17"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_51/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "4c8f52cd58a5b26b502e72fc9ec2bea9737f6702",
+      "bytes": 856748,
+      "sha256": "441911f2cdd88c431aca0dfe4158491641976ecf5eee93653c351cc0e4eda22e"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_52/hpo/artefacts/hp.obo.gz",
+      "date": "2015-01-04",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_52/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "c7a66afebc75aaf66853c47fd05bde41e824e4a7",
+      "bytes": 856808,
+      "sha256": "f481a8c0bc9080198c751b6fa3a8342d6977a90be9c5ffe85c593c400654b798"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_1/hpo/artefacts/hp.obo.gz",
+      "date": "2015-01-11",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_1/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "79ffe8817ee097fc909eef3ec09fdef364e10f6a",
+      "bytes": 859797
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_2/hpo/artefacts/hp.obo.gz",
+      "date": "2015-01-18",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_2/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "53ff23ac741fb40ca538475f3d0fbf66c2693407",
+      "bytes": 859799,
+      "sha256": "5ddf3ff21eed34cbfb5dc43102089deec60dd6100e5e569b1378e41dcd17b153"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_3/hpo/artefacts/hp.obo.gz",
+      "date": "2015-01-25",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_3/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "2a7fdccd613cceb19feed4f997a0b3e5d17b93ae",
+      "bytes": 861936
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_4/hpo/artefacts/hp.obo.gz",
+      "date": "2015-02-01",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_4/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "ca910674860c6727fb299097b1e4077610d5e78c",
+      "bytes": 864910
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_5/hpo/artefacts/hp.obo.gz",
+      "date": "2015-02-08",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_5/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "d1dd18a4c1d1f3f38094b971504a609659136f2a",
+      "bytes": 866035
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_6/hpo/artefacts/hp.obo.gz",
+      "date": "2015-02-15",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_6/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "5370f38a7d3b1191ccea013e5bcc41ae19fad4a5",
+      "bytes": 866032
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_7/hpo/artefacts/hp.obo.gz",
+      "date": "2015-02-22",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_7/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "9e7ee87753af7051555b152c73aa304db8a3c708",
+      "bytes": 866938
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_8/hpo/artefacts/hp.obo.gz",
+      "date": "2015-03-01",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_8/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "f63b4bca41c20f727a82b5ac49ad15129a7d9fb1",
+      "bytes": 867565
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_9/hpo/artefacts/hp.obo.gz",
+      "date": "2015-03-08",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_9/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "b7ed98e10f35172c50039ba39f4d88fa844e967b",
+      "bytes": 868248
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_10/hpo/artefacts/hp.obo.gz",
+      "date": "2015-03-15",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-03-15",
+      "header_dates": [
+        "2015-03-07"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_10/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "47f2501fa03ed690d980273d0504015a4579cc75",
+      "bytes": 868947,
+      "sha256": "ee3b238ae96de741a1ebcd1a9963fe16e91b0bf916dca79a0649c6d0436c2211"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_11/hpo/artefacts/hp.obo.gz",
+      "date": "2015-03-22",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_11/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "d8b5218d028a9e5004cb1a893841d8d4b986def2",
+      "bytes": 869351
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_12/hpo/artefacts/hp.obo.gz",
+      "date": "2015-03-29",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_12/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "9a407cf77d31d414de7d80cfff5e5247582c2d5e",
+      "bytes": 870073
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_13/hpo/artefacts/hp.obo.gz",
+      "date": "2015-04-05",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_13/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "bd6f5c01635ad2a23dbeeacc0cff93aa0494f3e3",
+      "bytes": 870166
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_14/hpo/artefacts/hp.obo.gz",
+      "date": "2015-04-12",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_14/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "d4aaea21a7f38c7806e37477ba038e05ad32f6f6",
+      "bytes": 870811
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_15/hpo/artefacts/hp.obo.gz",
+      "date": "2015-04-19",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_15/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "600a730b9c5a0fda4ad1cdcf3dd63ec92823e8fb",
+      "bytes": 870811
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_16/hpo/artefacts/hp.obo.gz",
+      "date": "2015-04-26",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_16/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "2cad7bf1529691273ee2e800759e3803a0843cd6",
+      "bytes": 872415
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_17/hpo/artefacts/hp.obo.gz",
+      "date": "2015-05-03",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_17/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "084034e853756ee7ec7001d6c45933084977905f",
+      "bytes": 873913
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_18/hpo/artefacts/hp.obo.gz",
+      "date": "2015-05-10",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-05-10",
+      "header_dates": [
+        "2015-04-20"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_18/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "084034e853756ee7ec7001d6c45933084977905f",
+      "bytes": 873913,
+      "sha256": "3c4ebb61784153fc494daa587a7501ed7cd272af6211a36ae9442e6403781c77"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_19/hpo/artefacts/hp.obo.gz",
+      "date": "2015-05-17",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_19/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "272ca3e5d814d7d737d6c7aa52ae4b53bcfbe2ee",
+      "bytes": 873670
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_20/hpo/artefacts/hp.obo.gz",
+      "date": "2015-05-24",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_20/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "be1053b90f1099e639bf8a75db30479f8f42452c",
+      "bytes": 873717
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_21/hpo/artefacts/hp.obo.gz",
+      "date": "2015-05-31",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-05-31",
+      "header_dates": [
+        "2015-05-12"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_21/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "be1053b90f1099e639bf8a75db30479f8f42452c",
+      "bytes": 873717,
+      "sha256": "aaa8816149f6c75a22b5e7ead3415f7cea508179db44117a510a0ff08688d8e0"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_22/hpo/artefacts/hp.obo.gz",
+      "date": "2015-06-07",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_22/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "be1053b90f1099e639bf8a75db30479f8f42452c",
+      "bytes": 873717
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_23/hpo/artefacts/hp.obo.gz",
+      "date": "2015-06-14",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_23/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "6d9a59215afd9740e7ce9e12dfaf2c5322b3ea4f",
+      "bytes": 877418
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_24/hpo/artefacts/hp.obo.gz",
+      "date": "2015-06-21",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_24/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "340ca3bf2a6046839860117a75a10bfce4906cc2",
+      "bytes": 878232
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_25/hpo/artefacts/hp.obo.gz",
+      "date": "2015-06-28",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_25/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "aeed801ec54f0ab11d9729bce02d6dba7b336607",
+      "bytes": 880084
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_26/hpo/artefacts/hp.obo.gz",
+      "date": "2015-07-05",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_26/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "8234cd78041def78825bf40eea783c3f43ea5b23",
+      "bytes": 882783
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_27/hpo/artefacts/hp.obo.gz",
+      "date": "2015-07-12",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_27/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "b2f94667563ee63fe49db0a0de658eef57d54b7d",
+      "bytes": 884595
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_28/hpo/artefacts/hp.obo.gz",
+      "date": "2015-07-19",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_28/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "94f92e4dd3f7486b233abf3cc2ddd210ccba6c96",
+      "bytes": 884786
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_29/hpo/artefacts/hp.obo.gz",
+      "date": "2015-07-26",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-07-26",
+      "header_dates": [
+        "2015-07-18"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_29/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "fde3c3200fa4c78bfe99eb682d74222d97542997",
+      "bytes": 886241,
+      "sha256": "d81713cc1b3b7f4e1fc9397dda7ea9a5b53834f965aae44a1221d44cc369d4d8"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_30/hpo/artefacts/hp.obo.gz",
+      "date": "2015-08-02",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_30/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "8b29b87bc8ea6d0cd87cf619e72e35f82902f7c0",
+      "bytes": 890216
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_31/hpo/artefacts/hp.obo.gz",
+      "date": "2015-08-09",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_31/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "3513b76577bad6fa73b56d8dc13b26995d99b9bf",
+      "bytes": 890598
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_32/hpo/artefacts/hp.obo.gz",
+      "date": "2015-08-16",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_32/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "62e6c3a7e78f661f840cedf30d8af3f36f0c4125",
+      "bytes": 896344
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_33/hpo/artefacts/hp.obo.gz",
+      "date": "2015-08-23",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_33/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "a79c3640562faeaf77a5b762f4ee33d17f328e21",
+      "bytes": 897233
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_34/hpo/artefacts/hp.obo.gz",
+      "date": "2015-08-30",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-08-30",
+      "header_dates": [
+        "2015-08-17"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_34/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "6b9d348e33950ef6fda6df7f480b802c5c436467",
+      "bytes": 897347,
+      "sha256": "d15753643d16b280979d021c463ea6b6efe257fd0ef7d33e3a013db29d6f8fba"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_37/hpo/artefacts/hp.obo.gz",
+      "date": "2015-09-20",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_37/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "43184464b19f71a4c48febb0a6880cec84261e7e",
+      "bytes": 899029
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_38/hpo/artefacts/hp.obo.gz",
+      "date": "2015-09-27",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_38/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "2cb1fb697d5dd7b2b5a79dd41af463419762a65d",
+      "bytes": 899492,
+      "sha256": "90c746bf3d2fa1f89c737cd64a7e3bb7e3d3cb2c99864aaba50434e9e518631e"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_39/hpo/artefacts/hp.obo.gz",
+      "date": "2015-10-04",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-10-04",
+      "header_dates": [
+        "2015-09-26"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_39/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "9912563e0ca0f8f1956f02e222d9f328087e86be",
+      "bytes": 903244,
+      "sha256": "cd9b808b94a909b77fd932dc931e6dd6c20d098d58019be1a6fa3ebd54353301"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_40/hpo/artefacts/hp.obo.gz",
+      "date": "2015-10-11",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-10-11",
+      "header_dates": [
+        "2015-10-02"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_40/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "f7b175a87f5ee173499bd8b81e2c94fdc76c7919",
+      "bytes": 904531,
+      "sha256": "f0f9cd41958e19e4d93eb6756c4704566f03020b7d4c921bcac62abdcd06099a"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_41/hpo/artefacts/hp.obo.gz",
+      "date": "2015-10-18",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_41/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "c3f5651993d155e507f9c65134fafb8ca5683d3e",
+      "bytes": 904594
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_42/hpo/artefacts/hp.obo.gz",
+      "date": "2015-10-25",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_42/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "0322dab9275e23c78f5476b5dfcf375ba4cadb80",
+      "bytes": 899907
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_43/hpo/artefacts/hp.obo.gz",
+      "date": "2015-11-01",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_43/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "b827b0f425dcd76d293f15dadd41a779593a047f",
+      "bytes": 900311
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_44/hpo/artefacts/hp.obo.gz",
+      "date": "2015-11-08",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-11-08",
+      "header_dates": [
+        "2015-10-29"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_44/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "a91921bfa0476716d826dfb023531cdf0ad5e492",
+      "bytes": 900347,
+      "sha256": "279b68d03528b497634e4a2db5c7d6e05df76af3cebf08bb373099507f6c412f"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_45/hpo/artefacts/hp.obo.gz",
+      "date": "2015-11-15",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-11-15",
+      "header_dates": [
+        "2015-11-03"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_45/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "d3b2af4aa732e36929461745276821417fc0f929",
+      "bytes": 900346,
+      "sha256": "cd25989c81b58789745867aff51ccc64e7ab0bc3b88a79d7f5da764b70d58e17"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_46/hpo/artefacts/hp.obo.gz",
+      "date": "2015-11-22",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-11-22",
+      "header_dates": [
+        "2015-11-13"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_46/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "0807dfe7ab5cdf3b00c81e2617f4701dbbd202d5",
+      "bytes": 900346,
+      "sha256": "d1cbe41e82dbdfd944472e136a7f319ba2c4d57402d792652d7bd42f6760ad7b"
+    },
+    {
+      "kind": "ontology",
+      "path": "2016-2017/hp/1699/archive.zip",
+      "member": "archive/hp/hp.obo",
+      "date": "2016-01-13",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "archive_date_bound": "2016-01-13",
+      "header_dates": [
+        "2016-01-13"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/hp/1699/archive.zip",
+      "git_blob_sha1": "6be72adbf8b5385f7c91d3bc9fdf8846e56ef982",
+      "bytes": 2585111,
+      "sha256": "a043a36a4623283433f1e949dc0fa0eba57f269f5d5f48cf736e8686c97ca645"
+    },
+    {
+      "kind": "ontology",
+      "path": "2016-2017/hp/1700/archive.zip",
+      "member": "archive/hp/hp.obo",
+      "date": "2016-04-01",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "archive_date_bound": "2016-04-01",
+      "header_dates": [
+        "2016-04-01"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/hp/1700/archive.zip",
+      "git_blob_sha1": "4d216fd38e7498a5ec798c07e5b3f7826a1dd9cf",
+      "bytes": 2899880,
+      "sha256": "a251d3dab9012e4a9dec2c83f2a8eff21fa3e7357cdfb129d6816febb7537b58"
+    },
+    {
+      "kind": "ontology",
+      "path": "2016-2017/hp/1701/archive.zip",
+      "member": "archive/hp/hp.obo",
+      "date": "2016-07-04",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "archive_date_bound": "2016-07-04",
+      "header_dates": [
+        "2016-07-04"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/hp/1701/archive.zip",
+      "git_blob_sha1": "77c76f70f4ebc10e34875e8c8e3d9bfd01040f95",
+      "bytes": 2922671,
+      "sha256": "2a70800eb57b683680bf9e8cd0e6190ff821ffc5aab115a1e410a6280b434944"
+    },
+    {
+      "kind": "ontology",
+      "path": "2016-2017/hp/1702/archive.zip",
+      "member": "archive/hp/hp.obo",
+      "date": "2016-09-03",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "archive_date_bound": "2016-09-03",
+      "header_dates": [
+        "2016-09-03"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/hp/1702/archive.zip",
+      "git_blob_sha1": "acd0c4d53b0f6eb2ef6364cafa9f67742a7e0a77",
+      "bytes": 2943963,
+      "sha256": "877938bfa879f808eb844517b27cb039f13fd3c8052c8e67fcd2645427d88f45"
+    },
+    {
+      "kind": "ontology",
+      "path": "2016-2017/hp/1703/archive.zip",
+      "member": "archive/hp/hp.obo",
+      "date": "2017-01-23",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "archive_date_bound": "2017-01-23",
+      "header_dates": [
+        "2017-01-23"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/hp/1703/archive.zip",
+      "git_blob_sha1": "5fb7e15e4bb93a00348e949da1275a7056c821bf",
+      "bytes": 2967474,
+      "sha256": "80903821d716dcbf2eb87cb9adbaf1ea4d94527045a172b75bc4e11117d0f0ce"
+    },
+    {
+      "kind": "ontology",
+      "path": "2016-2017/hp/1704/archive.zip",
+      "member": "archive/hp/hp.obo",
+      "date": "2017-02-24",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "archive_date_bound": "2017-02-24",
+      "header_dates": [
+        "2017-02-24"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/hp/1704/archive.zip",
+      "git_blob_sha1": "965bb9230ea87b275aca48bb5336b41a06b95508",
+      "bytes": 2991259,
+      "sha256": "214e9cb582c04ebaed4983359fd39ad445dc1fb2b8da688532968a5551ec9cca"
+    }
+  ],
+  "published_counts": {}
+}

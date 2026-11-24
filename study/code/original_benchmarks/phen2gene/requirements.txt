@@ -1,0 +1,6 @@
+numpy==1.26.4
+PyYAML==6.0.3
+rich==14.2.0
+markdown-it-py==4.2.0
+mdurl==0.1.2
+Pygments==2.21.0

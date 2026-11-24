@@ -1,0 +1,18 @@
+{
+  "100874204": {
+    "canonical_symbol": "ALDH1L1-AS1",
+    "canonical_hgnc_id": "HGNC:40244",
+    "symbols": ["ALDH1L1-AS1", "SLC41A3-AS1"],
+    "source": "https://www.ncbi.nlm.nih.gov/gene/100874204",
+    "source_updated": "2026-08-05",
+    "evidence": "NCBI lists ALDH1L1-AS1 as the official symbol and SLC41A3-AS1 as an alias of the same gene."
+  },
+  "125775236": {
+    "canonical_symbol": "EFCAB3P1",
+    "canonical_hgnc_id": "HGNC:56232",
+    "symbols": ["EFCAB3P1", "HILPDA-AS1"],
+    "source": "https://www.ncbi.nlm.nih.gov/gene/125775236",
+    "source_updated": "2025-09-05",
+    "evidence": "NCBI lists EFCAB3P1 as the official symbol and HILPDA-AS1 as an alias of the same gene."
+  }
+}

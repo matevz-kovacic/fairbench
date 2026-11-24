@@ -1,0 +1,410 @@
+{
+  "budget": {
+    "cpus": 44,
+    "memory_gib": 432
+  },
+  "jobs": {
+    "dates": {
+      "command": [
+        "bash",
+        "-c",
+        "for delay in 0 60 120 300 600 900 1800 1800 3600 3600; do sleep \"$delay\"; if bash code/release_tools/review.sh dates; then exit 0; fi; done; exit 1"
+      ],
+      "deps": [],
+      "cpus": 2,
+      "memory_gib": 16
+    },
+    "common": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "download"
+      ],
+      "deps": [],
+      "cpus": 24,
+      "memory_gib": 96,
+      "environment": {
+        "FAIRBENCH_CPUS": "24",
+        "FAIRBENCH_MEMORY": "384g"
+      }
+    },
+    "reassessment-exomiser": {
+      "command": [
+        "python3",
+        "-I",
+        "-c",
+        "# Download retry for one job of the clean run (policy of the launched plan).\n# The job's command runs unchanged. If, and only if, the job's own status\n# record of that attempt shows a failed transfer, the same command runs again\n# after a wait. Bounded; every attempt is recorded. Checksums stay the job's\n# own: a checksum or size mismatch is never retried, no source is substituted,\n# nothing is skipped or reordered.\nimport ast, glob, json, os, subprocess, sys, time\nfrom datetime import datetime, timezone\n\nJOB, PATTERNS = sys.argv[1], sys.argv[2:]\nCOMMAND = [\"bash\", \"code/release_tools/review.sh\", \"run\", JOB]\nDELAYS = [60, 120, 300, 900, 1800, 3600, 3600, 3600]\nCURL_EXITS = (5, 6, 7, 18, 22, 28, 52, 55, 56, 92)\nRECORD = os.path.join(\"..\", \"operations\", JOB + \".download-retries.jsonl\")\n\n\ndef utc(seconds=None):\n    moment = datetime.now(timezone.utc) if seconds is None else datetime.fromtimestamp(seconds, timezone.utc)\n    return moment.isoformat(timespec=\"seconds\")\n\n\ndef newest_status(since):\n    found = None\n    for pattern in PATTERNS:\n        for path in glob.glob(pattern):\n            try:\n                modified = os.path.getmtime(path)\n                with open(path, encoding=\"utf-8\") as source:\n                    record = json.load(source)\n            except (OSError, ValueError):\n                continue\n            if modified >= since and isinstance(record, dict) and (found is None or modified > found[0]):\n                found = (modified, path, record)\n    return found\n\n\ndef failed_transfer(record):\n    if record.get(\"status\") != \"failed\":\n        return None\n    kind, text, stage = record.get(\"error_type\"), str(record.get(\"error\")), str(record.get(\"stage\"))\n    if stage.startswith(\"download \") and kind == \"HTTPError\" and text.startswith(\"HTTP Error \"):\n        return \"range downloader, \" + text\n    if stage.startswith(\"download \") and kind == \"RuntimeError\" and text.startswith(\"Network recovery exhausted\"):\n        return \"range downloader, network recovery exhausted\"\n    if kind != \"ValueError\":\n        return None\n    try:\n        detail = ast.literal_eval(text)\n    except (ValueError, SyntaxError, MemoryError, RecursionError):\n        return None\n    if not isinstance(detail, dict) or not isinstance(detail.get(\"context\"), dict):\n        return None\n    code, context = detail.get(\"code\"), detail[\"context\"]\n    if code == \"http_transfer_failed\" and context.get(\"curl_exit\") in CURL_EXITS:\n        return \"curl exit \" + str(context[\"curl_exit\"]) + \", HTTP status \" + str(context.get(\"http_status\"))\n    if code == \"range_transfer_failed\" and context.get(\"exit\") in CURL_EXITS:\n        return \"byte range, curl exit \" + str(context[\"exit\"])\n    if code == \"http_timeout\":\n        return \"transfer exceeded its time budget\"\n    return None\n\n\ndef note(entry):\n    line = json.dumps(entry, sort_keys=True)\n    print(\"DOWNLOAD-RETRY \" + line, flush=True)\n    try:\n        with open(RECORD, \"a\", encoding=\"utf-8\") as output:\n            output.write(line + \"\\n\")\n            output.flush()\n            os.fsync(output.fileno())\n    except OSError as error:\n        print(\"DOWNLOAD-RETRY record file not written: \" + str(error), flush=True)\n\n\ndef settle(attempt, allowed, started, code):\n    entry = {\"job\": JOB, \"attempt\": attempt, \"attempts_allowed\": allowed, \"started_utc\": utc(started),\n             \"ended_utc\": utc(), \"exit_code\": code}\n    if code == 0:\n        note(dict(entry, outcome=\"complete\"))\n        return None\n    found = newest_status(started)\n    reason = None\n    if found is not None:\n        kept = (\"status\", \"phase\", \"stage\", \"snapshot\", \"error_type\", \"error\", \"transfer\", \"updated_utc\")\n        entry.update(status_file=found[1], status={key: found[2].get(key) for key in kept})\n        reason = failed_transfer(found[2])\n    if reason is None:\n        note(dict(entry, outcome=\"failed\", decision=\"no failed transfer in the status record of this attempt: not retried\"))\n        return None\n    if attempt == allowed:\n        note(dict(entry, outcome=\"failed\", failed_transfer=reason, decision=\"retry bound exhausted: not retried\"))\n        return None\n    delay = DELAYS[attempt - 1]\n    note(dict(entry, outcome=\"retry\", failed_transfer=reason, wait_seconds=delay))\n    return delay\n\n\ndef main():\n    allowed = len(DELAYS) + 1\n    for attempt in range(1, allowed + 1):\n        started = time.time()\n        code = subprocess.call(COMMAND)\n        try:\n            delay = settle(attempt, allowed, started, code)\n        except Exception as error:\n            print(\"DOWNLOAD-RETRY not evaluated, no retry: \" + repr(error), flush=True)\n            delay = None\n        if code == 0:\n            return 0\n        if delay is None:\n            return code if 0 < code < 256 else 1\n        time.sleep(delay)\n    return 1\n\n\nsys.exit(main())\n",
+        "reassessment-exomiser",
+        "results/native/reassessments/exomiser/*/status.json",
+        "results/native/reassessments/exomiser/*/*/status.json"
+      ],
+      "deps": [],
+      "cpus": 4,
+      "memory_gib": 64
+    },
+    "reassessment-lirical": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "run",
+        "reassessment-lirical"
+      ],
+      "deps": [],
+      "cpus": 2,
+      "memory_gib": 32
+    },
+    "reassessment-phen2disease": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "run",
+        "reassessment-phen2disease"
+      ],
+      "deps": [],
+      "cpus": 2,
+      "memory_gib": 32
+    },
+    "reassessment-phen2gene": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "run",
+        "reassessment-phen2gene"
+      ],
+      "deps": [],
+      "cpus": 2,
+      "memory_gib": 16
+    },
+    "acquire-proof": {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "compose.yaml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "proof-acquire"
+      ],
+      "deps": [],
+      "cpus": 2,
+      "memory_gib": 16
+    },
+    "exomiser": {
+      "command": [
+        "python3",
+        "-I",
+        "-c",
+        "# Download retry for one job of the clean run (policy of the launched plan).\n# The job's command runs unchanged. If, and only if, the job's own status\n# record of that attempt shows a failed transfer, the same command runs again\n# after a wait. Bounded; every attempt is recorded. Checksums stay the job's\n# own: a checksum or size mismatch is never retried, no source is substituted,\n# nothing is skipped or reordered.\nimport ast, glob, json, os, subprocess, sys, time\nfrom datetime import datetime, timezone\n\nJOB, PATTERNS = sys.argv[1], sys.argv[2:]\nCOMMAND = [\"bash\", \"code/release_tools/review.sh\", \"run\", JOB]\nDELAYS = [60, 120, 300, 900, 1800, 3600, 3600, 3600]\nCURL_EXITS = (5, 6, 7, 18, 22, 28, 52, 55, 56, 92)\nRECORD = os.path.join(\"..\", \"operations\", JOB + \".download-retries.jsonl\")\n\n\ndef utc(seconds=None):\n    moment = datetime.now(timezone.utc) if seconds is None else datetime.fromtimestamp(seconds, timezone.utc)\n    return moment.isoformat(timespec=\"seconds\")\n\n\ndef newest_status(since):\n    found = None\n    for pattern in PATTERNS:\n        for path in glob.glob(pattern):\n            try:\n                modified = os.path.getmtime(path)\n                with open(path, encoding=\"utf-8\") as source:\n                    record = json.load(source)\n            except (OSError, ValueError):\n                continue\n            if modified >= since and isinstance(record, dict) and (found is None or modified > found[0]):\n                found = (modified, path, record)\n    return found\n\n\ndef failed_transfer(record):\n    if record.get(\"status\") != \"failed\":\n        return None\n    kind, text, stage = record.get(\"error_type\"), str(record.get(\"error\")), str(record.get(\"stage\"))\n    if stage.startswith(\"download \") and kind == \"HTTPError\" and text.startswith(\"HTTP Error \"):\n        return \"range downloader, \" + text\n    if stage.startswith(\"download \") and kind == \"RuntimeError\" and text.startswith(\"Network recovery exhausted\"):\n        return \"range downloader, network recovery exhausted\"\n    if kind != \"ValueError\":\n        return None\n    try:\n        detail = ast.literal_eval(text)\n    except (ValueError, SyntaxError, MemoryError, RecursionError):\n        return None\n    if not isinstance(detail, dict) or not isinstance(detail.get(\"context\"), dict):\n        return None\n    code, context = detail.get(\"code\"), detail[\"context\"]\n    if code == \"http_transfer_failed\" and context.get(\"curl_exit\") in CURL_EXITS:\n        return \"curl exit \" + str(context[\"curl_exit\"]) + \", HTTP status \" + str(context.get(\"http_status\"))\n    if code == \"range_transfer_failed\" and context.get(\"exit\") in CURL_EXITS:\n        return \"byte range, curl exit \" + str(context[\"exit\"])\n    if code == \"http_timeout\":\n        return \"transfer exceeded its time budget\"\n    return None\n\n\ndef note(entry):\n    line = json.dumps(entry, sort_keys=True)\n    print(\"DOWNLOAD-RETRY \" + line, flush=True)\n    try:\n        with open(RECORD, \"a\", encoding=\"utf-8\") as output:\n            output.write(line + \"\\n\")\n            output.flush()\n            os.fsync(output.fileno())\n    except OSError as error:\n        print(\"DOWNLOAD-RETRY record file not written: \" + str(error), flush=True)\n\n\ndef settle(attempt, allowed, started, code):\n    entry = {\"job\": JOB, \"attempt\": attempt, \"attempts_allowed\": allowed, \"started_utc\": utc(started),\n             \"ended_utc\": utc(), \"exit_code\": code}\n    if code == 0:\n        note(dict(entry, outcome=\"complete\"))\n        return None\n    found = newest_status(started)\n    reason = None\n    if found is not None:\n        kept = (\"status\", \"phase\", \"stage\", \"snapshot\", \"error_type\", \"error\", \"transfer\", \"updated_utc\")\n        entry.update(status_file=found[1], status={key: found[2].get(key) for key in kept})\n        reason = failed_transfer(found[2])\n    if reason is None:\n        note(dict(entry, outcome=\"failed\", decision=\"no failed transfer in the status record of this attempt: not retried\"))\n        return None\n    if attempt == allowed:\n        note(dict(entry, outcome=\"failed\", failed_transfer=reason, decision=\"retry bound exhausted: not retried\"))\n        return None\n    delay = DELAYS[attempt - 1]\n    note(dict(entry, outcome=\"retry\", failed_transfer=reason, wait_seconds=delay))\n    return delay\n\n\ndef main():\n    allowed = len(DELAYS) + 1\n    for attempt in range(1, allowed + 1):\n        started = time.time()\n        code = subprocess.call(COMMAND)\n        try:\n            delay = settle(attempt, allowed, started, code)\n        except Exception as error:\n            print(\"DOWNLOAD-RETRY not evaluated, no retry: \" + repr(error), flush=True)\n            delay = None\n        if code == 0:\n            return 0\n        if delay is None:\n            return code if 0 < code < 256 else 1\n        time.sleep(delay)\n    return 1\n\n\nsys.exit(main())\n",
+        "exomiser",
+        "results/native/main/exomiser/*/status.json"
+      ],
+      "deps": [
+        "common"
+      ],
+      "cpus": 14,
+      "memory_gib": 128
+    },
+    "lirical": {
+      "command": [
+        "python3",
+        "-I",
+        "-c",
+        "# Download retry for one job of the clean run (policy of the launched plan).\n# The job's command runs unchanged. If, and only if, the job's own status\n# record of that attempt shows a failed transfer, the same command runs again\n# after a wait. Bounded; every attempt is recorded. Checksums stay the job's\n# own: a checksum or size mismatch is never retried, no source is substituted,\n# nothing is skipped or reordered.\nimport ast, glob, json, os, subprocess, sys, time\nfrom datetime import datetime, timezone\n\nJOB, PATTERNS = sys.argv[1], sys.argv[2:]\nCOMMAND = [\"bash\", \"code/release_tools/review.sh\", \"run\", JOB]\nDELAYS = [60, 120, 300, 900, 1800, 3600, 3600, 3600]\nCURL_EXITS = (5, 6, 7, 18, 22, 28, 52, 55, 56, 92)\nRECORD = os.path.join(\"..\", \"operations\", JOB + \".download-retries.jsonl\")\n\n\ndef utc(seconds=None):\n    moment = datetime.now(timezone.utc) if seconds is None else datetime.fromtimestamp(seconds, timezone.utc)\n    return moment.isoformat(timespec=\"seconds\")\n\n\ndef newest_status(since):\n    found = None\n    for pattern in PATTERNS:\n        for path in glob.glob(pattern):\n            try:\n                modified = os.path.getmtime(path)\n                with open(path, encoding=\"utf-8\") as source:\n                    record = json.load(source)\n            except (OSError, ValueError):\n                continue\n            if modified >= since and isinstance(record, dict) and (found is None or modified > found[0]):\n                found = (modified, path, record)\n    return found\n\n\ndef failed_transfer(record):\n    if record.get(\"status\") != \"failed\":\n        return None\n    kind, text, stage = record.get(\"error_type\"), str(record.get(\"error\")), str(record.get(\"stage\"))\n    if stage.startswith(\"download \") and kind == \"HTTPError\" and text.startswith(\"HTTP Error \"):\n        return \"range downloader, \" + text\n    if stage.startswith(\"download \") and kind == \"RuntimeError\" and text.startswith(\"Network recovery exhausted\"):\n        return \"range downloader, network recovery exhausted\"\n    if kind != \"ValueError\":\n        return None\n    try:\n        detail = ast.literal_eval(text)\n    except (ValueError, SyntaxError, MemoryError, RecursionError):\n        return None\n    if not isinstance(detail, dict) or not isinstance(detail.get(\"context\"), dict):\n        return None\n    code, context = detail.get(\"code\"), detail[\"context\"]\n    if code == \"http_transfer_failed\" and context.get(\"curl_exit\") in CURL_EXITS:\n        return \"curl exit \" + str(context[\"curl_exit\"]) + \", HTTP status \" + str(context.get(\"http_status\"))\n    if code == \"range_transfer_failed\" and context.get(\"exit\") in CURL_EXITS:\n        return \"byte range, curl exit \" + str(context[\"exit\"])\n    if code == \"http_timeout\":\n        return \"transfer exceeded its time budget\"\n    return None\n\n\ndef note(entry):\n    line = json.dumps(entry, sort_keys=True)\n    print(\"DOWNLOAD-RETRY \" + line, flush=True)\n    try:\n        with open(RECORD, \"a\", encoding=\"utf-8\") as output:\n            output.write(line + \"\\n\")\n            output.flush()\n            os.fsync(output.fileno())\n    except OSError as error:\n        print(\"DOWNLOAD-RETRY record file not written: \" + str(error), flush=True)\n\n\ndef settle(attempt, allowed, started, code):\n    entry = {\"job\": JOB, \"attempt\": attempt, \"attempts_allowed\": allowed, \"started_utc\": utc(started),\n             \"ended_utc\": utc(), \"exit_code\": code}\n    if code == 0:\n        note(dict(entry, outcome=\"complete\"))\n        return None\n    found = newest_status(started)\n    reason = None\n    if found is not None:\n        kept = (\"status\", \"phase\", \"stage\", \"snapshot\", \"error_type\", \"error\", \"transfer\", \"updated_utc\")\n        entry.update(status_file=found[1], status={key: found[2].get(key) for key in kept})\n        reason = failed_transfer(found[2])\n    if reason is None:\n        note(dict(entry, outcome=\"failed\", decision=\"no failed transfer in the status record of this attempt: not retried\"))\n        return None\n    if attempt == allowed:\n        note(dict(entry, outcome=\"failed\", failed_transfer=reason, decision=\"retry bound exhausted: not retried\"))\n        return None\n    delay = DELAYS[attempt - 1]\n    note(dict(entry, outcome=\"retry\", failed_transfer=reason, wait_seconds=delay))\n    return delay\n\n\ndef main():\n    allowed = len(DELAYS) + 1\n    for attempt in range(1, allowed + 1):\n        started = time.time()\n        code = subprocess.call(COMMAND)\n        try:\n            delay = settle(attempt, allowed, started, code)\n        except Exception as error:\n            print(\"DOWNLOAD-RETRY not evaluated, no retry: \" + repr(error), flush=True)\n            delay = None\n        if code == 0:\n            return 0\n        if delay is None:\n            return code if 0 < code < 256 else 1\n        time.sleep(delay)\n    return 1\n\n\nsys.exit(main())\n",
+        "lirical",
+        "results/native/main/lirical/*/status.json"
+      ],
+      "deps": [
+        "common"
+      ],
+      "cpus": 12,
+      "memory_gib": 96
+    },
+    "phrank": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "run",
+        "phrank"
+      ],
+      "deps": [
+        "common"
+      ],
+      "cpus": 2,
+      "memory_gib": 16
+    },
+    "phen2disease": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "run",
+        "phen2disease"
+      ],
+      "deps": [
+        "common"
+      ],
+      "cpus": 4,
+      "memory_gib": 32
+    },
+    "components-exomiser": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "components",
+        "exomiser"
+      ],
+      "deps": [
+        "exomiser"
+      ],
+      "cpus": 4,
+      "memory_gib": 48
+    },
+    "trace-exomiser": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "trace",
+        "exomiser"
+      ],
+      "deps": [
+        "exomiser"
+      ],
+      "cpus": 4,
+      "memory_gib": 48
+    },
+    "components-lirical": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "components",
+        "lirical"
+      ],
+      "deps": [
+        "lirical"
+      ],
+      "cpus": 4,
+      "memory_gib": 48
+    },
+    "trace-lirical": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "trace",
+        "lirical"
+      ],
+      "deps": [
+        "lirical"
+      ],
+      "cpus": 4,
+      "memory_gib": 48
+    },
+    "profiles": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "proof-profiles"
+      ],
+      "deps": [
+        "exomiser",
+        "lirical",
+        "phrank",
+        "phen2disease",
+        "acquire-proof"
+      ],
+      "cpus": 2,
+      "memory_gib": 32
+    },
+    "proof-verification": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "verify-proofs"
+      ],
+      "deps": [
+        "profiles",
+        "components-exomiser",
+        "components-lirical",
+        "trace-exomiser",
+        "trace-lirical"
+      ],
+      "cpus": 2,
+      "memory_gib": 16
+    },
+    "main-analysis": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "analyze-main"
+      ],
+      "deps": [
+        "exomiser",
+        "lirical",
+        "phrank",
+        "phen2disease",
+        "dates"
+      ],
+      "cpus": 2,
+      "memory_gib": 16
+    },
+    "supplement-analysis": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "analyze-supplement"
+      ],
+      "deps": [
+        "main-analysis"
+      ],
+      "cpus": 2,
+      "memory_gib": 32
+    },
+    "established-analysis": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "analyze-established"
+      ],
+      "deps": [
+        "main-analysis"
+      ],
+      "cpus": 2,
+      "memory_gib": 32
+    },
+    "reassessment-analysis": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "analyze-reassessments"
+      ],
+      "deps": [
+        "reassessment-exomiser",
+        "reassessment-lirical",
+        "reassessment-phen2disease",
+        "reassessment-phen2gene"
+      ],
+      "cpus": 2,
+      "memory_gib": 16
+    },
+    "review-analysis": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "analyze-review"
+      ],
+      "deps": [
+        "proof-verification",
+        "main-analysis"
+      ],
+      "cpus": 2,
+      "memory_gib": 32
+    },
+    "displays": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "render-paper"
+      ],
+      "deps": [
+        "main-analysis",
+        "supplement-analysis",
+        "established-analysis",
+        "reassessment-analysis",
+        "review-analysis"
+      ],
+      "cpus": 2,
+      "memory_gib": 16
+    },
+    "final-verification": {
+      "command": [
+        "bash",
+        "code/release_tools/review.sh",
+        "verify"
+      ],
+      "deps": [
+        "displays",
+        "proof-verification"
+      ],
+      "cpus": 4,
+      "memory_gib": 32
+    }
+  },
+  "download_retry": {
+    "purpose": "On a failed download, repeat the job, bounded and recorded. Policy of this plan, not operator action.",
+    "jobs": [
+      "reassessment-exomiser",
+      "exomiser",
+      "lirical"
+    ],
+    "job_command_repeated_unchanged": [
+      "bash",
+      "code/release_tools/review.sh",
+      "run",
+      "<job>"
+    ],
+    "retries_at_most_per_job": 8,
+    "starts_at_most_per_job": 9,
+    "wait_seconds_before_each_retry": [
+      60,
+      120,
+      300,
+      900,
+      1800,
+      3600,
+      3600,
+      3600
+    ],
+    "wait_seconds_in_all": 13980,
+    "retried_only_when": "the job ended with a nonzero exit code and its own status record, written during that attempt, has status \"failed\" and shows a failed transfer: (a) the reassessment's range downloader stopped in a \"download <file>\" stage on an HTTP error status or on its own \"Network recovery exhausted\"; or (b) the shared HTTP adapter reported code http_transfer_failed or range_transfer_failed with a curl exit code listed here, or http_timeout",
+    "curl_exit_codes_retried": [
+      5,
+      6,
+      7,
+      18,
+      22,
+      28,
+      52,
+      55,
+      56,
+      92
+    ],
+    "never_retried": "a checksum, MD5 or size mismatch; an unexpected, transformed or inexact server response; a certificate failure; a local input/output or disk-space error; an interruption; a failure outside a transfer; a failure whose status record is missing, unreadable or older than the attempt. In each of these the job ends failed and its dependants are blocked.",
+    "verification": "unchanged and inside the job: every file, retried or not, is checked against its pinned checksum and size before it is used; a mismatch ends the job",
+    "after_the_bound": "the job ends failed; the scheduler blocks its dependants; nothing is skipped or substituted",
+    "record_of_attempts": "one line per attempt, also the first: ../operations/<job>.download-retries.jsonl and the job's log (lines starting DOWNLOAD-RETRY)",
+    "basis": {
+      "event": "first launch of this candidate, job reassessment-exomiser, 2026-11-19T00:16:36Z: the mirror answered HTTP 404 to the first request for 2406_hg19.zip, 1.6 s after the transfer began; the same file was served to the server from 00:22:57Z",
+      "mirror": "https://g-879a9f.f5dc97.75bc.dn.glob.us/data/",
+      "logs_from_the_workstation": [
+        {
+          "file": "mirror-monitor.log",
+          "sha256": "31e1458172ec4958e4a3480c6464002fa3cce766f98a99d4740631f3ae977c61",
+          "bytes": 33180,
+          "requests": 720,
+          "answered_206": 720,
+          "first_utc": "2026-11-19T01:00:38Z",
+          "last_utc": "2026-11-19T13:11:51Z",
+          "requests_for_2406_hg19": 60,
+          "archives": 12,
+          "median_seconds": 0.93,
+          "slowest_seconds": 5.98
+        },
+        {
+          "file": "mirror-monitor-dense.log",
+          "sha256": "977223f58f79d22a97701c752a18d72e3f744bbe9322b12eeefb8f25731e39f8",
+          "bytes": 184543,
+          "requests": 3838,
+          "answered_206": 3838,
+          "first_utc": "2026-11-19T03:14:56Z",
+          "last_utc": "2026-11-19T14:28:08Z",
+          "requests_for_2406_hg19": 320,
+          "archives": 12,
+          "median_seconds": 0.23,
+          "slowest_seconds": 5.54,
+          "curl_exit_zero": 3838
+        }
+      ],
+      "logs_on_the_server": "../operations/download-retry-basis/",
+      "reading": "one refusal of under six and a half minutes, then no refusal in the logged requests; the first three retries fall inside eight minutes, the later ones allow an outage of about four hours; how often the mirror refuses a file is not known"
+    }
+  }
+}

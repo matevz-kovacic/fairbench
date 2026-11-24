@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "verified_through": "2026-10-23",
+  "engine": {
+    "commit": "2c117fba11f059ce8e4a56de2ac296e3fba19405",
+    "released_at": "2023-06-03",
+    "files": [
+      {
+        "path": "src/model/Phen2Disease/Phen2Disease-double.py",
+        "url": "https://raw.githubusercontent.com/ZhuLab-Fudan/Phen2Disease/2c117fba11f059ce8e4a56de2ac296e3fba19405/src/model/Phen2Disease/Phen2Disease-double.py",
+        "sha256": "516e162180b9c57438d6baec2fbcba1ac7e96ab919ffcdfdafe8f30153e63745",
+        "bytes": 10046,
+        "name": "Phen2Disease-double.py"
+      },
+      {
+        "path": "src/model/Phen2Disease/Phen2Disease-patient.py",
+        "url": "https://raw.githubusercontent.com/ZhuLab-Fudan/Phen2Disease/2c117fba11f059ce8e4a56de2ac296e3fba19405/src/model/Phen2Disease/Phen2Disease-patient.py",
+        "sha256": "dd007f8a506a878527fefe2ed29396c369de9657f3577a11897c47d734af8f0c",
+        "bytes": 9608,
+        "name": "Phen2Disease-patient.py"
+      },
+      {
+        "path": "src/model/Phen2Disease/ontology.py",
+        "url": "https://raw.githubusercontent.com/ZhuLab-Fudan/Phen2Disease/2c117fba11f059ce8e4a56de2ac296e3fba19405/src/model/Phen2Disease/ontology.py",
+        "sha256": "51d8e53b5f63ec2798a21a98c88ca20cae4a2adea31f281f7dcbc3db638be153",
+        "bytes": 11863,
+        "name": "ontology.py"
+      },
+      {
+        "path": "src/model/Similarityscore/gene_integrated/gene_integrated.py",
+        "url": "https://raw.githubusercontent.com/ZhuLab-Fudan/Phen2Disease/2c117fba11f059ce8e4a56de2ac296e3fba19405/src/model/Similarityscore/gene_integrated/gene_integrated.py",
+        "sha256": "714e1a48452888beeae050498098382b26bc4821a4af08feddb9dea50f1dc922",
+        "bytes": 3900,
+        "name": "gene_integrated.py"
+      }
+    ],
+    "evidence": "https://github.com/ZhuLab-Fudan/Phen2Disease/tree/2c117fba11f059ce8e4a56de2ac296e3fba19405"
+  },
+  "unsupported_releases": {
+    "v2023-04-05": "Gene phenotype export has four columns and no disease identifiers; no dated gene-disease export is available."
+  }
+}

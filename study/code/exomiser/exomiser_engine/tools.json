@@ -1,0 +1,22 @@
+{
+  "tool_exomiser_cli_13.3.0": {
+    "url": "https://github.com/exomiser/Exomiser/releases/download/13.3.0/exomiser-cli-13.3.0-distribution.zip",
+    "sha256": "d7b8daf26963c17a21af698403d3e1165c05b16984947e6f0e3ccac4a05aac13",
+    "size": 71484623
+  },
+  "tool_h2_1.4.200": {
+    "url": "https://repo1.maven.org/maven2/com/h2database/h2/1.4.200/h2-1.4.200.jar",
+    "sha256": "3ad9ac4b6aae9cd9d3ac1c447465e1ed06019b851b893dd6a8d76ddb6d85bca6",
+    "size": 2303679
+  },
+  "tool_jannovar_core_0.23": {
+    "url": "https://repo1.maven.org/maven2/de/charite/compbio/jannovar-core/0.23/jannovar-core-0.23.jar",
+    "sha256": "bcfc22b758e144305b9fd6647f090e681433ffc2b83376413dcc8d8fa8f29237",
+    "size": 310157
+  },
+  "tool_jannovar_core_0.24": {
+    "url": "https://repo1.maven.org/maven2/de/charite/compbio/jannovar-core/0.24/jannovar-core-0.24.jar",
+    "sha256": "7d074f0b38076ea92a352767e11f17a023558bbf6fdd2ec02cb29d48d2ebe9bf",
+    "size": 312784
+  }
+}

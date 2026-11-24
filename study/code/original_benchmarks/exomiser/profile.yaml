@@ -1,0 +1,8 @@
+study:
+  id: pheval_2025
+  as_of: 2026-10-31
+data:
+  root: ../../data/original_benchmarks
+results:
+  root: ../../results/original_benchmarks
+resources: resources.json

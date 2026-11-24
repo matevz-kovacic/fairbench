@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "policy": "The release contains code and build recipes and acquires its scientific inputs from their original public providers. The files listed here are the only exceptions. The authors produced them by hand, no provider distributes them and no code can regenerate them. Each is shipped unchanged, pinned by SHA-256 in code/common/data/profile.yaml and listed in code-manifest.json.",
+  "approved_by_author": "2026-11-17",
+  "files": {
+    "code/common/data/authored/gene_discoveries.tsv": {
+      "sha256": "1e4d9a86eb21d8ff0c6b1a2a719fffcbe7b74a265830c370bed2b414f7d5e5e9",
+      "bytes": 163579,
+      "source": "reproduction/d-wave/common/data/evidence/gene_discoveries.tsv",
+      "profile_key": "gene_audit",
+      "content": "Manually reviewed first-report date and PubMed identifier for 523 disease genes: 340 corrected and 183 confirmed verdicts, each naming its reviewer.",
+      "produced_with": "Three rounds of manual review in local one-gene-per-screen HTML pages during October 2026. The pages embed third-party article text and are not redistributed here; their identities are recorded below.",
+      "review_pages": {
+        "audit_review.html": "7bcb78716171218fbdef3552cd4286edefbec9856d7591de267e22b348c7ec1f",
+        "audit_review_round2.html": "c121fd825c03e7a1904fcd368bb65d07ac401db4dc3309b757dc05d7a57ceeb8",
+        "audit_review_round3.html": "21b70515895aa4e5bd735cc16f55b9220c45073826b3a5e60ef620bcd16f87d7"
+      }
+    },
+    "code/common/data/authored/external_discoveries.json": {
+      "sha256": "05cc204ef91bb6fd50263c41ec84904deb181b08d6d85a1855b1696bab1feba2",
+      "bytes": 1466,
+      "source": "reproduction/d-wave/common/data/evidence/external_discoveries.json",
+      "profile_key": "reviewed_discoveries",
+      "content": "One manually reviewed first report that has no PubMed record: the 2017 congress abstract for RAB32, which supersedes the audit's 2019 citation for that gene.",
+      "produced_with": "Author review of the original congress abstract; the record cites its public address and the SHA-256 of the reviewed document."
+    }
+  }
+}

@@ -1,0 +1,59 @@
+Parallel acquisition in the code-only reconstruction
+
+The reviewer command enables parallel acquisition automatically in every native
+service. No external downloader, author dataset bundle, or manual copy is needed.
+The relevant source is common/http.py, common/ranges.py,
+common/download_limits.py and common/parallel_acquisition.py in the export.
+The transport was adapted from CAUSA; parallel-download-provenance.json records
+the exact source hashes. acquisition-overlay.json records every replaced parent.
+
+Defaults (environment overrides are optional):
+  FAIRBENCH_DOWNLOAD_FILES=4          concurrent file owners, across containers
+  FAIRBENCH_DOWNLOADS_PER_HOST=2      concurrent file owners for one source host
+  FAIRBENCH_DOWNLOAD_RANGES=4         range workers per sufficiently large file
+  FAIRBENCH_DOWNLOAD_RESERVE_BYTES=21474836480   20 GiB for other work
+
+Compose mounts the same /download-control directory in all native services.
+Thus starting multiple services does not multiply the file-owner limits. With
+the defaults, payload range concurrency is at most 16 (8 to one source host).
+Small metadata requests are separate; catalogue traversal and PubMed metadata
+acquisition retain their original sequential ordering. Native scoring worker
+counts are separate from network concurrency.
+
+Common inputs:
+  Patient sources are selected before payload acquisition. Independent providers
+  and archives overlap; a publisher checksum list is acquired before its files.
+  HGNC and the reference genome overlap. Patient construction starts only after
+  its prerequisites are available and verified.
+
+Per-method inputs:
+  Exomiser acquires the selected genome/phenotype archives together, then extracts
+  and processes them in the original order. LIRICAL, Phrank and Phen2Disease
+  acquire independent files within each selected snapshot together. The pipeline
+  does not download all historical archives at once or fill disk with future work.
+
+Reassessments:
+  Exomiser retains its existing whole-entity SHA/MD5 range verifier and joins the
+  shared admission pool. The LIRICAL/Phen2Disease historical paths deduplicate
+  shared archives before concurrent acquisition; member extraction stays ordered.
+
+Integrity and storage:
+  No new checksum is invented from HTTP metadata. SHA-pinned files support range
+  resume, exact Content-Range/length checks and final whole-file verification.
+  Unsupported range servers fall back to verified serial transfer. Files without
+  a resumable identity retain their original restart/verification policy.
+  Same-destination locks prevent concurrent writers. Kernel locks release after
+  process failure. Partial chunks survive interruption and are verified on reuse.
+  Disk admission reserves room for both chunks and assembly. Unknown sizes use
+  an exclusive remaining-space budget; small known files avoid range probes.
+  Reservations cover DOWNLOADS, not arbitrary concurrent extraction or scoring.
+  Provision scratch capacity separately and size the reserve for the workload.
+
+Tests:
+  python3 -B -m unittest discover -s reconstruction_tests -v
+  The tests use local synthetic HTTP servers with real curl. They exercise common
+  acquisition, all four main methods, all three retained reassessments, shared
+  host limits across processes, duplicate destinations, crash recovery, low disk,
+  range interruption/resume, ignored/wrong ranges, and checksum corruption.
+  This is transport qualification, not a claim that a full scientific rerun has
+  already completed on an empty server.

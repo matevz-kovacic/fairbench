@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "verified_through": "2026-10-23",
+  "engine": {
+    "version": "1.6",
+    "released_at": "2018-12-13",
+    "name": "phrank-1.6.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/4c/e3/3febcfa44c8a2eb51b3b5c645c0cd42261e92e8278630fc9bfec4b29ab8e/phrank-1.6.tar.gz",
+    "sha256": "85f0f52d417bb0136b2e51bc945af0735f0bd4244f10b12e0a526dc8d28c20cd",
+    "evidence": "https://pypi.org/project/phrank/1.6/"
+  }
+}

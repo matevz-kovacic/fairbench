@@ -1,0 +1,62 @@
+{
+  "base": {
+    "candidate": "github-r13",
+    "images_used_unchanged": {
+      "phrank": "fairbench-release-phrank:code-only-20261116-r13",
+      "source-proof": "fairbench-release-source-proof:code-only-20261116-r13"
+    },
+    "source_manifest_sha256": "b0632042698986043212bdb352cd5cf62ef614295b2678da9b97b8d359ff0c95"
+  },
+  "files": {
+    "removal/README.txt": {
+      "bytes": 4801,
+      "sha256": "44de433c12195c9fda7b5ff2d1b4a891bb61cca11572fe0a49f21404a1633366"
+    },
+    "removal/phrank_removal.py": {
+      "bytes": 33714,
+      "sha256": "ba6131c5d0202aff89f9f609cf4850909cc928fee965a07a6768b8adead688f8"
+    },
+    "removal/removal-plan.json": {
+      "bytes": 7574,
+      "sha256": "9668e192337cc9040f2b7c1924333aeb8c451fe94e3e133d204778c54cca92e7"
+    },
+    "removal/removal_tables.py": {
+      "bytes": 9212,
+      "sha256": "76e2044bd5069308cbb783f3809b7e0320a0a2add084b7c344d28e87bfe33ddc"
+    },
+    "removal/removal_verify.py": {
+      "bytes": 21407,
+      "sha256": "fdb9284e0fa7b4f33d7daedc87fe1ce402ee43af051f911c969c8fd5a5dbffb6"
+    },
+    "removal/run-removal.sh": {
+      "bytes": 9904,
+      "sha256": "18286bbf7a6dd11205b4ae36f49a8d99f5f7b60fa90e66dbeca1503c9962bfe7"
+    },
+    "removal/source_removal.py": {
+      "bytes": 7131,
+      "sha256": "0080dbff7ffc1a956afcc2feaf5c28c54db31bd7a4140b2fc261cb751a27325e"
+    },
+    "removal/tests/fixture_world.py": {
+      "bytes": 8342,
+      "sha256": "9de523f9618a94c6f1b393d411131d5e3b132fd8537443719252c2de1bb73632"
+    },
+    "removal/tests/test_phrank_removal.py": {
+      "bytes": 19924,
+      "sha256": "12cf1b1136c828e231e69aa43c3f5e5b23a25097c3c77f92a4dd3d2aaf17ee4f"
+    },
+    "removal/tests/test_removal_verify.py": {
+      "bytes": 12259,
+      "sha256": "ba9b24fe48e639a6ae526b6b888a2c2ba8ed667316073ef05efe403daeed03de"
+    }
+  },
+  "issued_for_the_public_source": {
+    "difference": "the base source only; every file of the layer has the SHA-256 of the sealed manifest",
+    "sealed_base_source_manifest_sha256": "e9a55f2e08846fe9fb6d3c4d3653184c021f6fd2849de0ab17dffb633ad26ceb",
+    "sealed_manifest_sha256": "f21451c1f94c218f0c6271ee0bd47db351fa1fd39b534d36c8eacd2d0c79bfe1"
+  },
+  "layer": "phrank-source-removal",
+  "plan_sha256": "9668e192337cc9040f2b7c1924333aeb8c451fe94e3e133d204778c54cca92e7",
+  "schema": 1,
+  "scope": "code of a separate sealed execution; no data, no result, no image",
+  "tag": "phrank-removal-20261119-r1"
+}

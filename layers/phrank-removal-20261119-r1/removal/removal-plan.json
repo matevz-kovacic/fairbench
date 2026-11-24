@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "plan_date": "2026-11-19",
+  "status": "Plan of a separate sealed execution. Its freeze receipt is written before any scoring. It is not part of the temporal rerun, whose plan lists an annotation-removal intervention among its excluded expansions.",
+  "prior_work": "The investigators and both reviewers have seen an exploratory source-removal analysis (reviewer round 7, bootstrap seed 20261111) and the dry runs of 2026-11-18. Those numbers are context only. No result of this execution is required to agree with them; a comparison may be produced as a diagnostic and is never a gate.",
+  "question": "At one fixed final resource release, with the patients, the implementation, the candidate policy and the scoring rule of the temporal experiment, how does Phrank's causal-gene credit change when the phenotype associations supported only by the patient's own publication are removed?",
+  "system": "phrank",
+  "release": {
+    "dataset_id": "hpo_2026-09-03",
+    "hpo_release": "v2026-09-01",
+    "files": {
+      "phenotype.hpoa": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72",
+      "genes_to_phenotype.txt": "507a17bff9c49e6329fbd88b1f91734fa7e9fdea5c06304044c0892eb6ab248c"
+    },
+    "other_inputs": "hp.obo and the Phrank 1.6 source are re-acquired from the locations the temporal run recorded and must equal the SHA-256 identities it recorded. The patient catalogue is the temporal run's own, read in place and checked against the identity that run recorded."
+  },
+  "operation": {
+    "name": "sole-source removal of the case publication, across diseases and genes",
+    "implementation": "source_removal.py, the preserved filter, unchanged",
+    "filter_sha256": "0080dbff7ffc1a956afcc2feaf5c28c54db31bd7a4140b2fc261cb751a27325e",
+    "target": "One publication per model: the single PubMed identifier that the patient catalogue records for the case. All patients of one publication share one model. Other identifiers of the same work are recorded and are not targeted.",
+    "row_rule": "An annotation row qualifies only if every reference token of the row is the target publication. A row with no reference, with any token that is not a PubMed identifier or a DOI, with several publications, or with another publication is kept.",
+    "unit": "The positive (disease, phenotype term) assertion. It is removed only when every positive row of that assertion qualifies. Negated rows are not support for a positive assertion.",
+    "removed": "Every row of genes_to_phenotype.txt whose (disease, phenotype term) is a removed assertion: the propagated gene-phenotype associations of every gene and every disease that the publication alone supports, not only the patient's gene or diagnosis. Gene-disease links, the ontology and frequency fields are not changed.",
+    "rebuilt": "The temporal experiment's own normalizer and the unmodified native Phrank 1.6 model load are run on the filtered file, so the term-gene pairs, the candidate set (genes with at least one remaining pair) and every information-content quantity are rebuilt for each publication. Phrank reads the distinct term-gene pairs of the gene file: a removed row whose pair is still carried by another row of the same gene (through another disease) leaves that pair in the model, so a publication can lose rows without any change to its model.",
+    "empty_set": "A publication that supports no assertion alone removes nothing; its model is the untreated model, shown by identical normalized files. An assertion without a positive row never counts as removed."
+  },
+  "population": {
+    "store_wide": "Every patient the temporal run's catalogue accepted, with an NCBI Gene identifier for the causal gene. No date condition applies: the release is fixed.",
+    "matched_cohort": "The patients that have a final-state cell in the temporal run's Phrank store. Reported separately from the store-wide result, each with its own denominator.",
+    "gene_identity": "NCBI Gene identifier from the catalogue, as in the temporal experiment."
+  },
+  "conditions": {
+    "untreated": "The final release as published, scored here again for every patient.",
+    "removed": "The final release after the operation for the patient's publication."
+  },
+  "outcomes": {
+    "scoring": "As in the temporal experiment: fractional Top-1, Top-3 and Top-10 credit from the counts of higher-scoring and tied candidates. Top-1 is reported; Top-3 and Top-10 are kept in the records.",
+    "absent_gene": "A causal gene that is not a candidate after a successfully executed intervention is a valid evaluation with zero credit and stays in the paired denominator. It is part of the effect.",
+    "execution_error": "A separate category. It is never scored as zero credit and never enters a denominator; the execution is complete only when there is none."
+  },
+  "gates": [
+    "The Phrank source inside the executing image equals, file for file, the implementation inventory the temporal run recorded.",
+    "The untreated normalized files equal the SHA-256 identities the temporal run recorded for its final state.",
+    "For every matched-cohort patient the untreated outcome, candidate count, higher-score count and tie count recomputed here equal the temporal run's final-state cell.",
+    "For every publication the filter's row counts recombine to the source row counts, and the identities of the filtered and normalized files are recorded.",
+    "Every score is re-derived by the temporal experiment's independent reference calculation.",
+    "Where the operation leaves the term-gene pairs as published (no gene row removed, or every removed pair still carried by another row), the removed-condition cell equals the untreated cell.",
+    "The assertions removed for each publication equal those the release's provenance audit attributes to that publication alone; this is checked by a separate verification step with the audit's own code. The same step rebuilds, from the audit's table alone, the term-gene pair file of the published release and of every publication's model, and requires the SHA-256 the execution recorded for the file Phrank was given."
+  ],
+  "analysis": {
+    "paired_table": "For every matched-cohort patient the untreated final credit, the historical credit and the removal credit are retained as exact fractions. The directions of the two paired changes (final minus historical, final minus removal) are cross-tabulated, with decreases, increases and unchanged outcomes all shown.",
+    "uncertainty": "Publication-cluster bootstrap by the temporal analysis's own routine and seed policy (10,000 draws).",
+    "interpretation": "Agreement between the historical and the removal contrast, if found, is reported as agreement only. The removal effect is never divided by the temporal increase, and no causal fraction is claimed."
+  },
+  "not_included": [
+    "global removal of all cohort or all store publications",
+    "a zero-frequency variant",
+    "matched-deletion controls",
+    "any other system"
+  ],
+  "precedent": "Variant: sole-source. Scope: across diseases and genes. Stated from our own records only. The relation to the operations of arXiv:2608.14683 and arXiv:2609.02473 is established by the authors from the full texts and is not asserted here.",
+  "records": "A freeze receipt, the identities of every input and of the executing images, one intervention record per publication, two cell stores in the temporal experiment's schema (untreated and removed), an execution record with the gate outcomes, and a separate verification record."
+}

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fairbench"
+version = "0.1.0"
+description = "Temporal contamination in retrospective evaluation of phenotype-driven gene prioritisation: reproducible benchmark"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+    "pyyaml==6.0.3",
+    "numpy==2.4.4",
+    "rich==14.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.0.3",
+    "uv==0.11.14",
+]
+
+[project.scripts]
+fairbench = "fairbench.cli:main"
+
+[tool.setuptools.package-data]
+fairbench = ["java/*"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["common", "measurements", "patients", "container_storage", "exomiser", "lirical", "phrank", "phen2disease", "original_benchmarks"]
+pythonpath = ["."]
+addopts = "-q"

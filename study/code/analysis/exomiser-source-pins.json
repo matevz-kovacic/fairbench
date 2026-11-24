@@ -1,0 +1,94 @@
+{
+  "1711_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/releases/tag/9.0.0",
+    "hpo_annotation_date": ""
+  },
+  "1802_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/releases/tag/10.0.0",
+    "hpo_annotation_date": ""
+  },
+  "1807_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/issues/293",
+    "hpo_annotation_date": ""
+  },
+  "1811_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/issues/301",
+    "hpo_annotation_date": ""
+  },
+  "2003_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/issues/376",
+    "hpo_annotation_date": ""
+  },
+  "2102_phenotype": {
+    "evidence_urls": "https://web.archive.org/web/20210210164537/https://data.monarchinitiative.org/exomiser/latest/",
+    "hpo_annotation_date": ""
+  },
+  "2109_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/releases/tag/13.0.0",
+    "hpo_annotation_date": ""
+  },
+  "2202_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/discussions/424",
+    "hpo_annotation_date": ""
+  },
+  "2209_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/discussions/452",
+    "hpo_annotation_date": "2022-06-11",
+    "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2022-06-11/phenotype.hpoa",
+    "sha256": "26403cb652fd8ce0f4bb80a245583a306a975fef01d393edf958daf3542ed5c0"
+  },
+  "2302_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/discussions/487",
+    "hpo_annotation_date": "2023-01-27",
+    "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2023-01-27/phenotype.hpoa",
+    "sha256": "50fd4cdbf50bf663a17c99599707e44fafcdf3bfb9d7d18253434c12954e62a8"
+  },
+  "2309_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/discussions/527",
+    "hpo_annotation_date": "2023-09-01",
+    "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2023-09-01/phenotype.hpoa",
+    "sha256": "481f0bf33f428a0bdc54b1ebce5addbb116a61b356adab145fd87e2ea4b6c9fa"
+  },
+  "2402_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/discussions/543",
+    "hpo_annotation_date": "2024-02-08",
+    "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2024-02-08/phenotype.hpoa",
+    "sha256": "009ef07404ef2df8455a8a9c42fd66250c37b35a4a67909ea252022257900da9"
+  },
+  "2406_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/discussions/562",
+    "hpo_annotation_date": "2024-04-26",
+    "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2024-04-26/phenotype.hpoa",
+    "sha256": "e6c1a3bdb1737bc8496618098bd32f1abc81775932cb3b33d0ea6938820b75b4"
+  },
+  "2410_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/discussions/581",
+    "hpo_annotation_date": "2024-08-13",
+    "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2024-08-13/phenotype.hpoa",
+    "sha256": "2d7babd28dfd5b098fb08df0653a08c528de773e278ca48f7318de38e0c81427"
+  },
+  "2502_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/discussions/593",
+    "hpo_annotation_date": "2025-01-16",
+    "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2025-01-16/phenotype.hpoa",
+    "sha256": "8180403e2f5de0d8f41890e587d95077ce7f8bb8228d5d7b29dd358b70f0938c"
+  },
+  "2508_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/discussions/611",
+    "hpo_annotation_date": "2025-05-06",
+    "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2025-05-06/phenotype.hpoa",
+    "sha256": "c58e5296828054d5e9eca80297944e05b4b72f8610d58dc51405fdc99284cad3"
+  },
+  "2512_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/discussions/626",
+    "hpo_annotation_date": "2025-11-24",
+    "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2025-11-24/phenotype.hpoa",
+    "sha256": "1f161ec53897d54abc87a817cf08e722dfddbf34d4eb9bba74f260b074451aad"
+  },
+  "2602_phenotype": {
+    "evidence_urls": "https://github.com/exomiser/Exomiser/discussions/640",
+    "hpo_annotation_date": "2026-01-08",
+    "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-01-08/phenotype.hpoa",
+    "sha256": "506d358590b0f0367cd09332bba73a95cd753cd281a9ecaee00a655ced82e422"
+  }
+}

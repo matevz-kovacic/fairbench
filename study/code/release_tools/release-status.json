@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "release": "code-only-20261116-r13",
+  "source_policy": "Original public upstream inputs and explicit producers only; no author-prepared data/results downloads. The only scientific data in Git and image layers are the author-produced inputs named in authored-inputs.json, which no provider distributes and no code can regenerate.",
+  "full_clean_reconstruction_verified": false,
+  "machine": {
+    "ordered": true,
+    "model": "AMD Threadripper PRO 7965WX",
+    "physical_cores": 24,
+    "hardware_threads": 48,
+    "ram_gb_advertised": 512,
+    "standard_disks": [
+      "2 x 1 TB NVMe",
+      "2 x 4 TB NVMe"
+    ],
+    "working_storage_plan": "4 TB nominal usable after mirroring the larger pair; confirm checkout and measure pilot peak",
+    "os": "Ubuntu 26.04 host; pinned Linux amd64 container userspaces unchanged",
+    "order": [
+      "Fairbench",
+      "CAUSA in a clean environment"
+    ]
+  },
+  "gates": [
+    {
+      "id": "publication-metadata",
+      "scope": [
+        "publish"
+      ],
+      "reason": "Author-approved license/citation details and real software repository/archive identifiers remain required before publication."
+    }
+  ],
+  "phase": "source-only clean-server qualification candidate; full scientific rerun not yet executed",
+  "gencc_rerun_decision": {
+    "authorized": "User authorized recomputation with the available original GenCC export even if content differs.",
+    "sha256": "aa6c02723d9fed8baee244f40ea2b78ad3a72dd164a3dd60e79fddad8041a8c9",
+    "metadata_as_of": "2026-11-16",
+    "study_date": "2026-10-23",
+    "scope": "Recompute classification metadata and dependent sensitivity estimates; no change to diagnostic-resource cutoff rules.",
+    "local_discovery_datasets": "The author-reviewed gene-discovery audit is a named authored input (authored-inputs.json), approved by the author on 2026-11-17. Novelty classes combine its reviewed first reports with dated GenCC assertions and the public source cohort.",
+    "historical_results": "Preserved separately, not relabelled as new-run results."
+  },
+  "date_adjudication_decision": {
+    "decided": "Author decision of 2026-11-17, before any scoring of this rerun.",
+    "rule": "A source-adjudicated publication date changes the publication record of the 34 patients named in code/patients/temporal-decisions.json and nothing else. Their novelty class stays as the reviewed gene-discovery audit, the dated GenCC assertions and the source cohort determine it.",
+    "replaces": "Earlier candidates of this release, and the corrected analysis of 2026-11-15 for ten of these patients, marked the novelty class of date-adjudicated patients unresolved."
+  },
+  "verification_correction": {
+    "found": "2026-11-17, by rehearsing proof verification on a complete fresh LIRICAL arm before the clean run.",
+    "rule": "The NAV3 scoring witness is verified against the ratio that LIRICAL itself returns, 3.2823875404796876.",
+    "replaces": "Earlier candidates tested 3.282387540479688, the sixteen-digit rendering printed in the supplement. Read as a number it is the neighbouring double, which no native run returns, so the check could not pass. No measurement, cohort or analysis is affected."
+  },
+  "component_source_correction": {
+    "found": "2026-11-18, by reading every pinned annotation source with the Exomiser component stage's own reader, while the run of the previous candidate was in progress.",
+    "defect": "The stage dropped every line beginning with '#' before it read the column header. The annotation releases 2022-06-11 and 2023-01-27, pinned for 2209_phenotype and 2302_phenotype, declare their columns in a header line that begins with '#'. The stage would have stopped with a missing-column error at the first state that uses them, after every native system had finished.",
+    "rule": "The stage reads annotation sources through analysis/cohort_source/hpo_source_reader.py. That reader accepts the two published header layouts and stops on any other header or on a row whose column count differs from its header.",
+    "scope": "Only analysis/exomiser_components.py changes. No measurement, cohort or scoring image is affected. The LIRICAL component stage keeps the earlier reading pattern: every annotation release it reads, 2024-07-01 onward, has the later layout. The Phrank and Phen2Disease profile stage reads the final release only.",
+    "checks": "Unit tests use both header lines with synthetic rows. release_tools/check_source_pins.py, run during acceptance, fetches every pinned annotation source by its pin and reads it with the stage's reader."
+  },
+  "pending_execution_checks": [
+    "Execute the complete original-upstream preparation on an empty server.",
+    "Run all four native systems and original-benchmark reassessments; require complete schedules and preservation checks.",
+    "Run all-release provenance/accounting, native component replays and selected full diagnostic traces.",
+    "Regenerate numerical displays and manually reconcile manuscript prose with the new results."
+  ],
+  "execution_profile": {
+    "native_systems_in_parallel": 1,
+    "exomiser_batch_workers": 6,
+    "lirical_patient_workers": 6,
+    "compose_cpus": 24,
+    "compose_memory": "384g",
+    "native_heap_per_worker": "8g",
+    "download_files": 4,
+    "download_files_per_host": 2,
+    "ranges_per_large_file": 4,
+    "download_reserve_bytes": 21474836480
+  },
+  "review_additions": [
+    "Per-state read-only causal-variant store audit",
+    "Post-scoring causal-gene native record retention",
+    "Endpoint-defined source trajectories and baseline-annotated sensitivity",
+    "Separate cohort-wide profile/component/full-output counts",
+    "Timestamped review-informed freeze before native runs"
+  ]
+}

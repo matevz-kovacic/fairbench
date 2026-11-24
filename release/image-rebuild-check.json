@@ -1,0 +1,359 @@
+{
+ "what": "All images of study/compose.yaml rebuilt from this tree without the build cache, and compared with images built from the frozen source.",
+ "built_from": {
+  "study_manifest_sha256": "b0632042698986043212bdb352cd5cf62ef614295b2678da9b97b8d359ff0c95",
+  "how": "an archive of the committed tree (git archive HEAD:study)"
+ },
+ "build": {
+  "started_utc": "2026-11-24T14:38:14Z",
+  "ended_utc": "2026-11-24T14:48:26Z",
+  "exit_code": 0,
+  "build_cache": "not used"
+ },
+ "compared_with": "the images built from the frozen source on the authors' workstation (17 and 18 November 2026); the images of the reported run no longer exist",
+ "status": "passed",
+ "repository_files": "every file of an image that comes from this repository was compared by SHA-256",
+ "images": [
+  {
+   "image": "analysis",
+   "rebuilt_id": "sha256:852ddc9b07e5a8a190bec10ed1a5c675d41038ea82c48601923ff71df811561f",
+   "compared_with_id": "sha256:8c52b777cce739d9abd00d2ccdfd7c69bde2be56edde42cf2b3d28692b062a54",
+   "compared_with_built": "2026-11-18",
+   "repository_files": 249,
+   "identical": 248,
+   "passed": true,
+   "differ_from_the_frozen_source_by_design": [
+    {
+     "path": "/opt/release/manuscript-claims.json",
+     "file": "code/release_tools/manuscript-claims.json",
+     "change": "re-bound to the final text"
+    }
+   ]
+  },
+  {
+   "image": "components-exomiser",
+   "rebuilt_id": "sha256:fea3bcdc5103f61382d10fe880e3f1f786c069173e92f614d825d4c24f81cd25",
+   "compared_with_id": "sha256:2d03bc50536b088d63e0cbb8d258d7e7efa0043ccefab1de59dbd3e21f719ed4",
+   "compared_with_built": "2026-11-18",
+   "repository_files": 244,
+   "identical": 244,
+   "passed": true
+  },
+  {
+   "image": "components-lirical",
+   "rebuilt_id": "sha256:63d0073f9db2b8a9a80a01b032e8be71af1c7b906966b55be149c86d9cc69733",
+   "compared_with_id": "sha256:f526d54e734eb49cd4450d0beb41a00a3867c9dbbd3789e2154fcd24e1a80c8f",
+   "compared_with_built": "2026-11-18",
+   "repository_files": 180,
+   "identical": 180,
+   "passed": true
+  },
+  {
+   "image": "exomiser",
+   "rebuilt_id": "sha256:e09bada33dc23a363a8dccbc28c02532eb8ea5114def9216745d9f42d8d76b58",
+   "compared_with_id": "sha256:d2fd32129fcf8b0cdbf03e942b13415417e5b2dd4cb4fd2fae4be77c3651b01b",
+   "compared_with_built": "2026-11-17",
+   "repository_files": 226,
+   "identical": 226,
+   "passed": true
+  },
+  {
+   "image": "lirical",
+   "rebuilt_id": "sha256:76623cdb8440d8f0ba1aaac6132d6f5882c49e08fda23f912df0edc20df38c0a",
+   "compared_with_id": "sha256:9cfdf7a84597ffa2d593fed5e14d2f190cb715756b7320370a41e9cfa12b5f6f",
+   "compared_with_built": "2026-11-17",
+   "repository_files": 162,
+   "identical": 162,
+   "passed": true
+  },
+  {
+   "image": "phen2disease",
+   "rebuilt_id": "sha256:941eb50be2c370cfd920bf0a07ff98225ccc9cc6c7c80e0626b5c96303a23ce6",
+   "compared_with_id": "sha256:17fbfa9936829e828e75827c245689edf8cb4a0f29400ae00502624c959d850f",
+   "compared_with_built": "2026-11-17",
+   "repository_files": 153,
+   "identical": 153,
+   "passed": true
+  },
+  {
+   "image": "phrank",
+   "rebuilt_id": "sha256:ad09203d99e34b9cfb4631a67d59d4281a9ea91c0f9c2d2a345a459491a6799e",
+   "compared_with_id": "sha256:9fa74c27836f663f2e61cacedb79c9a5863c09ca54a93af14271bfa64d086635",
+   "compared_with_built": "2026-11-17",
+   "repository_files": 151,
+   "identical": 151,
+   "passed": true
+  },
+  {
+   "image": "prepare",
+   "rebuilt_id": "sha256:167399917eeec47079f533eedd3b0bd9280f31a45324f4729f8b77123625dbf2",
+   "compared_with_id": "sha256:1aca3588c59b1d9c30efd0a0cf99dd758c34cc539c4278cc5b5cd1342a13ef10",
+   "compared_with_built": "2026-11-17",
+   "repository_files": 106,
+   "identical": 106,
+   "passed": true
+  },
+  {
+   "image": "reassessment-exomiser",
+   "rebuilt_id": "sha256:dfb4a76de3f6ede2003ee5165e74d313fc64105fcdf0125ab21eb2d5f98de4af",
+   "compared_with_id": "sha256:2bb0592cbbcefb75a571c23e7b84751dc8cfd259c2231964332405c2594ee1f0",
+   "compared_with_built": "2026-11-17",
+   "repository_files": 263,
+   "identical": 263,
+   "passed": true
+  },
+  {
+   "image": "reassessment-lirical",
+   "rebuilt_id": "sha256:03eae55006fc98750ad212abc6b9b9f3286d8905a36532b3f0ad4597a154b18d",
+   "compared_with_id": "sha256:85e151cb26a126836d83e47d62f7de3677ee75f92c00d6fe184ce30a0be5a4a7",
+   "compared_with_built": "2026-11-17",
+   "repository_files": 151,
+   "identical": 151,
+   "passed": true
+  },
+  {
+   "image": "reassessment-phen2disease",
+   "rebuilt_id": "sha256:6d850725065ac98f44e5c756713441750d118943c49c2a42278cbec0a64e7149",
+   "compared_with_id": "sha256:aaf3772e07b29492a1d50c1ac8426a63e7908e5041db01232a44c768f985ca19",
+   "compared_with_built": "2026-11-17",
+   "repository_files": 148,
+   "identical": 148,
+   "passed": true
+  },
+  {
+   "image": "reassessment-phen2gene",
+   "rebuilt_id": "sha256:9fa0fde0e544fa7647edd2ebd323d2cd5b6ad116b240ad7f93a4a72b3bb45cc7",
+   "compared_with_id": "sha256:4d675c3a04547a6fb473ce2808803c9bf3a737b393eaa9d657fe0e8fc45fcb30",
+   "compared_with_built": "2026-11-17",
+   "repository_files": 150,
+   "identical": 150,
+   "passed": true
+  },
+  {
+   "image": "reviewer",
+   "rebuilt_id": "sha256:cf1fe5be2589e170256ff2418e6e5c1648223dfd35ae59fe1da59967b9df38fc",
+   "compared_with_id": "sha256:ef3bcb85d6421ccb8ecef3cffb5ab700510530596afa834ceecf41988d6e2d79",
+   "compared_with_built": "2026-11-18",
+   "repository_files": 30,
+   "identical": 29,
+   "passed": true,
+   "differ_from_the_frozen_source_by_design": [
+    {
+     "path": "/opt/release/manuscript-claims.json",
+     "file": "code/release_tools/manuscript-claims.json",
+     "change": "re-bound to the final text"
+    }
+   ]
+  },
+  {
+   "image": "source-proof",
+   "rebuilt_id": "sha256:0c24800a7a036bbc6d6dad3984f4d120aa94590f2eb5877635a8de5696880833",
+   "compared_with_id": "sha256:8ca1108d92e62c643b155674605d328bbe34791b4f189db867aa52ba34066f1b",
+   "compared_with_built": "2026-11-17",
+   "repository_files": 17,
+   "identical": 17,
+   "passed": true
+  }
+ ],
+ "package_changes": [
+  {
+   "kind": "dpkg",
+   "package": "ca-certificates",
+   "compared_image": "20260816ubuntu0.24.04.1",
+   "rebuilt_image": "20260816ubuntu0.24.04.2",
+   "images": [
+    "components-exomiser",
+    "components-lirical",
+    "exomiser",
+    "lirical",
+    "phen2disease",
+    "phrank",
+    "prepare",
+    "reassessment-exomiser"
+   ]
+  },
+  {
+   "kind": "dpkg",
+   "package": "ca-certificates-java",
+   "compared_image": "20240118",
+   "rebuilt_image": "20240118ubuntu0.24.04.2",
+   "images": [
+    "components-exomiser",
+    "components-lirical",
+    "exomiser",
+    "lirical",
+    "reassessment-exomiser"
+   ]
+  },
+  {
+   "kind": "dpkg",
+   "package": "libbrotli1",
+   "compared_image": "1.1.0-2build2",
+   "rebuilt_image": "1.1.0-2ubuntu0.1",
+   "images": [
+    "components-exomiser",
+    "components-lirical",
+    "exomiser",
+    "lirical",
+    "phen2disease",
+    "phrank",
+    "prepare"
+   ]
+  },
+  {
+   "kind": "dpkg",
+   "package": "libsqlite3-0",
+   "compared_image": "3.45.1-1ubuntu2.8",
+   "rebuilt_image": "3.45.1-1ubuntu2.11",
+   "images": [
+    "components-exomiser",
+    "components-lirical",
+    "exomiser",
+    "lirical",
+    "phen2disease",
+    "phrank",
+    "prepare",
+    "reassessment-exomiser"
+   ]
+  },
+  {
+   "kind": "dpkg",
+   "package": "libssh-4",
+   "compared_image": "0.10.6-2ubuntu0.5",
+   "rebuilt_image": "0.10.6-2ubuntu0.6",
+   "images": [
+    "components-exomiser",
+    "components-lirical",
+    "exomiser",
+    "lirical",
+    "phen2disease",
+    "phrank",
+    "prepare",
+    "reassessment-exomiser"
+   ]
+  },
+  {
+   "kind": "dpkg",
+   "package": "openjdk-17-jdk-headless",
+   "compared_image": "17.0.21+9-1~deb12u1",
+   "rebuilt_image": "17.0.21.1+2-1~deb12u1",
+   "images": [
+    "reassessment-lirical"
+   ]
+  },
+  {
+   "kind": "dpkg",
+   "package": "openjdk-17-jre-headless",
+   "compared_image": "17.0.21+9-1~deb12u1",
+   "rebuilt_image": "17.0.21.1+2-1~deb12u1",
+   "images": [
+    "reassessment-lirical"
+   ]
+  },
+  {
+   "kind": "dpkg",
+   "package": "openjdk-21-jdk-headless",
+   "compared_image": "21.0.12.1+1-1~24.04.4",
+   "rebuilt_image": "21.0.13.1+2-1~24.04.1",
+   "images": [
+    "components-exomiser",
+    "components-lirical",
+    "exomiser",
+    "lirical",
+    "reassessment-exomiser"
+   ]
+  },
+  {
+   "kind": "dpkg",
+   "package": "openjdk-21-jre-headless",
+   "compared_image": "21.0.12.1+1-1~24.04.4",
+   "rebuilt_image": "21.0.13.1+2-1~24.04.1",
+   "images": [
+    "components-exomiser",
+    "components-lirical",
+    "exomiser",
+    "lirical",
+    "reassessment-exomiser"
+   ]
+  },
+  {
+   "kind": "dpkg",
+   "package": "tzdata",
+   "compared_image": "2026e-0ubuntu0.24.04.1",
+   "rebuilt_image": "2026f-0ubuntu0.24.04.1",
+   "images": [
+    "reassessment-exomiser"
+   ]
+  },
+  {
+   "kind": "java",
+   "package": "openjdk",
+   "compared_image": "openjdk version \"21.0.12.1\" 2026-08-18",
+   "rebuilt_image": "openjdk version \"21.0.13.1\" 2026-11-17",
+   "images": [
+    "components-exomiser",
+    "components-lirical",
+    "exomiser",
+    "lirical",
+    "reassessment-exomiser"
+   ]
+  },
+  {
+   "kind": "pip",
+   "package": "markdown-it-py",
+   "compared_image": "markdown-it-py==4.2.0",
+   "rebuilt_image": "markdown-it-py==4.3.0",
+   "images": [
+    "components-exomiser",
+    "components-lirical",
+    "exomiser",
+    "lirical",
+    "phen2disease",
+    "phrank",
+    "prepare"
+   ]
+  },
+  {
+   "kind": "pip",
+   "package": "packaging",
+   "compared_image": "packaging==26.3",
+   "rebuilt_image": "packaging==26.4",
+   "images": [
+    "analysis"
+   ]
+  }
+ ],
+ "checks_in_the_rebuilt_images": {
+  "passed": 27,
+  "of": 27,
+  "checks": [
+   "compose config",
+   "source check",
+   "plan",
+   "preflight all",
+   "release tests",
+   "workflow tests",
+   "acquisition-ownership tests",
+   "source-proof tests",
+   "prepare --help",
+   "exomiser --help",
+   "lirical --help",
+   "phrank --help",
+   "phen2disease --help",
+   "reassessment-exomiser --help",
+   "reassessment-lirical --help",
+   "reassessment-phen2disease --help",
+   "reassessment-phen2gene --help",
+   "prepare signed-input tests",
+   "exomiser signed-input tests",
+   "lirical signed-input tests",
+   "phrank signed-input tests",
+   "phen2disease signed-input tests",
+   "exomiser runner tests",
+   "lirical runner tests",
+   "follow-up unit tests (components-exomiser)",
+   "follow-up unit tests (components-lirical)",
+   "removal stage tests (phrank)"
+  ]
+ }
+}

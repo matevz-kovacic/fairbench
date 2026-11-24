@@ -1,0 +1,40 @@
+# Shared patient inputs and evidence, independent of the measured system.
+study_date: "2026-10-23"
+# Classification is a retrospective description, not knowledge supplied to a
+# ranker. Its separately dated source was approved for the new full rerun.
+metadata_as_of: "2026-11-16"
+patients:
+  novelty:
+    gencc:
+      url: "https://search.thegencc.org/download/action/submissions-export-tsv"
+      sha256: "aa6c02723d9fed8baee244f40ea2b78ad3a72dd164a3dd60e79fddad8041a8c9"
+      available_at: "2026-11-15"
+    # The authors reviewed these first reports by hand. No provider distributes
+    # them and no code can regenerate them, so they ship with the code as the
+    # named exceptions in release_tools/authored-inputs.json.
+    gene_audit: "authored/gene_discoveries.tsv"
+    gene_audit_sha256: "1e4d9a86eb21d8ff0c6b1a2a719fffcbe7b74a265830c370bed2b414f7d5e5e9"
+    reviewed_discoveries: "authored/external_discoveries.json"
+    reviewed_discoveries_sha256: "05cc204ef91bb6fd50263c41ec84904deb181b08d6d85a1855b1696bab1feba2"
+  preparation:
+    gene_identifiers_url: "https://storage.googleapis.com/public-download-files/hgnc/archive/archive/quarterly/tsv/hgnc_complete_set_2026-10-06.tsv"
+    gene_identifiers_date: "2026-10-06"
+    gene_identifiers_sha256: "8bf6f686e640dbc864a346484626953621b0500d900d26cd085a35c2782d725d"
+    reference_url: "https://ftp.ensembl.org/pub/release-112/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz"
+    reference_compressed_sha256: "d8c3af0094a7bba6125763bad779ec18a81483c739c6ed122094bdf86c187b92"
+    reference_sha256: "1e74081a49ceb9739cc14c812fbb8b3db978eb80ba8e5350beb80d8ad8dfef3b"
+    reference_index_sha256: "0998f61682f4041b11f0d156e1db6dae3e4c743e26643a3f45ea7faea70cb604"
+    normalizer:
+      windows: [wsl, -e, bcftools]
+      posix: [bcftools]
+  sources:
+    - name: phenopacket_store
+      kind: github_release
+      repository: monarch-initiative/phenopacket-store
+      expected_version: "0.1.27"
+      files: [all_phenopackets.zip]
+    - name: benchmark
+      kind: zenodo_record
+      record: 22967674
+      checksums: SHA256SUMS
+      files: [repository_snapshot.tar.gz, vcfs.tar]

@@ -1,0 +1,3 @@
+# Dependencies of independent common-data preparation.
+PyYAML==6.0.3
+rich==14.1.0

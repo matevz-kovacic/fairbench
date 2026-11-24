@@ -1,0 +1,102 @@
+{
+ "what": "The figures of the paper drawn again from this tree, as REPRODUCE.md section 6 describes, and compared with the figure files handed over at the manuscript freeze (paper/results-work/figures/).",
+ "status": "passed",
+ "checked_utc": "2026-11-24T14:50:42+00:00",
+ "study_manifest_sha256": "b0632042698986043212bdb352cd5cf62ef614295b2678da9b97b8d359ff0c95",
+ "script": {
+  "file": "study/paper/results-work/figures.py",
+  "sha256": "d5608856ac3b17c50aadbe1e10a85ebf706ee61e6f7d95cc3a693cdbe25f13c6"
+ },
+ "driver": {
+  "file": "paper/draw_figures.py",
+  "sha256": "aaa9d6a4a3516d0bac2090cc2cd265ca85accc3039d15d567be39e2b5f354678"
+ },
+ "typeface_files": [
+  "BarlowSemiCondensed-Italic.ttf",
+  "BarlowSemiCondensed-Medium.ttf",
+  "BarlowSemiCondensed-Regular.ttf",
+  "BarlowSemiCondensed-SemiBold.ttf"
+ ],
+ "image": {
+  "name": "analysis",
+  "id": "sha256:852ddc9b07e5a8a190bec10ed1a5c675d41038ea82c48601923ff71df811561f",
+  "python": "3.12.12",
+  "matplotlib": "3.10.9",
+  "numpy": "2.4.4",
+  "pandas": "2.3.3"
+ },
+ "tables_read": [
+  {
+   "file": "main-fixed-cohort-trajectories.csv",
+   "sha256": "b8237d09a93b044e27de3f200fdfe6b8bb311fe5a852965221a20eddbbbe3ecd",
+   "the_file_of_the_reported_run": true
+  },
+  {
+   "file": "main-summary.csv",
+   "sha256": "9b7fcdbc83afc6e933c06228fd262acbee1ef903de6ecdf57645747bfe4a36fe",
+   "the_file_of_the_reported_run": true
+  },
+  {
+   "file": "main-trajectories.csv",
+   "sha256": "e7305a89ab58f473f78575794318df497b3625e413aaa3c4b35e78376e4899b4",
+   "the_file_of_the_reported_run": true
+  },
+  {
+   "file": "reassessment-summary.csv",
+   "sha256": "0e92ae7fb9cb4ef81c7cdacf686a4b094868752ff4bbb87dcc7367d36295feb0",
+   "the_file_of_the_reported_run": true
+  }
+ ],
+ "comparison": "the uncompressed content of every stream of the drawn PDF and of the handed PDF, as sets; creation dates and the order of objects are not compared",
+ "figures": [
+  {
+   "figure": "figure-main-results.pdf",
+   "handed_sha256": "6e41b85a4587698534cb0a7ebe5a4820304d27f825af8b8ae8c8670ad8a14ac0",
+   "handed_bytes": 39402,
+   "drawn_bytes": 39396,
+   "streams": 10,
+   "every_stream_identical": true
+  },
+  {
+   "figure": "figure-protocol-schematic.pdf",
+   "handed_sha256": "88ba68ca730e2a095341520163e98b046fd7e19e92a72d494858258fb857601c",
+   "handed_bytes": 30219,
+   "drawn_bytes": 30213,
+   "streams": 13,
+   "every_stream_identical": true
+  },
+  {
+   "figure": "figure-reassessments-included.pdf",
+   "handed_sha256": "2303ec322d18654cc6889b8ce1a274ca2c6a213662aaf044521046e9850c6c57",
+   "handed_bytes": 17507,
+   "drawn_bytes": 17501,
+   "streams": 4,
+   "every_stream_identical": true
+  },
+  {
+   "figure": "figure-S2-all-snapshot-pairs.pdf",
+   "handed_sha256": "4bd9af52b4d1fc530b3f5f3dd06e2876681d0c8e4b8edc1a67cff621dd07af89",
+   "handed_bytes": 20162,
+   "drawn_bytes": 20156,
+   "streams": 8,
+   "every_stream_identical": true
+  },
+  {
+   "figure": "figure-S3-supporting-trajectories.pdf",
+   "handed_sha256": "1be7cf8cd5378b4a5743cd6e3646a68ade04e4724c317f5892091552df9752dc",
+   "handed_bytes": 22580,
+   "drawn_bytes": 22574,
+   "streams": 12,
+   "every_stream_identical": true
+  },
+  {
+   "figure": "figure-time-accuracy.pdf",
+   "handed_sha256": "d0e2e67cd8669fae09c36df259271f6cc17e9b5d30d942dc9511e775ccf4efe2",
+   "handed_bytes": 18320,
+   "drawn_bytes": 18314,
+   "streams": 8,
+   "every_stream_identical": true
+  }
+ ],
+ "drawn_but_not_handed": []
+}

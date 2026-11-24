@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "release": "v2026-09-01",
+  "available_at": "2026-09-03",
+  "pin_basis": "Original upstream files consumed by the evaluated release; these are input identities, not saved classifications or outcomes.",
+  "files": {
+    "phenotype.hpoa": {
+      "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/phenotype.hpoa",
+      "sha256": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72"
+    },
+    "genes_to_phenotype.txt": {
+      "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/genes_to_phenotype.txt",
+      "sha256": "507a17bff9c49e6329fbd88b1f91734fa7e9fdea5c06304044c0892eb6ab248c"
+    }
+  }
+}

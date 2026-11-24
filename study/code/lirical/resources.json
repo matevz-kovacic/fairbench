@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "verified_through": "2026-10-23",
+  "engine": {
+    "version": "2.4.1",
+    "available_at": "2026-06-18",
+    "url": "https://github.com/TheJacksonLaboratory/LIRICAL/releases/download/v2.4.1/lirical-cli-2.4.1-distribution.zip",
+    "sha256": "445cd4975e46e6656b5ae2c04785548bbb4c434664c0423332d09bdffeb32248",
+    "bytes": 32866100
+  },
+  "genomes": [
+    {
+      "id": "2406_hg38",
+      "assembly": "hg38",
+      "available_at": "2024-07-01",
+      "evidence": "https://github.com/exomiser/Exomiser/discussions/562",
+      "date_basis": "data_announcement",
+      "url": "https://g-879a9f.f5dc97.75bc.dn.glob.us/data/2406_hg38.zip",
+      "sha256": "f772186491f825b00881878e96ffa5c91412d0a99a3345f351f429c842deb84b",
+      "bytes": 23507791558
+    },
+    {
+      "id": "2410_hg38",
+      "assembly": "hg38",
+      "available_at": "2024-12-10",
+      "evidence": "https://github.com/exomiser/Exomiser/discussions/581",
+      "date_basis": "data_announcement",
+      "url": "https://g-879a9f.f5dc97.75bc.dn.glob.us/data/2410_hg38.zip",
+      "sha256": null,
+      "bytes": 23510939317
+    },
+    {
+      "id": "2502_hg38",
+      "assembly": "hg38",
+      "available_at": "2025-03-07",
+      "evidence": "https://github.com/exomiser/Exomiser/discussions/593",
+      "date_basis": "data_announcement",
+      "url": "https://g-879a9f.f5dc97.75bc.dn.glob.us/data/2502_hg38.zip",
+      "sha256": null,
+      "bytes": 23535224954
+    },
+    {
+      "id": "2508_hg38",
+      "assembly": "hg38",
+      "available_at": "2025-09-26",
+      "evidence": "https://github.com/exomiser/Exomiser/discussions/611",
+      "date_basis": "data_announcement",
+      "url": "https://g-879a9f.f5dc97.75bc.dn.glob.us/data/2508_hg38.zip",
+      "sha256": "4074bdfcb87a608d9c1183b2b913e191211416c4f351f353d1d2feaa13288cfe",
+      "bytes": 23546255394
+    },
+    {
+      "id": "2512_hg38",
+      "assembly": "hg38",
+      "available_at": "2026-02-28",
+      "evidence": "https://github.com/exomiser/Exomiser/discussions/626",
+      "date_basis": "data_announcement",
+      "url": "https://g-879a9f.f5dc97.75bc.dn.glob.us/data/2512_hg38.zip",
+      "sha256": null,
+      "bytes": 23557715707
+    },
+    {
+      "id": "2602_hg38",
+      "assembly": "hg38",
+      "available_at": "2026-05-13",
+      "evidence": "https://github.com/exomiser/Exomiser/discussions/640",
+      "date_basis": "data_announcement",
+      "url": "https://g-879a9f.f5dc97.75bc.dn.glob.us/data/2602_hg38.zip",
+      "sha256": "2ed14f8b63b5612068591648d8c3c6e34ce9d1c66c08a78990597f78031df447",
+      "bytes": 23576028714
+    }
+  ],
+  "transcripts": {
+    "hg19_ensembl.ser": {
+      "url": "https://zenodo.org/records/5410367/files/ensembl_87_hg19.ser",
+      "md5": "ecaffeaa26531a002e75953c6b309c53",
+      "bytes": 55315810,
+      "available_at": "2021-06-09"
+    },
+    "hg38_ensembl.ser": {
+      "url": "https://zenodo.org/records/5410367/files/ensembl_91_hg38.ser",
+      "md5": "6218669555a52057ee88132edfed0ae2",
+      "bytes": 52612834,
+      "available_at": "2021-06-09"
+    },
+    "hg19_refseq.ser": {
+      "url": "https://zenodo.org/records/5410367/files/refseq_105_hg19.ser",
+      "md5": "b2087f8f3d41d20ad52fb9660853642e",
+      "bytes": 40211498,
+      "available_at": "2021-06-09"
+    },
+    "hg38_refseq.ser": {
+      "url": "https://zenodo.org/records/5410367/files/refseq_109_hg38.ser",
+      "md5": "6b1205bb534adb5ff9e0e569e6fabc5d",
+      "bytes": 51705089,
+      "available_at": "2021-06-09"
+    },
+    "hg19_refseq_curated.ser": {
+      "url": "https://zenodo.org/records/5410367/files/refseq_curated_105_hg19.ser",
+      "md5": "a92fea7b8e37d46c75936783ae326d71",
+      "bytes": 30944202,
+      "available_at": "2021-06-09"
+    },
+    "hg38_refseq_curated.ser": {
+      "url": "https://zenodo.org/records/5410367/files/refseq_curated_109_hg38.ser",
+      "md5": "c2747c4c1b42a75930603d6deda105cf",
+      "bytes": 33181463,
+      "available_at": "2021-06-09"
+    }
+  }
+}

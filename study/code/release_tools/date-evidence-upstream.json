@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "scope": "Original publisher evidence supporting authored date adjudication rules; no payload",
+  "sources": [
+    {
+      "name": "pgbd5-v1-figure1.jpg",
+      "url": "https://www.biorxiv.org/content/biorxiv/early/2023/04/28/2023.04.28.538770/F1.large.jpg",
+      "sha256": "6267a8aa716e75fb4e51c496502e17f60d4da5dde0be54c75ece3ea8a307889d"
+    },
+    {
+      "name": "pgbd5-v1.xml",
+      "url": "https://www.biorxiv.org/content/early/2023/04/28/2023.04.28.538770.source.xml",
+      "sha256": "b995676b4e3589efc601efac5f021541336647dfb47042fc2c6d3e5f4e9b9311",
+      "bytes": 232507
+    },
+    {
+      "name": "pgbd5-v2.xml",
+      "url": "https://www.biorxiv.org/content/early/2023/05/23/2023.04.28.538770.source.xml",
+      "sha256": "665647c0fccf69f3483b524bd6403a5fb5bb1bf443204609f585a5409cc600bc",
+      "bytes": 235151
+    },
+    {
+      "name": "pgbd5-v3-table1.xlsx",
+      "url": "https://www.biorxiv.org/content/biorxiv/early/2024/08/13/2023.04.28.538770/DC3/embed/media-3.xlsx",
+      "sha256": "d3525756bdc26a8c7faccb68ce6a7a7a97f4138a97feeb976d12a050c211eba5",
+      "bytes": 19053
+    },
+    {
+      "name": "pgbd5-v3.xml",
+      "url": "https://www.biorxiv.org/content/early/2024/08/13/2023.04.28.538770.source.xml",
+      "sha256": "e24c74bbe8e41d2a19ec3fabe99a1934809c6b6087284ac7ce78be124131789e",
+      "bytes": 145698
+    },
+    {
+      "name": "rnu5-jackson-v1-table3.xlsx",
+      "url": "https://www.medrxiv.org/content/medrxiv/early/2024/10/06/2024.10.04.24314692/DC3/embed/media-3.xlsx",
+      "sha256": "13bb75af80044de62df971e3ad1beb521e475be341ad4860a12dabffa61fafc4",
+      "bytes": 9722
+    },
+    {
+      "name": "rnu5-jackson-v1.xml",
+      "url": "https://www.medrxiv.org/content/early/2024/10/06/2024.10.04.24314692.source.xml",
+      "sha256": "299f3bfd22cba4d37f8c432899708fa373a57fa069e8de72ae6abf1e960b777c",
+      "bytes": 54319
+    },
+    {
+      "name": "rnu5-nava-final-tables.xlsx",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12165858/supplementaryFiles",
+      "sha256": "f4d6416b393bed3b6bdf9bcf9e7b29b6c66c5ee67dde1c78ef6b25cc3924c7b4",
+      "transport": "Publisher-generated ZIP; authenticate the member, record the acquired archive hash",
+      "member": "41588_2025_2184_MOESM4_ESM.xlsx"
+    },
+    {
+      "name": "rnu5-nava-v1-tables.xlsx",
+      "url": "https://www.medrxiv.org/content/medrxiv/early/2024/10/08/2024.10.07.24314689/DC2/embed/media-2.xlsx",
+      "sha256": "e335152b6565dd0a8fea09247b0b66d0067a3dd86c1d201d7747751615f88b31",
+      "bytes": 312879
+    },
+    {
+      "name": "rnu5-nava-v1.xml",
+      "url": "https://www.medrxiv.org/content/early/2024/10/08/2024.10.07.24314689.source.xml",
+      "sha256": "772501d02d6f2a88d9ff85b60db2e0faba75e14913b1a5ae2b83ee071d9844a4",
+      "bytes": 270272
+    }
+  ]
+}

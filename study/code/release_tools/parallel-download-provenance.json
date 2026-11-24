@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "upstream_code": {
+    "http.py": {
+      "source": "CAUSA code/prepare-data/vendor/fairbench/common/http.py",
+      "sha256": "fa62a52270fe22190475ceff34c15b5c8b8da0fcde5076dbd9eeaa65862a338f"
+    },
+    "ranges.py": {
+      "source": "CAUSA code/prepare-data/vendor/fairbench/common/ranges.py",
+      "sha256": "a8762982f82b56aa07b86f14e7cafd4b05019d0a043f95d3d88b276948027e1c"
+    },
+    "transport_tests": {
+      "source": "CAUSA code/prepare-data/tests/test_range_transport.py",
+      "sha256": "17379bc0755323b6bd06034ecdbbc28b725f01a55e9aa930540ffaec449a0e4d",
+      "adaptation": "Eight transport regressions retained; CAUSA-specific adapter tests replaced by Fairbench integration tests."
+    }
+  },
+  "scope": "Transport and ordered acquisition only; new candidate, never frozen-run promotion",
+  "changes": [
+    "Shared file/host/disk admission",
+    "Small-file range probe avoidance",
+    "Concurrent independent inputs, sequential scientific consumption"
+  ]
+}

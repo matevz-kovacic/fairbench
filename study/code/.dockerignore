@@ -1,0 +1,7 @@
+**/__pycache__/
+**/.pytest_cache/
+**/evidence/
+**/*.pyc
+**/*.gz
+**/*.zip
+**/*.pdf

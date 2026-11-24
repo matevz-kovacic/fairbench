@@ -1,0 +1,110 @@
+name: fairbench-original-benchmarks
+
+services:
+  exomiser:
+    image: fairbench-original-exomiser:local
+    build:
+      context: ..
+      dockerfile: original_benchmarks/exomiser/Dockerfile
+    init: true
+    stop_grace_period: 1m
+    cpus: 2
+    mem_limit: 8g
+    volumes:
+      - study-control:/storage
+      - ..:/host/project:ro
+      - exomiser-data:/app/data/original_benchmarks/exomiser
+      - exomiser-results:/app/results/original_benchmarks/exomiser
+      - ../data/original_benchmarks/exomiser:/host/data/exomiser:ro
+      - ../results/original_benchmarks/exomiser:/host/results/exomiser
+
+  phen2gene:
+    image: fairbench-original-phen2gene:local
+    build:
+      context: ..
+      dockerfile: original_benchmarks/phen2gene/Dockerfile
+    init: true
+    stop_grace_period: 1m
+    cpus: 2
+    mem_limit: 6g
+    volumes:
+      - study-control:/storage
+      - ..:/host/project:ro
+      - phen2gene-data:/app/data/original_benchmarks/phen2gene
+      - phen2gene-results:/app/results/original_benchmarks/phen2gene
+      - ../data/original_benchmarks/phen2gene:/host/data/phen2gene:ro
+      - ../results/original_benchmarks/phen2gene:/host/results/phen2gene
+
+  lirical:
+    image: fairbench-original-lirical:local
+    build:
+      context: ..
+      dockerfile: original_benchmarks/lirical/Dockerfile
+    init: true
+    stop_grace_period: 1m
+    cpus: 2
+    mem_limit: 6g
+    volumes:
+      - study-control:/storage
+      - ..:/host/project:ro
+      - lirical-data:/app/data/original_benchmarks/lirical
+      - lirical-results:/app/results/original_benchmarks/lirical
+      - ../data/original_benchmarks/lirical:/host/data/lirical:ro
+      - ../results/original_benchmarks/lirical:/host/results/lirical
+
+  phen2disease:
+    image: fairbench-original-phen2disease:local
+    build:
+      context: ..
+      dockerfile: original_benchmarks/phen2disease/Dockerfile
+    init: true
+    stop_grace_period: 1m
+    cpus: 2
+    mem_limit: 6g
+    volumes:
+      - study-control:/storage
+      - ..:/host/project:ro
+      - phen2disease-data:/app/data/original_benchmarks/phen2disease
+      - phen2disease-results:/app/results/original_benchmarks/phen2disease
+      - ../data/original_benchmarks/phen2disease:/host/data/phen2disease:ro
+      - ../results/original_benchmarks/phen2disease:/host/results/phen2disease
+
+  storage:
+    image: fairbench-original-exomiser:local
+    build:
+      context: ..
+      dockerfile: original_benchmarks/exomiser/Dockerfile
+    profiles: [maintenance]
+    init: true
+    entrypoint: [python, -B, -m, container_storage]
+    command: [--help]
+    volumes:
+      - study-control:/storage
+      - ..:/host/project:ro
+      - exomiser-data:/app/data/original_benchmarks/exomiser
+      - exomiser-results:/app/results/original_benchmarks/exomiser
+      - ../data/original_benchmarks/exomiser:/host/data/exomiser:ro
+      - ../results/original_benchmarks/exomiser:/host/results/exomiser
+      - phen2gene-data:/app/data/original_benchmarks/phen2gene
+      - phen2gene-results:/app/results/original_benchmarks/phen2gene
+      - ../data/original_benchmarks/phen2gene:/host/data/phen2gene:ro
+      - ../results/original_benchmarks/phen2gene:/host/results/phen2gene
+      - lirical-data:/app/data/original_benchmarks/lirical
+      - lirical-results:/app/results/original_benchmarks/lirical
+      - ../data/original_benchmarks/lirical:/host/data/lirical:ro
+      - ../results/original_benchmarks/lirical:/host/results/lirical
+      - phen2disease-data:/app/data/original_benchmarks/phen2disease
+      - phen2disease-results:/app/results/original_benchmarks/phen2disease
+      - ../data/original_benchmarks/phen2disease:/host/data/phen2disease:ro
+      - ../results/original_benchmarks/phen2disease:/host/results/phen2disease
+
+volumes:
+  study-control:
+  exomiser-data:
+  exomiser-results:
+  phen2gene-data:
+  phen2gene-results:
+  lirical-data:
+  lirical-results:
+  phen2disease-data:
+  phen2disease-results:

@@ -1,0 +1,63 @@
+{
+  "PMID_31774634_Graul-Neumannetal2010": {
+    "input_sha256": "109e89b2dcc8ea5f9d8944e30f1c97a0799c3e63d20720dcb483089e93734db9",
+    "status": "known_report_before_available_archives",
+    "reported_by": "2010-12-31",
+    "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978264/",
+    "location": "Table 2: previous patients are explicitly labelled by original author and year"
+  },
+  "PMID_31774634_Goldblattetal2011": {
+    "input_sha256": "9a8dd3f7c7b49a653d59edc592255a7260cc5bddac9509d74c0de69a3a8bd4cd",
+    "status": "known_report_before_available_archives",
+    "reported_by": "2011-12-31",
+    "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978264/",
+    "location": "Table 2: previous patients are explicitly labelled by original author and year"
+  },
+  "PMID_31774634_HornandRobinsonetal2011": {
+    "input_sha256": "aa6b32616a46f85fe918afdf2b81ce2e7eb3543abaff77cc938e442f8c6d5069",
+    "status": "known_report_before_available_archives",
+    "reported_by": "2011-12-31",
+    "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978264/",
+    "location": "Table 2: previous patients are explicitly labelled by original author and year"
+  },
+  "PMID_31774634_Takenouchietal2013": {
+    "input_sha256": "1dfd213bd8ce140be921ab14488dd5d6d05afe2a53151f694a6cd97b0017351e",
+    "status": "known_report_before_available_archives",
+    "reported_by": "2013-12-31",
+    "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978264/",
+    "location": "Table 2: previous patients are explicitly labelled by original author and year"
+  },
+  "PMID_31774634_Jacquinetetal2014": {
+    "input_sha256": "f2eef16eeedaaec2263261955515f2a64f88e71df8ffa453f7d0bf410e34d408",
+    "status": "known_report_before_available_archives",
+    "reported_by": "2014-12-31",
+    "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978264/",
+    "location": "Table 2: previous patients are explicitly labelled by original author and year"
+  },
+  "PMID_31774634_GargandXingetal2014patient1": {
+    "input_sha256": "38164f6833dca941446d66616d9a55281927d319974bd81fd6953de5708d30b8",
+    "status": "known_report_before_available_archives",
+    "reported_by": "2014-12-31",
+    "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978264/",
+    "location": "Table 2: previous patients are explicitly labelled by original author and year"
+  },
+  "PMID_31774634_GargandXingetal2014patient2": {
+    "input_sha256": "fcae021921994d117e48e9543ea5b54e01f81cae917184fe3ff824da80b8c84e",
+    "status": "known_report_before_available_archives",
+    "reported_by": "2014-12-31",
+    "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978264/",
+    "location": "Table 2: previous patients are explicitly labelled by original author and year"
+  },
+  "PMID_31774634_XH601": {
+    "input_sha256": "8180fde666c8036f6b84d0d55e11a9b7063933290031831427af5071313809db",
+    "status": "repeated_source_individual",
+    "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978264/",
+    "location": "Both refer to source patient XH601 with different phenotype encodings. Preserve both when reproducing the published file-level denominator; review patient identity before treating records as independent people."
+  },
+  "PMID_31774634_XH601thisstudy": {
+    "input_sha256": "41bef40c7bd9367fccebcc53b1d21ad66bf4b985cee73ce0f1509085536343ea",
+    "status": "repeated_source_individual",
+    "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978264/",
+    "location": "Both refer to source patient XH601 with different phenotype encodings. Preserve both when reproducing the published file-level denominator; review patient identity before treating records as independent people."
+  }
+}

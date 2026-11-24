@@ -1,0 +1,11 @@
+study:
+  as_of: "2026-10-23"
+data:
+  root: "../data"
+common: "../common/data/profile.yaml"
+resources: "resources.json"
+analysis:
+  mode: released_integrated
+  candidates: snapshot_disease_associated_genes
+  similarity: released_lin_strict_ancestors
+  similarity_cache_pairs: 1000000

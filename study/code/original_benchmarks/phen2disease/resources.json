@@ -1,0 +1,2754 @@
+{
+  "engine": {
+    "commit": "b9c3b9acfc51226af1290afbeeda17988302574b",
+    "repository": "https://github.com/ZhuLab-Fudan/Phen2Disease",
+    "artifacts": {
+      "Phen2Disease-patient.py": {
+        "url": "https://raw.githubusercontent.com/ZhuLab-Fudan/Phen2Disease/b9c3b9acfc51226af1290afbeeda17988302574b/src/model/Phen2Disease/Phen2Disease-patient.py",
+        "sha256": "dd007f8a506a878527fefe2ed29396c369de9657f3577a11897c47d734af8f0c",
+        "bytes": 9608
+      },
+      "Phen2Disease-double.py": {
+        "url": "https://raw.githubusercontent.com/ZhuLab-Fudan/Phen2Disease/b9c3b9acfc51226af1290afbeeda17988302574b/src/model/Phen2Disease/Phen2Disease-double.py",
+        "sha256": "516e162180b9c57438d6baec2fbcba1ac7e96ab919ffcdfdafe8f30153e63745",
+        "bytes": 10046
+      },
+      "ontology.py": {
+        "url": "https://raw.githubusercontent.com/ZhuLab-Fudan/Phen2Disease/b9c3b9acfc51226af1290afbeeda17988302574b/src/model/Phen2Disease/ontology.py",
+        "sha256": "51d8e53b5f63ec2798a21a98c88ca20cae4a2adea31f281f7dcbc3db638be153",
+        "bytes": 11863
+      },
+      "gene_integrated.py": {
+        "url": "https://raw.githubusercontent.com/ZhuLab-Fudan/Phen2Disease/b9c3b9acfc51226af1290afbeeda17988302574b/src/model/Similarityscore/gene_integrated/gene_integrated.py",
+        "sha256": "714e1a48452888beeae050498098382b26bc4821a4af08feddb9dea50f1dc922",
+        "bytes": 3900
+      }
+    }
+  },
+  "reference": {
+    "hp.obo": {
+      "url": "https://raw.githubusercontent.com/ZhuLab-Fudan/Phen2Disease/b9c3b9acfc51226af1290afbeeda17988302574b/data/obo/hp20210413.obo",
+      "sha256": "e596bb8a56b9b238696b8fc18e8ee3cb40c0312de99bf0269effe716fd38e06d",
+      "bytes": 7396634
+    },
+    "profiles.json": {
+      "url": "https://raw.githubusercontent.com/ZhuLab-Fudan/Phen2Disease/b9c3b9acfc51226af1290afbeeda17988302574b/data/association/Disease-Hpo/disease2hpo20210413.json",
+      "sha256": "1b750828fc4257cc4921090ce4506fdeef950a6c70b8aabd50fb037f860e88d8",
+      "bytes": 2832771
+    },
+    "disease-genes.json": {
+      "url": "https://raw.githubusercontent.com/ZhuLab-Fudan/Phen2Disease/b9c3b9acfc51226af1290afbeeda17988302574b/data/association/Gene-Disease/disease2genecard2021.json",
+      "sha256": "3199acd241f05b80583ecc48595fc3c8686cc2cbf7b88a22c7851260fc766606",
+      "bytes": 323278
+    },
+    "gene-diseases.json": {
+      "url": "https://raw.githubusercontent.com/ZhuLab-Fudan/Phen2Disease/b9c3b9acfc51226af1290afbeeda17988302574b/data/association/Gene-Disease/genecard2disease2021.json",
+      "sha256": "030a3d06e1782c6ed9484c8058376768f88deb63937c61928ced2485db69a001",
+      "bytes": 285715
+    },
+    "diseaselist.zip": {
+      "url": "https://raw.githubusercontent.com/ZhuLab-Fudan/Phen2Disease/b9c3b9acfc51226af1290afbeeda17988302574b/data/diseaselist.zip",
+      "sha256": "0844a4e5490f9526b4e2f35574903130f49e6ebe9f6aec7ec3c05a04f90a0706",
+      "bytes": 1984007
+    },
+    "supplement.doc": {
+      "url": "https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/bib/24/4/10.1093_bib_bbad172/1/p2d-bib-appendix-v7-clean_bbad172.doc?Expires=2147483647&Signature=RcK1ZOfiIfAm0xu7HPWQlokoP1aUOc2k3UBlGJi85M-GYPoRvS~Z4S~sYvf3aPspmhpW~Lo~GNmSJLtN6W7NPESb8OMDsT-8yyx3v2eQXLVVMdv0adP~PMsquh~TMGU6vEZxuel9-C5IPsrfKyGE80Dp6xQhopkDBUNeyfXXc6nc3bG0CD~pYYwdZ5Z1SYq922WVP3TSR4js98DmLBE05i8zd155T8Vi2A-m6hSCCGUrW0cWBtxtTv8h0IgPlzrCVbOWC0d7lW-gWEFUhXFiKykvwNdQBEkEygOUytJ0xtYj8FWPY6KbPej6MJrPjwEezri2xjZ1jIaZjsUu0gca3A__&Key-Pair-Id=APKAIE5G5CRDK6RD3PGA",
+      "sha256": "6dcaf4af6ef491575edc97f87818563a04abf4e097f6e901e7c7d1d99b43b57a",
+      "bytes": 24987997
+    },
+    "gene-identifiers.tsv": {
+      "url": "https://raw.githubusercontent.com/ZhuLab-Fudan/Phen2Disease/b9c3b9acfc51226af1290afbeeda17988302574b/data/annotation/genes-phenotype-download/genes_to_phenotype_20210413.txt",
+      "bytes": 17641344,
+      "sha256": "2ae5a551f2bb61d99e716e7c5a805d09397d776f90ed2353d6e1a05e09645bf1"
+    }
+  },
+  "cohorts": [
+    {
+      "id": "cohort1",
+      "format": "phenopackets",
+      "name": "LIRICAL public literature cases",
+      "expected": 384,
+      "artifact": {
+        "url": "https://zenodo.org/api/records/3905420/files/phenopackets.zip/content",
+        "sha256": "f40ce986861f6b3b22695caa9935ebcf65e7b9e67e83b8cfaa4128ab1615966a",
+        "bytes": 572349
+      }
+    },
+    {
+      "id": "cohort2",
+      "format": "phen2gene",
+      "name": "Phen2Gene benchmark",
+      "expected": 281,
+      "artifact": {
+        "url": "https://github.com/WGLab/Phen2Gene/releases/download/1.1.0/testing_data.zip",
+        "sha256": "7083d4405f6ee1684ba94dfa637d510d93abe28342e2d33d552d5a536ba5822a",
+        "bytes": 110091
+      }
+    },
+    {
+      "id": "cohort3",
+      "format": "phenoapt",
+      "name": "PhenoApt source cohort 1",
+      "expected": 185,
+      "artifact": {
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0002929721004638-mmc3.xlsx",
+        "sha256": "92441b1a42248f4dea1482cde69d480623f469d8eb446a44d854d4a5f0e48732",
+        "bytes": 32115
+      }
+    },
+    {
+      "id": "cohort4",
+      "format": "phenoapt",
+      "name": "PhenoApt source cohort 2",
+      "expected": 784,
+      "artifact": {
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0002929721004638-mmc4.xlsx",
+        "sha256": "9cf9ea6635f68a8b9bc1433deaaefb8e5f33fdbe7269d813aa440516e7ab7cd8",
+        "bytes": 48070
+      }
+    },
+    {
+      "id": "cohort5",
+      "format": "phenoapt",
+      "name": "PhenoApt source cohort 3",
+      "expected": 208,
+      "artifact": {
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0002929721004638-mmc5.xlsx",
+        "sha256": "740bd324da401a509ca0e55b4c8317d741500c51bcdd90e22b0fa9c648e95b2b",
+        "bytes": 20432
+      }
+    },
+    {
+      "id": "cohort6",
+      "format": "yuan",
+      "name": "Yuan clinical cohort",
+      "expected": 209,
+      "artifact": {
+        "url": "https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/bib/23/2/10.1093_bib_bbac019/1/sm_table_1_r1_bbac019.zip?Expires=2147483647&Key-Pair-Id=APKAIE5G5CRDK6RD3PGA&Signature=RiCG-aEdqk0tb~gAjhTu0WUU8OZu8CMum6te45sRG~5ceJspOz~famjUOrTskFwrUhqORNs7J26dV1BSeb29eUjI0r8Gg3kShJzIZZl65JQ0FfuypeOPbUEXuzr~dMs1dhjVlmFxJwM6FWrneq26ctjfk0nQXcjcKYs3kOougSb~7xmR1~RoHEzuIH7UnWxbhvJe7ELfMssv6RkSJo7UzzQtJ~ypXgTmY4QhQ6q7Uf5s~cmE7Q2a3zs2qw1eTAtcstiaCYQZJDrEBglx1uZPtATdlm3J~UjgFe3tU6xMEthMOu7l79syo4p6cyRbtcEwELSsT2iN-VIYI0WeGJU45g__",
+        "sha256": "5b69c5907a1596dc262469ce80c78a021c14fee074b2a38accd8ac6edbbe78c7",
+        "bytes": 3528
+      }
+    }
+  ],
+  "history": [
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2013-03-22_07-59-10/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-03-22",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2013-03-22_07-59-10/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "47e878d346d266f77184488d1ed11a8a6862d38d",
+      "bytes": 77243,
+      "sha256": "49cc61e327794e299e695a056c46755ec5e1a9ea2cdd4fffa058337b55d1bcfd"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/29/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-03-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/29/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "ebd5bc507f6cad3e4f5e7d8950de7ff3ead79098",
+      "bytes": 77243,
+      "sha256": "4e22f51ba63215fd32a495fc61cf8241b5adc7d979014d4617b43c51dce06bf7"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2013-04-01_00-00-24/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-04-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2013-04-01_00-00-24/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "8f7bfc72f69018e9a5b2a8150ad6dcad334bd205",
+      "bytes": 77916,
+      "sha256": "2297b1234b60fc406e84a7cd165db44c66f270a4779810b00d983d6edbc3e950"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/30/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-04-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/30/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "c3f8ee573000173cc2f8d76351d21e4ebb719f9b",
+      "bytes": 77916
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/31/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-04-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/31/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "eebc799777a6a228243dd5574edede0eb5512158",
+      "bytes": 80119
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2013-05-01_00-00-24/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-05-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2013-05-01_00-00-24/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "e8b8aeeeab987dd7e85dd209ba6fdbcc70cb577c",
+      "bytes": 80142,
+      "sha256": "a945a6d7276a41a183c68eb28af1991d8c244e4feed995bc1a8a32e313a62d31"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/32/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-05-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/32/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "6aca90e5d80bbffd6b1c0a655a048733614d9120",
+      "bytes": 80142
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2013-06-01_00-00-24/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-06-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2013-06-01_00-00-24/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "ceaa4a902d9afadc99c423fa54b54185923b9214",
+      "bytes": 81240,
+      "sha256": "95428ad4915a4738988b74ee2ec7db07b2df16da06c6f2e85b1dad6f10fbe7b1"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/33/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-06-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/33/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "303d832f8ca390fc49d8156c5891d167a864a488",
+      "bytes": 81240
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2013-07-01_00-00-24/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-07-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2013-07-01_00-00-24/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "915c4f09fa1a73883b1e570577c90ca5be4eb9c1",
+      "bytes": 57596
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/34/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-07-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/34/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "10a4b516069b45ba23fb48e439396f16a611fa3e",
+      "bytes": 57596
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2013-08-01_00-00-24/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-08-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2013-08-01_00-00-24/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "21c4fa40c6d3716ae9fec6d8d0bea0ba73081f9d",
+      "bytes": 57973
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/35/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-08-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/35/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "65666300d2d55055a35f147b30b7c835e81363aa",
+      "bytes": 57973,
+      "sha256": "be23aa3eda4c4ee8f12578e8a9b3e529677ea96cfbb28dd40dd9d0a788573ab4"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2013-09-30_13-16-00/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-09-30",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2013-09-30_13-16-00/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "8722f525e3a2cb590811fe097cfe159e6779210a",
+      "bytes": 59825,
+      "sha256": "fc515143006418dac50d6897b539d164aa48191b0b87184036e45a963692a270"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/36/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-09-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/36/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "119f540039a3d8bfc78f6dda1ab4cbaaa5252efc",
+      "bytes": 59179
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/37/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-09-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/37/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "9bdae73f52402fa11d01f6031dfed52a2a5f09d4",
+      "bytes": 59825,
+      "sha256": "9c9a52506f312eb14964a72d6702f599319765335aa4266043d64d7e4c30f6df"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2013-11-18_13-16-01/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-11-18",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2013-11-18_13-16-01/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "3f375956267625e35b4e9be48974bad0fb85d4f3",
+      "bytes": 60282,
+      "sha256": "1592923db31901b2da6c9d499dcd8e140b06ddd469d0f8e7b73252d9fa6241ba"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/39/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-11-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/39/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "e41d5f61b9ee2074e801bbc7e175b8de7b6436fd",
+      "bytes": 60263,
+      "sha256": "0b34ecec5f2c859d3b90d8057f88dfddfe0fc5fd61dd159d6834b7e1632ba5b4"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/40/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-11-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/40/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "56ea903b258df20747e4db2c67c13c444ed9f01c",
+      "bytes": 60282
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2013-12-19_18-58-44/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-12-19",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2013-12-19_18-58-44/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "7cc408b04cdde2816a0569c3d43c0f769c9820d3",
+      "bytes": 59721
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/41/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-12-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/41/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "7c28400bf12fb3370b6c8f23a798da66fbfb443f",
+      "bytes": 60670,
+      "sha256": "277af7b3eb25dd1e434e224eba83de84378b3ddfbf33e27b4c70af5ed724fc95"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/42/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2013-12-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/42/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "731136385d50e959762021a87c36827e96ce79e8",
+      "bytes": 59721,
+      "sha256": "bf83db0324629b12d0f94fc26881aafb1f635351598cfde4df17bf8b426161e6"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2014-01-28_09-53-38/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-01-28",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-01-28_09-53-38/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "68c8665731db646103ef0f6db2b280e304fa8cce",
+      "bytes": 60484,
+      "sha256": "07889c5e1a116034fa77be515429a458a09dbe5e1a5c82f1d13c391ee3ab9eed"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/43/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-01-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/43/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "ade0030bd58e9af56f6f141c2deec4aef7d38f91",
+      "bytes": 59824
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/44/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-01-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/44/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "8204298872eaa72c9abd210b9d3aedc57c640f3d",
+      "bytes": 60185
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2014-02-06_13-42-11/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-02-06",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-02-06_13-42-11/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "051b3cc3a274c4e7ad4223af9545382067529cde",
+      "bytes": 60856,
+      "sha256": "89bcc9bff122e004a38e96fe652d0da4c6759e8400fa9938b9b0265fba1617f8"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/48/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-02-28",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/48/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "5a362d6e3bb755377ec9755edd9254fefefc3224",
+      "bytes": 60491
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/49/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-02-28",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/49/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "27c49d3b2dc2f1bb705055fe99019a7b7e21f0d3",
+      "bytes": 60563,
+      "sha256": "1dee56ec3c8e4f98a71c7b5801811f7f4e1247e40d7ef53b11c928ccf15924b6"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2014-03-24_12-36-53/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-03-24",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-03-24_12-36-53/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "d6f3f09ce6c45f9f15b5f20617e38393f53757ed",
+      "bytes": 61091,
+      "sha256": "bbd4513898314333081fa3f356e95b5394e9ba2e404273ea24bdcd9ad4f70b69"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/51/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-03-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/51/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "1156e8245316454c6f558f7a0f93c4cbe02cd166",
+      "bytes": 60790,
+      "sha256": "8b2c9daf2ee6fa09a8a99a3a167849c83448c0109477e70a98b56cc8bd4897a1"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/52/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-03-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/52/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "77db75a3c2c6ec7da17263ed8ca772f9298d6994",
+      "bytes": 61091
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2014-04-01_00-00-43/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-04-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-04-01_00-00-43/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "dd06b3412130a1af472de1db9f5a6fe868529471",
+      "bytes": 61046,
+      "sha256": "18b7c9e920164bd2195f1cf6c36b734d06860f400e82de0f68e127cc7136886e"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/53/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-04-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/53/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "6372008b077bfde7f14da846a641317db5e5db57",
+      "bytes": 61046
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2014-05-01_00-00-43/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-05-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-05-01_00-00-43/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "f9d9cb6ccc35df2a116f9f8d4e3872e7cd5eb43e",
+      "bytes": 61207,
+      "sha256": "c9c99680267472537a7f7b6343f87355e6a23110cbd02672147da35d592d3027"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/54/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-05-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/54/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "13e1c516e61a2eb47a5abfbf6e1ccbf4cf8c60f0",
+      "bytes": 61207,
+      "sha256": "68a5c0894b4e64569771b7b150b76c3701836182048fc8c417a2bc331748afe0"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/55/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-06-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/55/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "85e387241c814e2494d93a45c82b7d1a4086589b",
+      "bytes": 61407
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/56/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-06-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/56/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "7c562bd0eb07b92ed65de92b4eef27986c2e26ca",
+      "bytes": 61270,
+      "sha256": "3fef96871cc0cb57dfbc645b4f83b28117a039d58c780270bb2366904142b0bb"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2014-07-11_19-13-25/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-07-11",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-07-11_19-13-25/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "2d31cd85d38fe5f81a94e35e5ae907f961ca09c6",
+      "bytes": 61811,
+      "sha256": "4ed6a944b032c44c22007e0961fc3f7b7468bad2795e89ff75c6ed4fa776659d"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/58/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-07-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/58/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "5a4224538d2d173452a5d09a6ad0b4fb02af976b",
+      "bytes": 61481,
+      "sha256": "c3902cc4cbbd38d96ecc47f043fea3d9591f5df3d7ba3724e163d597a347e725"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/67/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-07-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/67/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "419935ee458bb6f0457351169a38b4d7bdf408a7",
+      "bytes": 61811
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/68/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-07-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/68/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "419935ee458bb6f0457351169a38b4d7bdf408a7",
+      "bytes": 61811,
+      "sha256": "fa8fd1cf9b961eb03dabb666adc00bb9e89e3fe9e15ad0e2cc13b04244a1ac12"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2014-08-04_13-41-49/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-08-04",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-08-04_13-41-49/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "b58ef440016c76d6adcc512c3ab9e0fec6e79487",
+      "bytes": 61556,
+      "sha256": "ba93195687bd2b9f3aeb31d4a00b10d26685ba95fe9c6b27d89a87a67253dcee"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/71/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-08-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/71/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "93eaad7abb32af346a08a0abbb0b034d0284648e",
+      "bytes": 61556,
+      "sha256": "81b2ea1f68d163219e3f919e7dcf4d9734d63190c5680bc0f7fbb24b17051ec3"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2014-09-23_14-49-48/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-09-23",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-09-23_14-49-48/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "0f4cbed8b3c45a5ecffe7b126a44b89fd3e6d0a1",
+      "bytes": 62327,
+      "sha256": "5392187f33f9514a8c1e5b8e17d7acaf3a6efe92e09240919fdcd7005a4a4675"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/75/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-09-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/75/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "bfd7a7a7de75caaa8ef528d89b8459da9b4876df",
+      "bytes": 62056,
+      "sha256": "c3ced71f1bcf35e1a181695bcc6d611fd93a134ae9f056c5962286df1de113a4"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2014-10-09_09-43-31/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-10-09",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-10-09_09-43-31/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "e0ff1d234d8f93ecce238561fd44cdde7410206e",
+      "bytes": 74588
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/77/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-10-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/77/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "2e44cc592d2bbac3e2277a0fde013472449eed6b",
+      "bytes": 74588,
+      "sha256": "206c82a0cd8216a41b77b0b0b5ff0f0d6eebbef9b1c7ebd53f7ae445b418f812"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2014-12-05_13-48-19/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2014-12-05",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-12-05_13-48-19/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "9d6c85177ba540cc67515a0ff0f2612166bd6444",
+      "bytes": 63312,
+      "sha256": "73ac91c8a3b4bc0a7ad1a4f832807d372ec5dbebc13952b1e691f6ba0441dc32"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2015-01-28_14-15-03/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2015-01-28",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-01-28_14-15-03/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "b10debcbd8819bf17bc3c9e2627a55c60fbcb557",
+      "bytes": 64057,
+      "sha256": "51f5086b23aaf183efa83eda3f380ec89c3a8a9e12f483ae2e7054f2e1d64750"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2015-02-26_12-23-53/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2015-02-26",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-02-26_12-23-53/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "dcf7529596d18492a51a77a22bf07c6968546c9f",
+      "bytes": 64110,
+      "sha256": "fffd43570c510a05c6c082abbc5cb6bbf5da6ecad9e0fd044102c7036dc5b223"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2015-04-27_10-32-28/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2015-04-27",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-04-27_10-32-28/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "1d2b1cda33b7734d447a8669ba773eb80633d7de",
+      "bytes": 64499,
+      "sha256": "c211c4a167b211b222e11227c79e63f817e76d36a1288b5ffea99ea10849cd4e"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2015-05-01_00-00-05/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2015-05-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-05-01_00-00-05/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "bd94108b6813fd84fd0b5cecabf8ee1c9480309e",
+      "bytes": 64503,
+      "sha256": "58d127d2e453f1329a2b7edd19b564e669c81ec3ae4a926fe4c9be726ebc9b01"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2015-06-01_00-00-05/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2015-06-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-06-01_00-00-05/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "2a264f4772f7c40d84d145af4395335014abc740",
+      "bytes": 64567,
+      "sha256": "f772f2c0a72e6b5df751d0e9b559a583a9897fde6fd956899da7e5d681641083"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2015-07-21_12-54-39/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2015-07-21",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-07-21_12-54-39/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "640dd33cb73626bf57fc04d8ebaf315ee8a17c9f",
+      "bytes": 65596,
+      "sha256": "dc35f4493772fb180e30ed3b14c823d792a3c87882a2a66d86182821d8a0a2c8"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2015-08-01_00-00-05/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2015-08-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-08-01_00-00-05/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "7efabf283236e8a2f39297ff154d1caca8ab0c7e",
+      "bytes": 65580,
+      "sha256": "765a83775cd7ffc96550679c0702fdacbbd3dc3c74beba926d2ae378b806e90e"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2015-09-01_00-00-05/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2015-09-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-09-01_00-00-05/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "d1b0cf27696dd5bb5991775b02dc94327e521fcb",
+      "bytes": 66054,
+      "sha256": "11277902bd5356b106d75b3c9c1f148a749a9e02e488f177f7ad1652a5f6146d"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2015-10-09_15-53-58/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2015-10-09",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-10-09_15-53-58/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "ef2c88bf89fd645e6cc4824c6cc572a0d729058e",
+      "bytes": 66749,
+      "sha256": "afd7801ffd2e84c03830b3ccff96122829a85e6e714d2556bd721ca1c2bed8a4"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/98/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2015-10-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/98/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "46cd48999a2affe0cd3eaf571b80f6abdab8d0a0",
+      "bytes": 66749,
+      "sha256": "9593e6b223db9d432cda4f8af1e50174ad1f984c5eb2925872fe1559a9d16149"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2015-11-01_00-00-05/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2015-11-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-11-01_00-00-05/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "acbbd11c8f14fc9753eccfd6d6c3d1f10029a127",
+      "bytes": 66707,
+      "sha256": "bf3265992480087abf11ee75d5dc20f5d227ad8d7aff51ff48050ecec28a4273"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/99/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2015-11-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/99/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "ceee2688697577ef6c06f915a230f325b45e25d9",
+      "bytes": 66707
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/2015-12-01_00-00-05/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2015-12-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-12-01_00-00-05/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "fef55103b7287245c4bc3bfdd36efed150ef2174",
+      "bytes": 67092,
+      "sha256": "330f24042074bd9f011ff350c222a6aaa8d58a6a62c28b00672c13447593542d"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/101/archive.zip",
+      "member": "archive/annotation/diseases_to_genes.txt",
+      "date": "2015-12-02",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/101/archive.zip",
+      "git_blob_sha1": "0fcc09f1ff76630cb8f9096ff6037d6d4964c344",
+      "bytes": 17917626,
+      "sha256": "a4c3fc16d342fe9d5410b074612665064c084cfd82fe92c7a4dd67006b70acaf"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/102/archive.zip",
+      "member": "archive/annotation/diseases_to_genes.txt",
+      "date": "2015-12-15",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/102/archive.zip",
+      "git_blob_sha1": "d88f4d9f36e0929660d9fabb62bfed7668d7f71c",
+      "bytes": 17920498,
+      "sha256": "3a65a31c0163585ef1d027ab21fa8e36fd9bd99d57f0a8bd075add921efaaf88"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/100/archive/annotation/diseases_to_genes.txt.gz",
+      "date": "2015-12-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/100/archive/annotation/diseases_to_genes.txt.gz",
+      "git_blob_sha1": "c180ef4cf72093907fb6eaccdfa7d7d5c4745108",
+      "bytes": 67092,
+      "sha256": "34d7b199988a7489e261b9633f902be179a02e93ae393b81fb5e0d9a6e5d1aec"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/103/archive.zip",
+      "member": "archive/annotation/diseases_to_genes.txt",
+      "date": "2016-01-13",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/103/archive.zip",
+      "git_blob_sha1": "e23f2633a9d47d3b10c45703f1cf8909ecf35582",
+      "bytes": 17971951,
+      "sha256": "013a2b394f6f10de388447b4819dcdb4ebe38c5b35073ba579b42a35ecec862b"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/110/archive.zip",
+      "member": "archive/annotation/diseases_to_genes.txt",
+      "date": "2016-01-25",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/110/archive.zip",
+      "git_blob_sha1": "ae3ce3cfbefd8df47e8d1a99801ced3e0fa8c8cd",
+      "bytes": 29905979,
+      "sha256": "fab70e1fb9cabf3c02581aba599cb8f0a8dba78cce8e64ad7e572b498376dba0"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/115/archive.zip",
+      "member": "archive/annotation/diseases_to_genes.txt",
+      "date": "2017-01-23",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/115/archive.zip",
+      "git_blob_sha1": "ea9cc6d0daa35962168b580e00457c57ff9b99cf",
+      "bytes": 21335332,
+      "sha256": "31a0d3c0c5f8cb823c48b7008422557c8b7da2c23409a2a082361aec7694f47e"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/116/archive.zip",
+      "member": "archive/annotation/diseases_to_genes.txt",
+      "date": "2017-02-15",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/116/archive.zip",
+      "git_blob_sha1": "5ff07dcc7fa6ec5b4444ffcdeb8c51f242f97f3a",
+      "bytes": 21382011,
+      "sha256": "1f630f81b8000191e025e8aa04e354501d3dbe77bb37bf1652a48de3ce1072d7"
+    },
+    {
+      "kind": "genes",
+      "path": "hpo.annotations.monthly/117/archive.zip",
+      "member": "archive/annotation/diseases_to_genes.txt",
+      "date": "2017-02-24",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/117/archive.zip",
+      "git_blob_sha1": "30f65c9e8600c4f1393cc85e2a1d754faa8301d4",
+      "bytes": 21602580,
+      "sha256": "9433891a8277dc06846c40fee8d5909daf32a7f4184d5a94c21116cb5007aa1a"
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-1/hp.obo.gz",
+      "date": "2009-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-1/hp.obo.gz",
+      "git_blob_sha1": "0cefb0646ec654bbb55767a43d9caeec95aa14f0",
+      "bytes": 208276
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-2/hp.obo.gz",
+      "date": "2009-02-28",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-2/hp.obo.gz",
+      "git_blob_sha1": "671c25e00f409b6481bd49a8333bdbc71b056ca7",
+      "bytes": 231334
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-3/hp.obo.gz",
+      "date": "2009-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-3/hp.obo.gz",
+      "git_blob_sha1": "274568c6999d04e08c2edb50cd9ecc5aa62b3b8a",
+      "bytes": 246641
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-4/hp.obo.gz",
+      "date": "2009-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-4/hp.obo.gz",
+      "git_blob_sha1": "2bd82e97e1da9fb9504b722750b288e99f6c386e",
+      "bytes": 249635
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-5/hp.obo.gz",
+      "date": "2009-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-5/hp.obo.gz",
+      "git_blob_sha1": "e2788ebab3f5b828d1ab9da909a4d5b8c64d36a1",
+      "bytes": 254975
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-6/hp.obo.gz",
+      "date": "2009-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-6/hp.obo.gz",
+      "git_blob_sha1": "be71181dd987da3742ce40af466f2d7653dc2570",
+      "bytes": 263874
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-7/hp.obo.gz",
+      "date": "2009-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-7/hp.obo.gz",
+      "git_blob_sha1": "09836c571b19e8de5e7a0bf454769b0648d0f093",
+      "bytes": 372043
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-8/hp.obo.gz",
+      "date": "2009-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-8/hp.obo.gz",
+      "git_blob_sha1": "46230a089b429c0dae9ec96a18a8c28239eef671",
+      "bytes": 384182
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-9/hp.obo.gz",
+      "date": "2009-09-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-9/hp.obo.gz",
+      "git_blob_sha1": "46230a089b429c0dae9ec96a18a8c28239eef671",
+      "bytes": 384182
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-10/hp.obo.gz",
+      "date": "2009-10-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-10/hp.obo.gz",
+      "git_blob_sha1": "e5259b4f23abd84b8c625596f25f0fcc8c49d62b",
+      "bytes": 402120
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-11/hp.obo.gz",
+      "date": "2009-11-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-11/hp.obo.gz",
+      "git_blob_sha1": "c023ec0ca09c4b66345ff7af4200518c95c26ae7",
+      "bytes": 417557
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2009-12/hp.obo.gz",
+      "date": "2009-12-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2009-12/hp.obo.gz",
+      "git_blob_sha1": "112405218238af5d164d6101bf65d9a0f39695bd",
+      "bytes": 418467
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-1/hp.obo.gz",
+      "date": "2010-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-1/hp.obo.gz",
+      "git_blob_sha1": "a7b98cbef9f2d04f4e889e0645e80e5765e4e786",
+      "bytes": 427160
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-2/hp.obo.gz",
+      "date": "2010-02-28",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-2/hp.obo.gz",
+      "git_blob_sha1": "d25fdaa98655c5d433f532ee5a2fea37d352231f",
+      "bytes": 427205
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-3/hp.obo.gz",
+      "date": "2010-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-3/hp.obo.gz",
+      "git_blob_sha1": "2f21a7915402ef01d36678606639e1720505b33d",
+      "bytes": 431772
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-4/hp.obo.gz",
+      "date": "2010-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-4/hp.obo.gz",
+      "git_blob_sha1": "cf76110bd0f76d1296a058559ad5f06a0772824d",
+      "bytes": 437936
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-5/hp.obo.gz",
+      "date": "2010-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-5/hp.obo.gz",
+      "git_blob_sha1": "7538a3ffa0c8a3c46bdd096140cd3e5e03cfb1c7",
+      "bytes": 447014
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-6/hp.obo.gz",
+      "date": "2010-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-6/hp.obo.gz",
+      "git_blob_sha1": "ddca3aefe2b18d790f857dcad4b164b57ded4f77",
+      "bytes": 451168
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-7/hp.obo.gz",
+      "date": "2010-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-7/hp.obo.gz",
+      "git_blob_sha1": "cb39309a0b27b9485c45b92c673b3335fc29f14a",
+      "bytes": 486736
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-8/hp.obo.gz",
+      "date": "2010-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-8/hp.obo.gz",
+      "git_blob_sha1": "b0becbd34870102aaad135d3f1e6add773da316b",
+      "bytes": 503768
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-9/hp.obo.gz",
+      "date": "2010-09-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-9/hp.obo.gz",
+      "git_blob_sha1": "630ee0342b35baa8809343ada4834bd1bd050e94",
+      "bytes": 512718
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-10/hp.obo.gz",
+      "date": "2010-10-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-10/hp.obo.gz",
+      "git_blob_sha1": "bea834577705c08066b2390e3860ab7574387c48",
+      "bytes": 515720
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-11/hp.obo.gz",
+      "date": "2010-11-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-11/hp.obo.gz",
+      "git_blob_sha1": "f4201f2a9e9ec40b4f27dc3b671e5cfb8d367a6a",
+      "bytes": 516251
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2010-12/hp.obo.gz",
+      "date": "2010-12-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2010-12/hp.obo.gz",
+      "git_blob_sha1": "9185871d948447d008faafbb4ca6b903ba4e8f68",
+      "bytes": 519834
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-1/hp.obo.gz",
+      "date": "2011-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-1/hp.obo.gz",
+      "git_blob_sha1": "e344273f99a1b3fe362971fb8a61ba4584fc5f4a",
+      "bytes": 538675
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-2/hp.obo.gz",
+      "date": "2011-02-28",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-2/hp.obo.gz",
+      "git_blob_sha1": "8bdf5f7e6ee0d3995bae8376eb2296d1028630e2",
+      "bytes": 549728
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-3/hp.obo.gz",
+      "date": "2011-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-3/hp.obo.gz",
+      "git_blob_sha1": "2cbff947e9b6ccb6d457a8b718aab69d20a9d757",
+      "bytes": 574506
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-4/hp.obo.gz",
+      "date": "2011-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-4/hp.obo.gz",
+      "git_blob_sha1": "e37d7d85fccac721817cf8ef8112b11788ea9c93",
+      "bytes": 596100
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-5/hp.obo.gz",
+      "date": "2011-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-5/hp.obo.gz",
+      "git_blob_sha1": "b203c15b85b73f14324b4d21ec7cc54575a924d4",
+      "bytes": 596427
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-6/hp.obo.gz",
+      "date": "2011-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-6/hp.obo.gz",
+      "git_blob_sha1": "ec10df74409e4238bdb86493d273e80233d889f6",
+      "bytes": 596757
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-7/hp.obo.gz",
+      "date": "2011-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-7/hp.obo.gz",
+      "git_blob_sha1": "1515af5350fc9aaedb2eba00b11589b2247ac74a",
+      "bytes": 612681
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-8/hp.obo.gz",
+      "date": "2011-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-8/hp.obo.gz",
+      "git_blob_sha1": "495b204157c64a2738710f5d1d636a4360607e83",
+      "bytes": 612811
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-9/hp.obo.gz",
+      "date": "2011-09-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-9/hp.obo.gz",
+      "git_blob_sha1": "0d434132816bb265328e2620a32f138bf47d7325",
+      "bytes": 612978
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-10/hp.obo.gz",
+      "date": "2011-10-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-10/hp.obo.gz",
+      "git_blob_sha1": "85f9d12551b9968d9ff1f78b8cc0ddc299514c7e",
+      "bytes": 612998
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-11/hp.obo.gz",
+      "date": "2011-11-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-11/hp.obo.gz",
+      "git_blob_sha1": "5255af4ba0ab7d0471a0f2b0d7062844c5f75fc8",
+      "bytes": 614539
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2011-12/hp.obo.gz",
+      "date": "2011-12-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2011-12/hp.obo.gz",
+      "git_blob_sha1": "4bd1fbaf9e706661bb11c29a61131d6734b1b9d4",
+      "bytes": 619505
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-1/hp.obo.gz",
+      "date": "2012-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-1/hp.obo.gz",
+      "git_blob_sha1": "908edfbddba0fbab5a2f2d2e7e27e58d88a539cd",
+      "bytes": 642778
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-2/hp.obo.gz",
+      "date": "2012-02-29",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-2/hp.obo.gz",
+      "git_blob_sha1": "d84091f51bcb4611e9f312d3e01100cc22b281dc",
+      "bytes": 566912
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-3/hp.obo.gz",
+      "date": "2012-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-3/hp.obo.gz",
+      "git_blob_sha1": "60566eeb099aa2cd602da2eab2994b034b1a7073",
+      "bytes": 567964
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-4/hp.obo.gz",
+      "date": "2012-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-4/hp.obo.gz",
+      "git_blob_sha1": "ed3161bcd24d9b2dee3908b44a08b1c10e60a920",
+      "bytes": 582086
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-5/hp.obo.gz",
+      "date": "2012-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-5/hp.obo.gz",
+      "git_blob_sha1": "b0d631d8ab6cb7346c3f72275aceb9a8ebe28069",
+      "bytes": 625909
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-6/hp.obo.gz",
+      "date": "2012-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-6/hp.obo.gz",
+      "git_blob_sha1": "60bc4d6becf1422b826f6ac7be3fde3f8e2e4f3f",
+      "bytes": 639391
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-7/hp.obo.gz",
+      "date": "2012-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-7/hp.obo.gz",
+      "git_blob_sha1": "558cac1e723804e69580eb0828f1bbbb48e7e045",
+      "bytes": 659408
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-8/hp.obo.gz",
+      "date": "2012-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-8/hp.obo.gz",
+      "git_blob_sha1": "f73f33f8df1ef5d5fa30766f7d099c1b352b9287",
+      "bytes": 672532
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-9/hp.obo.gz",
+      "date": "2012-09-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-9/hp.obo.gz",
+      "git_blob_sha1": "8ce102554256b1a0098634b8b7910c99081f42e0",
+      "bytes": 680718
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-10/hp.obo.gz",
+      "date": "2012-10-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-10/hp.obo.gz",
+      "git_blob_sha1": "7759dcae4cd50a5f9f0a861e7905b7d9a6f83a61",
+      "bytes": 685419
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-11/hp.obo.gz",
+      "date": "2012-11-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-11/hp.obo.gz",
+      "git_blob_sha1": "a8c769921ac40fb4ecea5d532b9098278519866c",
+      "bytes": 685506
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2012-12/hp.obo.gz",
+      "date": "2012-12-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2012-12/hp.obo.gz",
+      "git_blob_sha1": "911a60aa86b8b957a712f7832fbff53e50d2c856",
+      "bytes": 686175
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-01/hp.obo.gz",
+      "date": "2013-01-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-01/hp.obo.gz",
+      "git_blob_sha1": "0f61e1b6cd0d912511b61f8562d5ca8ca69b6dc9",
+      "bytes": 686251
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-02/hp.obo.gz",
+      "date": "2013-02-28",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-02/hp.obo.gz",
+      "git_blob_sha1": "ada259e417706ced9d0214d4f079b394b6c9dbe6",
+      "bytes": 687035
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-03/hp.obo.gz",
+      "date": "2013-03-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-03/hp.obo.gz",
+      "git_blob_sha1": "970e1ef20675fd04712621843ba10f73a8e8a79b",
+      "bytes": 691026
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-04/hp.obo.gz",
+      "date": "2013-04-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-04/hp.obo.gz",
+      "git_blob_sha1": "313e81c0456302c925aebfb6b5ecb6b8f6b14c45",
+      "bytes": 693575
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-05/hp.obo.gz",
+      "date": "2013-05-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-05/hp.obo.gz",
+      "git_blob_sha1": "e921400af12723c76236d5cebd6e0ce5df394230",
+      "bytes": 702305
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-06/hp.obo.gz",
+      "date": "2013-06-30",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-06/hp.obo.gz",
+      "git_blob_sha1": "de7a065c3d7d2faa5852508419e59d86e256d498",
+      "bytes": 706052
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-07/hp.obo.gz",
+      "date": "2013-07-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-07/hp.obo.gz",
+      "git_blob_sha1": "7e61083be83e722b1ab1719fa61806a1ba630b17",
+      "bytes": 711018
+    },
+    {
+      "kind": "ontology",
+      "path": "2009-2013/hpo-2013-08/hp.obo.gz",
+      "date": "2013-08-31",
+      "date_basis": "Conservative end of archive month; same-day use excluded",
+      "archive_date_bound": "2013-08-31",
+      "header_dates": [
+        "2013-06-14",
+        "2013-07-30"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2009-2013/hpo-2013-08/hp.obo.gz",
+      "git_blob_sha1": "990602188bafd45de740b1800e910dc5ce68f898",
+      "bytes": 711034,
+      "sha256": "39f9464c3be722eaebd104c17defefe8df24d4245cf69a53f1b85f0b02a8d754"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_1/hpo/artefacts/hp.obo.gz",
+      "date": "2014-12-21",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2014-01-12",
+      "header_dates": [
+        "2014-12-21"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_1/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "c7a66afebc75aaf66853c47fd05bde41e824e4a7",
+      "bytes": 856808,
+      "sha256": "f481a8c0bc9080198c751b6fa3a8342d6977a90be9c5ffe85c593c400654b798"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_30/hpo/artefacts/hp.obo.gz",
+      "date": "2014-08-03",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_30/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "28af076c3f817199076bfc4bc1e3667539852615",
+      "bytes": 793323,
+      "sha256": "fc93e8f2a13279ab8d28f5efe16432606a24c83e17e263c9919bf5425abbae14"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_31/hpo/artefacts/hp.obo.gz",
+      "date": "2014-08-10",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_31/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "331c0cd4284ea96c260b3ae30c34c061fb1533e6",
+      "bytes": 794317,
+      "sha256": "c893818b8a5dbe6d8d536d973926c2ed477ccc213bdbbedcb7fd10973c9f2f76"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_32/hpo/artefacts/hp.obo.gz",
+      "date": "2014-08-17",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_32/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "87dc8b0ff71c1b801f3b637d793392a769f904e4",
+      "bytes": 794354,
+      "sha256": "edcae369eaa42fe8173e18af56833b3e81c69a502a48d824fbf43b9f83eaad52"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_33/hpo/artefacts/hp.obo.gz",
+      "date": "2014-08-24",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2014-08-24",
+      "header_dates": [
+        "2014-06-25",
+        "2014-08-11"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_33/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "d74d62984b3045773b23eca3ea52dfebc29c2c60",
+      "bytes": 794352,
+      "sha256": "be41fc8c4d0e7fd4b503a0bd646f5205a61096ac95990fb9f105a76c2c73b096"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_34/hpo/artefacts/hp.obo.gz",
+      "date": "2014-08-31",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2014-08-31",
+      "header_dates": [
+        "2014-06-25",
+        "2014-08-23"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_34/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "ba472e8dc67c33e4717e77e90f8c7e326f04a1b0",
+      "bytes": 795272,
+      "sha256": "2ba39529b7cd49892f3a5e2ddde85c4bdbb31b3ec6e4803484f886941a339195"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_35/hpo/artefacts/hp.obo.gz",
+      "date": "2014-09-07",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_35/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "8bdb491656807ba49f43fe0f12a5c4422a982cc6",
+      "bytes": 803472,
+      "sha256": "b77fd8023a7c0dcbd97c7c643ff1a94e64dae43053992110030f379398593065"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_36/hpo/artefacts/hp.obo.gz",
+      "date": "2014-09-14",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_36/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "8bdb491656807ba49f43fe0f12a5c4422a982cc6",
+      "bytes": 803472,
+      "sha256": "b77fd8023a7c0dcbd97c7c643ff1a94e64dae43053992110030f379398593065"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_37/hpo/artefacts/hp.obo.gz",
+      "date": "2014-09-21",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_37/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "045874fcafee1d9f68cc39d261624f3f7f15c9f4",
+      "bytes": 803473,
+      "sha256": "0b4a3937b6373d8c020312bb05a06e5489dea12d677feac028b9968afa1e8be9"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_38/hpo/artefacts/hp.obo.gz",
+      "date": "2014-09-28",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_38/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "86065e7255387208b3c6e5e9e62b537d9d77919b",
+      "bytes": 806333,
+      "sha256": "206d4ce6b0783a64a361bc338770f54f32518df6b857300fcb2d0bb1606702cf"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_39/hpo/artefacts/hp.obo.gz",
+      "date": "2014-10-05",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_39/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "314b5e17172cbf152eff303e995f2842cc6b13d3",
+      "bytes": 806318,
+      "sha256": "1d457bd31a38e0bc70d038a20002919608c0894588449f7c4d8466cf0ba1beca"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_40/hpo/artefacts/hp.obo.gz",
+      "date": "2014-10-12",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_40/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "585c451d8fc4b2127976074c5145a0b365a87be0",
+      "bytes": 807941,
+      "sha256": "f360f7ea09d1bc7d71199817e570d558501480445175aa76984d0bb8752fd877"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_41/hpo/artefacts/hp.obo.gz",
+      "date": "2014-10-19",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_41/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "6e8c5a4f71776481f2c0b2879a81a765542f17ef",
+      "bytes": 808732,
+      "sha256": "7fb9257215a22818cd596689d39eb01e9917294708202e306b0fce879375a185"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_42/hpo/artefacts/hp.obo.gz",
+      "date": "2014-10-26",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_42/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "87a9186de9aabeb9189378b415ecb38c8d9b0d4c",
+      "bytes": 839001,
+      "sha256": "3a55f5fe493f20219dbec7bf6b3fc470407ffda57bfa74be6ea80170ddf2541d"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_43/hpo/artefacts/hp.obo.gz",
+      "date": "2014-11-02",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_43/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "4deb0dd41bab4ec6432c1655643f56b4aa3f9d77",
+      "bytes": 839559,
+      "sha256": "9d49ca5557568d6e26d6bbf1ba923f130504766e46b265b2d235f89b2806c5e2"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_44/hpo/artefacts/hp.obo.gz",
+      "date": "2014-11-09",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_44/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "20a4793e8e123a25194d316a46bbd50c00d7cb1a",
+      "bytes": 840417,
+      "sha256": "4861a50fc2365e4d8d022b8c974ef45153a84d8caf7dbce70a6bd8cc34f2b6b2"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_45/hpo/artefacts/hp.obo.gz",
+      "date": "2014-11-16",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2014-11-16",
+      "header_dates": [
+        "2014-11-08"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_45/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "0c19f8981ac881b06a9d13da2d41bea9a2131868",
+      "bytes": 841615,
+      "sha256": "e8e63c537d4461a524d7dc17877dc65490e3119220b0a581ce36743c540809ce"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_46/hpo/artefacts/hp.obo.gz",
+      "date": "2014-11-23",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_46/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "b7c596f733b3da33c445542093545f49b8d1077b",
+      "bytes": 843316,
+      "sha256": "693268de7a36b12e33bc9165f38c36ded9d2f0e61a92fe81ca14348d029a63c6"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_47/hpo/artefacts/hp.obo.gz",
+      "date": "2014-11-30",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2014-11-30",
+      "header_dates": [
+        "2014-11-18"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_47/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "73c702ea86f741b735ff44d160db4c52ae08ee80",
+      "bytes": 843848,
+      "sha256": "1c444bf44437bff4451fefb13f6f6003b637ad68ac2bd76fdb69a5f28949ae09"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_48/hpo/artefacts/hp.obo.gz",
+      "date": "2014-12-07",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_48/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "57fd2a616726cd6f9b723a7800e6db96801a3c23",
+      "bytes": 845093,
+      "sha256": "134a55d678f507832787599f440da8162c91b8daf700078c6b412c484334520c"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_49/hpo/artefacts/hp.obo.gz",
+      "date": "2014-12-14",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2014-12-14",
+      "header_dates": [
+        "2014-12-06"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_49/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "f1a44343c8d3ab69986238a5cac9c1d51f5c2cbc",
+      "bytes": 849291,
+      "sha256": "c211fcad74cd5fea66246050419387bc15055efa4306108d57a32932a282b08a"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_50/hpo/artefacts/hp.obo.gz",
+      "date": "2014-12-21",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_50/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "afc63265071aa64cc44d7fb9b709dca2c735dc44",
+      "bytes": 851031,
+      "sha256": "7a77d3f4b1c1470804769399f7aaa13094fedc78450fdc584760a6c4df4b66dd"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_51/hpo/artefacts/hp.obo.gz",
+      "date": "2014-12-28",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2014-12-28",
+      "header_dates": [
+        "2014-12-17"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_51/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "4c8f52cd58a5b26b502e72fc9ec2bea9737f6702",
+      "bytes": 856748,
+      "sha256": "441911f2cdd88c431aca0dfe4158491641976ecf5eee93653c351cc0e4eda22e"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2014_week_52/hpo/artefacts/hp.obo.gz",
+      "date": "2015-01-04",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2014_week_52/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "c7a66afebc75aaf66853c47fd05bde41e824e4a7",
+      "bytes": 856808,
+      "sha256": "f481a8c0bc9080198c751b6fa3a8342d6977a90be9c5ffe85c593c400654b798"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_1/hpo/artefacts/hp.obo.gz",
+      "date": "2015-01-11",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_1/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "79ffe8817ee097fc909eef3ec09fdef364e10f6a",
+      "bytes": 859797
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_2/hpo/artefacts/hp.obo.gz",
+      "date": "2015-01-18",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_2/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "53ff23ac741fb40ca538475f3d0fbf66c2693407",
+      "bytes": 859799,
+      "sha256": "5ddf3ff21eed34cbfb5dc43102089deec60dd6100e5e569b1378e41dcd17b153"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_3/hpo/artefacts/hp.obo.gz",
+      "date": "2015-01-25",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_3/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "2a7fdccd613cceb19feed4f997a0b3e5d17b93ae",
+      "bytes": 861936
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_4/hpo/artefacts/hp.obo.gz",
+      "date": "2015-02-01",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_4/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "ca910674860c6727fb299097b1e4077610d5e78c",
+      "bytes": 864910
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_5/hpo/artefacts/hp.obo.gz",
+      "date": "2015-02-08",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_5/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "d1dd18a4c1d1f3f38094b971504a609659136f2a",
+      "bytes": 866035
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_6/hpo/artefacts/hp.obo.gz",
+      "date": "2015-02-15",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_6/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "5370f38a7d3b1191ccea013e5bcc41ae19fad4a5",
+      "bytes": 866032
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_7/hpo/artefacts/hp.obo.gz",
+      "date": "2015-02-22",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_7/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "9e7ee87753af7051555b152c73aa304db8a3c708",
+      "bytes": 866938
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_8/hpo/artefacts/hp.obo.gz",
+      "date": "2015-03-01",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_8/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "f63b4bca41c20f727a82b5ac49ad15129a7d9fb1",
+      "bytes": 867565
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_9/hpo/artefacts/hp.obo.gz",
+      "date": "2015-03-08",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_9/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "b7ed98e10f35172c50039ba39f4d88fa844e967b",
+      "bytes": 868248
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_10/hpo/artefacts/hp.obo.gz",
+      "date": "2015-03-15",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-03-15",
+      "header_dates": [
+        "2015-03-07"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_10/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "47f2501fa03ed690d980273d0504015a4579cc75",
+      "bytes": 868947,
+      "sha256": "ee3b238ae96de741a1ebcd1a9963fe16e91b0bf916dca79a0649c6d0436c2211"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_11/hpo/artefacts/hp.obo.gz",
+      "date": "2015-03-22",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_11/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "d8b5218d028a9e5004cb1a893841d8d4b986def2",
+      "bytes": 869351
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_12/hpo/artefacts/hp.obo.gz",
+      "date": "2015-03-29",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_12/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "9a407cf77d31d414de7d80cfff5e5247582c2d5e",
+      "bytes": 870073
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_13/hpo/artefacts/hp.obo.gz",
+      "date": "2015-04-05",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_13/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "bd6f5c01635ad2a23dbeeacc0cff93aa0494f3e3",
+      "bytes": 870166
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_14/hpo/artefacts/hp.obo.gz",
+      "date": "2015-04-12",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_14/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "d4aaea21a7f38c7806e37477ba038e05ad32f6f6",
+      "bytes": 870811
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_15/hpo/artefacts/hp.obo.gz",
+      "date": "2015-04-19",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_15/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "600a730b9c5a0fda4ad1cdcf3dd63ec92823e8fb",
+      "bytes": 870811
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_16/hpo/artefacts/hp.obo.gz",
+      "date": "2015-04-26",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_16/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "2cad7bf1529691273ee2e800759e3803a0843cd6",
+      "bytes": 872415
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_17/hpo/artefacts/hp.obo.gz",
+      "date": "2015-05-03",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_17/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "084034e853756ee7ec7001d6c45933084977905f",
+      "bytes": 873913
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_18/hpo/artefacts/hp.obo.gz",
+      "date": "2015-05-10",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-05-10",
+      "header_dates": [
+        "2015-04-20"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_18/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "084034e853756ee7ec7001d6c45933084977905f",
+      "bytes": 873913,
+      "sha256": "3c4ebb61784153fc494daa587a7501ed7cd272af6211a36ae9442e6403781c77"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_19/hpo/artefacts/hp.obo.gz",
+      "date": "2015-05-17",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_19/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "272ca3e5d814d7d737d6c7aa52ae4b53bcfbe2ee",
+      "bytes": 873670
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_20/hpo/artefacts/hp.obo.gz",
+      "date": "2015-05-24",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_20/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "be1053b90f1099e639bf8a75db30479f8f42452c",
+      "bytes": 873717
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_21/hpo/artefacts/hp.obo.gz",
+      "date": "2015-05-31",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-05-31",
+      "header_dates": [
+        "2015-05-12"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_21/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "be1053b90f1099e639bf8a75db30479f8f42452c",
+      "bytes": 873717,
+      "sha256": "aaa8816149f6c75a22b5e7ead3415f7cea508179db44117a510a0ff08688d8e0"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_22/hpo/artefacts/hp.obo.gz",
+      "date": "2015-06-07",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_22/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "be1053b90f1099e639bf8a75db30479f8f42452c",
+      "bytes": 873717
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_23/hpo/artefacts/hp.obo.gz",
+      "date": "2015-06-14",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_23/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "6d9a59215afd9740e7ce9e12dfaf2c5322b3ea4f",
+      "bytes": 877418
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_24/hpo/artefacts/hp.obo.gz",
+      "date": "2015-06-21",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_24/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "340ca3bf2a6046839860117a75a10bfce4906cc2",
+      "bytes": 878232
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_25/hpo/artefacts/hp.obo.gz",
+      "date": "2015-06-28",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_25/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "aeed801ec54f0ab11d9729bce02d6dba7b336607",
+      "bytes": 880084
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_26/hpo/artefacts/hp.obo.gz",
+      "date": "2015-07-05",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_26/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "8234cd78041def78825bf40eea783c3f43ea5b23",
+      "bytes": 882783
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_27/hpo/artefacts/hp.obo.gz",
+      "date": "2015-07-12",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_27/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "b2f94667563ee63fe49db0a0de658eef57d54b7d",
+      "bytes": 884595
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_28/hpo/artefacts/hp.obo.gz",
+      "date": "2015-07-19",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_28/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "94f92e4dd3f7486b233abf3cc2ddd210ccba6c96",
+      "bytes": 884786
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_29/hpo/artefacts/hp.obo.gz",
+      "date": "2015-07-26",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-07-26",
+      "header_dates": [
+        "2015-07-18"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_29/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "fde3c3200fa4c78bfe99eb682d74222d97542997",
+      "bytes": 886241,
+      "sha256": "d81713cc1b3b7f4e1fc9397dda7ea9a5b53834f965aae44a1221d44cc369d4d8"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_30/hpo/artefacts/hp.obo.gz",
+      "date": "2015-08-02",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_30/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "8b29b87bc8ea6d0cd87cf619e72e35f82902f7c0",
+      "bytes": 890216
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_31/hpo/artefacts/hp.obo.gz",
+      "date": "2015-08-09",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_31/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "3513b76577bad6fa73b56d8dc13b26995d99b9bf",
+      "bytes": 890598
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_32/hpo/artefacts/hp.obo.gz",
+      "date": "2015-08-16",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_32/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "62e6c3a7e78f661f840cedf30d8af3f36f0c4125",
+      "bytes": 896344
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_33/hpo/artefacts/hp.obo.gz",
+      "date": "2015-08-23",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_33/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "a79c3640562faeaf77a5b762f4ee33d17f328e21",
+      "bytes": 897233
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_34/hpo/artefacts/hp.obo.gz",
+      "date": "2015-08-30",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-08-30",
+      "header_dates": [
+        "2015-08-17"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_34/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "6b9d348e33950ef6fda6df7f480b802c5c436467",
+      "bytes": 897347,
+      "sha256": "d15753643d16b280979d021c463ea6b6efe257fd0ef7d33e3a013db29d6f8fba"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_37/hpo/artefacts/hp.obo.gz",
+      "date": "2015-09-20",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_37/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "43184464b19f71a4c48febb0a6880cec84261e7e",
+      "bytes": 899029
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_38/hpo/artefacts/hp.obo.gz",
+      "date": "2015-09-27",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_38/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "2cb1fb697d5dd7b2b5a79dd41af463419762a65d",
+      "bytes": 899492,
+      "sha256": "90c746bf3d2fa1f89c737cd64a7e3bb7e3d3cb2c99864aaba50434e9e518631e"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_39/hpo/artefacts/hp.obo.gz",
+      "date": "2015-10-04",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-10-04",
+      "header_dates": [
+        "2015-09-26"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_39/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "9912563e0ca0f8f1956f02e222d9f328087e86be",
+      "bytes": 903244,
+      "sha256": "cd9b808b94a909b77fd932dc931e6dd6c20d098d58019be1a6fa3ebd54353301"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_40/hpo/artefacts/hp.obo.gz",
+      "date": "2015-10-11",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-10-11",
+      "header_dates": [
+        "2015-10-02"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_40/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "f7b175a87f5ee173499bd8b81e2c94fdc76c7919",
+      "bytes": 904531,
+      "sha256": "f0f9cd41958e19e4d93eb6756c4704566f03020b7d4c921bcac62abdcd06099a"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_41/hpo/artefacts/hp.obo.gz",
+      "date": "2015-10-18",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_41/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "c3f5651993d155e507f9c65134fafb8ca5683d3e",
+      "bytes": 904594
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_42/hpo/artefacts/hp.obo.gz",
+      "date": "2015-10-25",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_42/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "0322dab9275e23c78f5476b5dfcf375ba4cadb80",
+      "bytes": 899907
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_43/hpo/artefacts/hp.obo.gz",
+      "date": "2015-11-01",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_43/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "b827b0f425dcd76d293f15dadd41a779593a047f",
+      "bytes": 900311
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_44/hpo/artefacts/hp.obo.gz",
+      "date": "2015-11-08",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-11-08",
+      "header_dates": [
+        "2015-10-29"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_44/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "a91921bfa0476716d826dfb023531cdf0ad5e492",
+      "bytes": 900347,
+      "sha256": "279b68d03528b497634e4a2db5c7d6e05df76af3cebf08bb373099507f6c412f"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_45/hpo/artefacts/hp.obo.gz",
+      "date": "2015-11-15",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-11-15",
+      "header_dates": [
+        "2015-11-03"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_45/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "d3b2af4aa732e36929461745276821417fc0f929",
+      "bytes": 900346,
+      "sha256": "cd25989c81b58789745867aff51ccc64e7ab0bc3b88a79d7f5da764b70d58e17"
+    },
+    {
+      "kind": "ontology",
+      "path": "2014-2015/2015_week_46/hpo/artefacts/hp.obo.gz",
+      "date": "2015-11-22",
+      "date_basis": "Conservative end of archive week; ontology header checked on use",
+      "archive_date_bound": "2015-11-22",
+      "header_dates": [
+        "2015-11-13"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2014-2015/2015_week_46/hpo/artefacts/hp.obo.gz",
+      "git_blob_sha1": "0807dfe7ab5cdf3b00c81e2617f4701dbbd202d5",
+      "bytes": 900346,
+      "sha256": "d1cbe41e82dbdfd944472e136a7f319ba2c4d57402d792652d7bd42f6760ad7b"
+    },
+    {
+      "kind": "ontology",
+      "path": "2016-2017/hp/1699/archive.zip",
+      "member": "archive/hp/hp.obo",
+      "date": "2016-01-13",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "archive_date_bound": "2016-01-13",
+      "header_dates": [
+        "2016-01-13"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/hp/1699/archive.zip",
+      "git_blob_sha1": "6be72adbf8b5385f7c91d3bc9fdf8846e56ef982",
+      "bytes": 2585111,
+      "sha256": "a043a36a4623283433f1e949dc0fa0eba57f269f5d5f48cf736e8686c97ca645"
+    },
+    {
+      "kind": "ontology",
+      "path": "2016-2017/hp/1700/archive.zip",
+      "member": "archive/hp/hp.obo",
+      "date": "2016-04-01",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "archive_date_bound": "2016-04-01",
+      "header_dates": [
+        "2016-04-01"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/hp/1700/archive.zip",
+      "git_blob_sha1": "4d216fd38e7498a5ec798c07e5b3f7826a1dd9cf",
+      "bytes": 2899880,
+      "sha256": "a251d3dab9012e4a9dec2c83f2a8eff21fa3e7357cdfb129d6816febb7537b58"
+    },
+    {
+      "kind": "ontology",
+      "path": "2016-2017/hp/1701/archive.zip",
+      "member": "archive/hp/hp.obo",
+      "date": "2016-07-04",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "archive_date_bound": "2016-07-04",
+      "header_dates": [
+        "2016-07-04"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/hp/1701/archive.zip",
+      "git_blob_sha1": "77c76f70f4ebc10e34875e8c8e3d9bfd01040f95",
+      "bytes": 2922671,
+      "sha256": "2a70800eb57b683680bf9e8cd0e6190ff821ffc5aab115a1e410a6280b434944"
+    },
+    {
+      "kind": "ontology",
+      "path": "2016-2017/hp/1702/archive.zip",
+      "member": "archive/hp/hp.obo",
+      "date": "2016-09-03",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "archive_date_bound": "2016-09-03",
+      "header_dates": [
+        "2016-09-03"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/hp/1702/archive.zip",
+      "git_blob_sha1": "acd0c4d53b0f6eb2ef6364cafa9f67742a7e0a77",
+      "bytes": 2943963,
+      "sha256": "877938bfa879f808eb844517b27cb039f13fd3c8052c8e67fcd2645427d88f45"
+    },
+    {
+      "kind": "ontology",
+      "path": "2016-2017/hp/1703/archive.zip",
+      "member": "archive/hp/hp.obo",
+      "date": "2017-01-23",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "archive_date_bound": "2017-01-23",
+      "header_dates": [
+        "2017-01-23"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/hp/1703/archive.zip",
+      "git_blob_sha1": "5fb7e15e4bb93a00348e949da1275a7056c821bf",
+      "bytes": 2967474,
+      "sha256": "80903821d716dcbf2eb87cb9adbaf1ea4d94527045a172b75bc4e11117d0f0ce"
+    },
+    {
+      "kind": "ontology",
+      "path": "2016-2017/hp/1704/archive.zip",
+      "member": "archive/hp/hp.obo",
+      "date": "2017-02-24",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "archive_date_bound": "2017-02-24",
+      "header_dates": [
+        "2017-02-24"
+      ],
+      "header_verified": true,
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/2016-2017/hp/1704/archive.zip",
+      "git_blob_sha1": "965bb9230ea87b275aca48bb5336b41a06b95508",
+      "bytes": 2991259,
+      "sha256": "214e9cb582c04ebaed4983359fd39ad445dc1fb2b8da688532968a5551ec9cca"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2013-07-01_00-00-24/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2013-07-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2013-07-01_00-00-24/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "3cafc30833390532ad358215240a5320e7b17fa7",
+      "bytes": 782424
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/34/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2013-07-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/34/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "d67344af4847d8c15f42a0b634e4a994d53ea298",
+      "bytes": 782424
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2013-08-01_00-00-24/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2013-08-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2013-08-01_00-00-24/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "980a08109c6af3f80c50a643703b9c36899820d2",
+      "bytes": 789014
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/35/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2013-08-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/35/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "058e5a49571d166e3fce26898bbc8099ef431052",
+      "bytes": 789014,
+      "sha256": "c99fe95edebba17bc0e63d4ab5a4199d4f19b00bba38c137c2ac8c6c6b553e2a"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2013-09-30_13-16-00/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2013-09-30",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2013-09-30_13-16-00/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "b4499bc6cbbcca964f30bc167b9fbffc6eafaae0",
+      "bytes": 804434
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/36/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2013-09-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/36/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "c4a77639fa6f81257a9137f866023bc734b18f77",
+      "bytes": 798300
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/37/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2013-09-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/37/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "7156186692365a153b1025b2b583a6954462c2fe",
+      "bytes": 804434,
+      "sha256": "45fb846c4252b99d00c37ce624a23e0622affac9ba7d6556b9e7f18f58283461"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2013-11-18_13-16-01/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2013-11-18",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2013-11-18_13-16-01/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "03637696ad0e7ea4575f4fb695b974aab02f7c1d",
+      "bytes": 810935,
+      "sha256": "d30c256418ac12b744050de51e018127f3b7733a84f1a4f5acf4319c3a666982"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/39/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2013-11-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/39/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "44fa909735e6f13c95434b522cb340042ec6e5c1",
+      "bytes": 810102
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/40/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2013-11-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/40/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "dbc49044278561a02d99781febed32f832dd831b",
+      "bytes": 810935
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2013-12-19_18-58-44/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2013-12-19",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2013-12-19_18-58-44/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "6a3828eb4d4453aee93d7de4e180fe9bad7288f6",
+      "bytes": 812503
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/41/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2013-12-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/41/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "a61cea335154943ff05b7367b28de09ee752ca4a",
+      "bytes": 817796
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/42/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2013-12-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/42/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "3bf144ad295a6e7df1fbe81ed608699bf3167bd5",
+      "bytes": 812503,
+      "sha256": "4670bd9fe8baf01e0697a8410d70321437eb42df5d509d9b1867388b5d93c5a7"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2014-01-28_09-53-38/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-01-28",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-01-28_09-53-38/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "75bd2975c16bbb0417ac9d68b088d8e3a1c597bd",
+      "bytes": 818444
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/43/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-01-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/43/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "0a5cf1c0d154eabf03b255194ac5e2a213398e77",
+      "bytes": 811161
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/44/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-01-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/44/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "e21defb9e5d11e51620aca51a20bfe063e702fa3",
+      "bytes": 811611
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2014-02-06_13-42-11/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-02-06",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-02-06_13-42-11/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "4ff14fc5b70d97968a9a19d38718d24511721fd3",
+      "bytes": 824034,
+      "sha256": "9abc71a2e94a16977ab72a1bd0cfdf502e8b8b60dbe7b8d34fcb22fc1dd16160"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/48/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-02-28",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/48/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "9280eba92c8afead24cc08200ed70380a910c188",
+      "bytes": 821649
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/49/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-02-28",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/49/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "b791162b8d22d5c40bd86931fe3d30614eb8eef3",
+      "bytes": 823364,
+      "sha256": "b661ae6eff10ed40b81b8b8d6145dc89eacaa16c9d3282ddcf3e32337e8f18a9"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2014-03-24_12-36-53/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-03-24",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-03-24_12-36-53/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "fc4751a39a3627530a4060ad55d0c611e12e413c",
+      "bytes": 831227
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/51/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-03-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/51/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "d86f1bb84cf690a3024c95379c8187418ed587ca",
+      "bytes": 827915
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/52/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-03-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/52/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "f8062f971ce2bd5c8ce386213d8863432f505abe",
+      "bytes": 831227
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2014-04-01_00-00-43/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-04-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-04-01_00-00-43/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "c99147a4918cb540a3b30346b96ccfca5e638d6d",
+      "bytes": 833447,
+      "sha256": "cb950e9e24eaa1fb051aa23b2a2c8f73a9ed6ddf7a865d4b5bc0817acb27bbca"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/53/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-04-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/53/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "8ac5596eeb1a5d32018c84ae52a6d91db124344e",
+      "bytes": 833447
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2014-05-01_00-00-43/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-05-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-05-01_00-00-43/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "40e5b1bedfeafc7dab86366710f39e9cefef4cbb",
+      "bytes": 834914
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/54/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-05-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/54/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "43c5bd1ddf5fcee5d00c2a506bc783cba9420bfc",
+      "bytes": 834914,
+      "sha256": "4392b3600ae7aa040f5a7b84acd60df6e738a1501fc7c7d65ea8667bbad43f48"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/55/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-06-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/55/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "6fcb16154a5d3cc08c8d9b8ad9050e21a8bba5a3",
+      "bytes": 838589
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/56/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-06-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/56/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "42833e9f1fed185a721cda7a148c3d34fb62dc89",
+      "bytes": 839826,
+      "sha256": "10d4c54d4a4aa21a71f0486b29a174815a2acdf43cf7070a4a9e52086395d4be"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2014-07-11_19-13-25/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-07-11",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-07-11_19-13-25/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "4baea8838cf025b6d336bd12cc143e28116180fc",
+      "bytes": 844107,
+      "sha256": "7310eeea5e474b215b92ecb5130f887bd8becf10d56e0395ba7746ba9022893a"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/58/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-07-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/58/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "acb48a4db664d2366985951000a37aaa71766206",
+      "bytes": 842282
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/67/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-07-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/67/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "d8f1f0e1097f2f34fe20bf3cd31c824298633eea",
+      "bytes": 844107
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/68/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-07-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/68/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "d8f1f0e1097f2f34fe20bf3cd31c824298633eea",
+      "bytes": 844107,
+      "sha256": "d54842c4d60cd89669153b15a9b7dd472823a14d7a50fddde142ea969ac05119"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2014-08-04_13-41-49/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-08-04",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-08-04_13-41-49/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "8f354b9d222d0de2fb40707fb0281db2222a2380",
+      "bytes": 846021,
+      "sha256": "5068bb141c92ce4a7140fd6924b9988df554be41451323eaaa4f05268057cd41"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/71/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-08-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/71/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "1964533c8f1c0ad74990398e761b8054247761c4",
+      "bytes": 846021,
+      "sha256": "167e86937ac2562f5401a17b180087f0bd03b09611cd88933591d0ee4688bdae"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2014-09-23_14-49-48/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-09-23",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-09-23_14-49-48/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "6831c180c4181e2358d25ded229ccd4023658687",
+      "bytes": 858032
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/75/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-09-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/75/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "093de42c2388c5aacd0368a87fe0a0d249788db4",
+      "bytes": 858484
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2014-10-09_09-43-31/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-10-09",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-10-09_09-43-31/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "d8e8207f777749c8835cf7972f73ef4a804e8fb7",
+      "bytes": 955454
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/77/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-10-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/77/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "b9ed3bf88640abfc1323aca6292ddfc9a69f3821",
+      "bytes": 955454,
+      "sha256": "c46b08f73aca37b6bed23f20f532204ae9e447f0b8c8b6627a12b694cefb79e8"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2014-12-05_13-48-19/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2014-12-05",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2014-12-05_13-48-19/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "d9bdcef6774cb90d6788bf4a35aa181252b259d7",
+      "bytes": 867028,
+      "sha256": "848c0cac6dd53c7f105a3afd16880ce5351fbb48af0bfaf89d131b0476f00bae"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2015-01-28_14-15-03/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2015-01-28",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-01-28_14-15-03/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "4a8568b330766d14f2e7e9f86f3f1e84aa0d05fa",
+      "bytes": 879791
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2015-02-26_12-23-53/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2015-02-26",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-02-26_12-23-53/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "516b1a747ad426f23fe60fd0f6ba952a41e73c52",
+      "bytes": 883563,
+      "sha256": "709210d80ce670270fa4c58ede8fe2fcf1627f63be8430757fc04e0141b280c6"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2015-04-27_10-32-28/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2015-04-27",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-04-27_10-32-28/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "03b02fcfcf104af1940fa06c5acc364f83c822e0",
+      "bytes": 894064
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2015-05-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2015-05-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-05-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "c8d5f6fe9a9fc2e4b2952bee7ef3b98acc35abad",
+      "bytes": 894418,
+      "sha256": "c010635b847582bb4a843bd999f53ffd2ff2c8e7bf86db43f0f2700f19144955"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2015-06-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2015-06-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-06-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "1e7d01928c1d5f93868cee532bb9c531179b3dd1",
+      "bytes": 894833,
+      "sha256": "8112b71b0f21c57f3a992e71342012d9928056a58aed0e9d6c993f6250ed62fc"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2015-07-21_12-54-39/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2015-07-21",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-07-21_12-54-39/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "08368aaca5142ec97ac5431a34adc113327dd937",
+      "bytes": 905146,
+      "sha256": "b5e456d61c3e07e440d96f310880f98243cce160f3118b4a0753ff649de5dd9b"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2015-08-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2015-08-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-08-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "4147000e89570707376830796db4f9172244475d",
+      "bytes": 908509
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2015-09-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2015-09-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-09-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "4bfc5cace774ac677a998fdd7190faf880017833",
+      "bytes": 916486,
+      "sha256": "42cd67c18f93096cecd2691b4e7ef3e5c0b3d9890d3e39aed5317eee2120a4ba"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2015-10-09_15-53-58/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2015-10-09",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-10-09_15-53-58/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "81d407e6bfd7bfdf67a23eb1c4acbf81d891d608",
+      "bytes": 925218,
+      "sha256": "a71052508d3d938d7757772c6417bca2ec47d2dda4d53e51341a222f4b6d760f"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/98/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2015-10-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/98/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "bd03f5c4b31a06f394f9be961153c42ed36ca628",
+      "bytes": 925218
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2015-11-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2015-11-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-11-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "65d128852025e5a1210457e849e139f48e463533",
+      "bytes": 924948,
+      "sha256": "80ddae13a7e05cab7e226cfaa15cc12c46ab904c75954b59f89122978b4e7c0e"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/99/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2015-11-30",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/99/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "ebbe815e7d41b53660d908f7c04d54f1bb53703a",
+      "bytes": 924948
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/2015-12-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2015-12-01",
+      "date_basis": "Dated archive folder; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-12-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "48863969f5bae24de6fc763f9624284a3dd0e182",
+      "bytes": 929862
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/101/archive.zip",
+      "member": "archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt",
+      "date": "2015-12-02",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/101/archive.zip",
+      "git_blob_sha1": "0fcc09f1ff76630cb8f9096ff6037d6d4964c344",
+      "bytes": 17917626,
+      "sha256": "a4c3fc16d342fe9d5410b074612665064c084cfd82fe92c7a4dd67006b70acaf"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/102/archive.zip",
+      "member": "archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt",
+      "date": "2015-12-15",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/102/archive.zip",
+      "git_blob_sha1": "d88f4d9f36e0929660d9fabb62bfed7668d7f71c",
+      "bytes": 17920498,
+      "sha256": "3a65a31c0163585ef1d027ab21fa8e36fd9bd99d57f0a8bd075add921efaaf88"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/100/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "date": "2015-12-31",
+      "date_basis": "Latest dated SQL filename in this build; conservative month end",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/100/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+      "git_blob_sha1": "fb89e183fae8d9fa22a4c6b81908ab23b6afcd03",
+      "bytes": 929862,
+      "sha256": "feb43671a0d4fdf9dfaa33c28ca660827da9c5d0624628c5c5d0634c02a7fc4e"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/103/archive.zip",
+      "member": "archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt",
+      "date": "2016-01-13",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/103/archive.zip",
+      "git_blob_sha1": "e23f2633a9d47d3b10c45703f1cf8909ecf35582",
+      "bytes": 17971951,
+      "sha256": "013a2b394f6f10de388447b4819dcdb4ebe38c5b35073ba579b42a35ecec862b"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/110/archive.zip",
+      "member": "archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt",
+      "date": "2016-01-25",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/110/archive.zip",
+      "git_blob_sha1": "ae3ce3cfbefd8df47e8d1a99801ced3e0fa8c8cd",
+      "bytes": 29905979,
+      "sha256": "fab70e1fb9cabf3c02581aba599cb8f0a8dba78cce8e64ad7e572b498376dba0"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/115/archive.zip",
+      "member": "archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt",
+      "date": "2017-01-23",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/115/archive.zip",
+      "git_blob_sha1": "ea9cc6d0daa35962168b580e00457c57ff9b99cf",
+      "bytes": 21335332,
+      "sha256": "31a0d3c0c5f8cb823c48b7008422557c8b7da2c23409a2a082361aec7694f47e"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/116/archive.zip",
+      "member": "archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt",
+      "date": "2017-02-15",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/116/archive.zip",
+      "git_blob_sha1": "5ff07dcc7fa6ec5b4444ffcdeb8c51f242f97f3a",
+      "bytes": 21382011,
+      "sha256": "1f630f81b8000191e025e8aa04e354501d3dbe77bb37bf1652a48de3ce1072d7"
+    },
+    {
+      "kind": "profiles",
+      "path": "hpo.annotations.monthly/117/archive.zip",
+      "member": "archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt",
+      "date": "2017-02-24",
+      "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+      "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/117/archive.zip",
+      "git_blob_sha1": "30f65c9e8600c4f1393cc85e2a1d754faa8301d4",
+      "bytes": 21602580,
+      "sha256": "9433891a8277dc06846c40fee8d5909daf32a7f4184d5a94c21116cb5007aa1a"
+    }
+  ],
+  "paper": {
+    "doi": "10.1093/bib/bbad172",
+    "original_matrix_sha256": "59292c02c9d7c5d35f390df2b26ddc69cf645e379f6525781f3ea34aae6ec6e2",
+    "matrix_status": "regenerated; saved author matrix not recovered"
+  },
+  "published_counts": {
+    "cohort2": {
+      "n": 281,
+      "top1": 51,
+      "top5": 77,
+      "top10": 86,
+      "top20": 102,
+      "top50": 126,
+      "top100": 148,
+      "source": "Supplementary Table 7"
+    },
+    "cohort2_TAF1": {
+      "n": 14,
+      "top1": 14,
+      "source": "Supplementary Table 8"
+    }
+  }
+}

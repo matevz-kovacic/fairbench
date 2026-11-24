@@ -1,0 +1,248 @@
+{
+ "what": "The files of the frozen manuscript as they were handed over, each with the SHA-256 given at the handoff and its place in this repository. The claim audit of study/ binds to the two TeX files. A generated table or values file names the file of the result deposit that has the same bytes.",
+ "files": [
+  {
+   "file": "paper/build/manuscript.pdf",
+   "sha256": "42825e0e7e6e1139d15c2862c393b1c6d3185e73e950e0553a29ef6e4bb1e0d6",
+   "bytes": 553901,
+   "what": "compiled document"
+  },
+  {
+   "file": "paper/results-work/figures/figure-S2-all-snapshot-pairs.pdf",
+   "sha256": "4bd9af52b4d1fc530b3f5f3dd06e2876681d0c8e4b8edc1a67cff621dd07af89",
+   "bytes": 20162,
+   "what": "figure file"
+  },
+  {
+   "file": "paper/results-work/figures/figure-S3-supporting-trajectories.pdf",
+   "sha256": "1be7cf8cd5378b4a5743cd6e3646a68ade04e4724c317f5892091552df9752dc",
+   "bytes": 22580,
+   "what": "figure file"
+  },
+  {
+   "file": "paper/results-work/figures/figure-main-results.pdf",
+   "sha256": "6e41b85a4587698534cb0a7ebe5a4820304d27f825af8b8ae8c8670ad8a14ac0",
+   "bytes": 39402,
+   "what": "figure file"
+  },
+  {
+   "file": "paper/results-work/figures/figure-protocol-schematic.pdf",
+   "sha256": "88ba68ca730e2a095341520163e98b046fd7e19e92a72d494858258fb857601c",
+   "bytes": 30219,
+   "what": "figure file"
+  },
+  {
+   "file": "paper/results-work/figures/figure-reassessments-included.pdf",
+   "sha256": "2303ec322d18654cc6889b8ce1a274ca2c6a213662aaf044521046e9850c6c57",
+   "bytes": 17507,
+   "what": "figure file"
+  },
+  {
+   "file": "paper/results-work/figures/figure-time-accuracy.pdf",
+   "sha256": "d0e2e67cd8669fae09c36df259271f6cc17e9b5d30d942dc9511e775ccf4efe2",
+   "bytes": 18320,
+   "what": "figure file"
+  },
+  {
+   "file": "paper/results-work/supplementary.pdf",
+   "sha256": "5ac0d0381f01fe2089b2b8bd7554c2be311cabf2aac18efc611d04ad5df14984",
+   "bytes": 401159,
+   "what": "compiled document"
+  },
+  {
+   "file": "study/paper/build/manuscript.tex",
+   "sha256": "d1e0529c4aa3429ca045d286d2c055d9c69a871b50d4f6557ace40b915c62a3f",
+   "bytes": 63232,
+   "what": "the text: manuscript"
+  },
+  {
+   "file": "study/paper/results-work/figures.py",
+   "sha256": "d5608856ac3b17c50aadbe1e10a85ebf706ee61e6f7d95cc3a693cdbe25f13c6",
+   "bytes": 29157,
+   "what": "figure script"
+  },
+  {
+   "file": "study/paper/results-work/fonts/BarlowSemiCondensed-Italic.ttf",
+   "sha256": "6ce28204c8a48369f254055fccf1784fe10ec7fcc26f84a300d5165ddfc0cb0a",
+   "bytes": 111340,
+   "what": "typeface file (third party)"
+  },
+  {
+   "file": "study/paper/results-work/fonts/BarlowSemiCondensed-Medium.ttf",
+   "sha256": "4998b693a190b76f2b11315844345a8546c1e2e6a320905507a9eed04edf8b48",
+   "bytes": 105560,
+   "what": "typeface file (third party)"
+  },
+  {
+   "file": "study/paper/results-work/fonts/BarlowSemiCondensed-Regular.ttf",
+   "sha256": "e8c7242f612b13d026e18a94b63b0fd079e91a3faf009d1b6981dbb5f16d1153",
+   "bytes": 105776,
+   "what": "typeface file (third party)"
+  },
+  {
+   "file": "study/paper/results-work/fonts/BarlowSemiCondensed-SemiBold.ttf",
+   "sha256": "bd299f4bc5b44d30be8d42e9bad3a5df7d66af1cd55d0ed72a8b8916360a1424",
+   "bytes": 109772,
+   "what": "typeface file (third party)"
+  },
+  {
+   "file": "study/paper/results-work/fonts/OFL.txt",
+   "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+   "bytes": 4377,
+   "what": "licence text of the typeface"
+  },
+  {
+   "file": "study/paper/results-work/layer2-values.tex",
+   "sha256": "bd7eb9c24403bd32a3a3c0ed9b35c4475d84bca9d4a5148f4e1ddf90e9a73194",
+   "bytes": 37214,
+   "what": "generated table or values",
+   "identical_to_result_file": "follow-up-analyses/displays/layer2-values.tex"
+  },
+  {
+   "file": "study/paper/results-work/provenance-endpoint-values.tex",
+   "sha256": "f3f63c2009c93afc5474686b65222b4956c673b9d7a1163ed65ee2611a77b590",
+   "bytes": 227,
+   "what": "generated table or values",
+   "identical_to_result_file": "main-experiment/paper/provenance-endpoint-values.tex"
+  },
+  {
+   "file": "study/paper/results-work/removal-values.tex",
+   "sha256": "b7b0f0b616f8a84d2eec32169a52dfcbabc82ce438490b9c7149ca5359d96bfe",
+   "bytes": 6754,
+   "what": "generated table or values",
+   "identical_to_result_file": "removal-experiment/displays/removal-values.tex"
+  },
+  {
+   "file": "study/paper/results-work/supplementary.tex",
+   "sha256": "830ece62165c6864a0ee97eb27475ad63f0dc95b0f369f0aaf9e982522e6d3f9",
+   "bytes": 59365,
+   "what": "the text: supplementary information"
+  },
+  {
+   "file": "study/paper/results-work/table-baseline-accuracy.tex",
+   "sha256": "6f7366d309975850bdbe0c6bacc9aefb1a2a1cefc1d1bf1ee1c9d772a1aeccf4",
+   "bytes": 941,
+   "what": "generated table or values",
+   "identical_to_result_file": "follow-up-analyses/displays/table-baseline-accuracy.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-baseline-status.tex",
+   "sha256": "fd64e04522f488866be9861a0ba0bbb8f98b31de3e045221153ec421a2e65f91",
+   "bytes": 838,
+   "what": "generated table or values",
+   "identical_to_result_file": "follow-up-analyses/displays/table-baseline-status.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-between-systems.tex",
+   "sha256": "a4d178cf139a78c59668bce2c674f6a602465920bb76faa477641a5d96f12e41",
+   "bytes": 2029,
+   "what": "generated table or values",
+   "identical_to_result_file": "follow-up-analyses/displays/table-between-systems.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-cohort.tex",
+   "sha256": "c9cb3f5319a57f4120dc0e790c6abea71dee52e8618eee9ca9da8a354f68038e",
+   "bytes": 278,
+   "what": "generated table or values",
+   "identical_to_result_file": "main-experiment/paper/table-cohort.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-february-step.tex",
+   "sha256": "9b36b2b1943553033bc677f09d5364b5b5b742da3a06d7a6dfc4bd58e059a3a4",
+   "bytes": 1347,
+   "what": "generated table or values",
+   "identical_to_result_file": "follow-up-analyses/displays/table-february-step.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-provenance-endpoint.tex",
+   "sha256": "afb2e8dca59d8740ac682e5b7f67c2428940bc0d0bc2eaf18f223857e5df99da",
+   "bytes": 1121,
+   "what": "generated table or values",
+   "identical_to_result_file": "main-experiment/paper/table-provenance-endpoint.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-publication-support-complement.tex",
+   "sha256": "245645b4d18d42429c9b3cebd700c4aa6cda83989fe32b6ca439d8e812dbfbdd",
+   "bytes": 1135,
+   "what": "generated table or values",
+   "identical_to_result_file": "follow-up-analyses/displays/table-publication-support-complement.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-publication-support.tex",
+   "sha256": "fcadfdcc7d0e7f2cee4e6de139db59b750b4a92f2830de936012dcd199dcbb83",
+   "bytes": 381,
+   "what": "generated table or values",
+   "identical_to_result_file": "main-experiment/paper/table-publication-support.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-reassessment-included.tex",
+   "sha256": "f7e1285206fd3a138b50e081401c762e6460a4d5b2f8c3f81a68e15edf02842d",
+   "bytes": 1473,
+   "what": "generated table or values",
+   "identical_to_result_file": "main-experiment/paper/table-reassessment-included.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-removal-directions.tex",
+   "sha256": "af59d3e41e259aef52a35dbb54207bf655a24445f15e14acb0e18e716592d34f",
+   "bytes": 1018,
+   "what": "generated table or values",
+   "identical_to_result_file": "removal-experiment/displays/table-removal-directions.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-removal.tex",
+   "sha256": "b20af153b3cd5936dbaf6e2adfe3c8afc7c0eee23cd1c48ccef9ae498f656549",
+   "bytes": 770,
+   "what": "generated table or values",
+   "identical_to_result_file": "removal-experiment/displays/table-removal.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-review-balanced.tex",
+   "sha256": "47748b3dc9e9730dd185c6e47a5a9238ec281a7d7e60537c69c1bcde3ecd1f1f",
+   "bytes": 344,
+   "what": "generated table or values",
+   "identical_to_result_file": "main-experiment/paper/table-review-balanced.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-review-candidate-presence.tex",
+   "sha256": "3ba883a187128309edac63993fe55d2c47ddbe527bf3167bda5f61f6c864c707",
+   "bytes": 669,
+   "what": "generated table or values",
+   "identical_to_result_file": "main-experiment/paper/table-review-candidate-presence.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-review-donor-sensitivity.tex",
+   "sha256": "be268cfdf15009259a237303a7901d53a1c9c98507faad84ca26c28ece168095",
+   "bytes": 218,
+   "what": "generated table or values",
+   "identical_to_result_file": "main-experiment/paper/table-review-donor-sensitivity.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-review-endpoint.tex",
+   "sha256": "b8dd81bfa52b54f69c94d6da57db3e842d3f656e66c57a063d40c0d997e9d9fc",
+   "bytes": 243,
+   "what": "generated table or values",
+   "identical_to_result_file": "main-experiment/paper/table-review-endpoint.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-review-established-basis.tex",
+   "sha256": "ae87b4f28a53ded6edb8cd1168bf87e9f28a7f28cfa01f51c5262a3579e57a6f",
+   "bytes": 703,
+   "what": "generated table or values",
+   "identical_to_result_file": "main-experiment/established/table-review-established-basis.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-review-recency.tex",
+   "sha256": "ab70cc06983596e0b995dba296ef67224aafa514b4cefe98c00ce62b4e103250",
+   "bytes": 338,
+   "what": "generated table or values",
+   "identical_to_result_file": "main-experiment/paper/table-review-recency.tex"
+  },
+  {
+   "file": "study/paper/results-work/table-review-representation.tex",
+   "sha256": "fed7d55cb8a00968acb4e598650350c1fdc666b20171cbe16b6aa1d142df04b1",
+   "bytes": 378,
+   "what": "generated table or values",
+   "identical_to_result_file": "main-experiment/paper/table-review-representation.tex"
+  }
+ ]
+}

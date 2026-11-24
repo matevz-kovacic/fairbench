@@ -1,0 +1,50 @@
+{
+  "MvExport.java": {
+    "source": "tools/native-conversion/MvExport.java",
+    "source_sha256": "df1bdb89d344a836452faa1e96319ed5a0885da1c73cec84b316a6cce6025074"
+  },
+  "MvImport.java": {
+    "source": "tools/native-conversion/MvImport.java",
+    "source_sha256": "e1e2b214a70c192bb79cc8f8c80f697dbe19bcec3d4a74a941f7438eb8cae408"
+  },
+  "MvDigest.java": {
+    "source": "tools/native-conversion/MvDigest.java",
+    "source_sha256": "e3b9f91164ee0241e81615122b8e84d16ee1365453844462cf88af118f9e5fe9"
+  },
+  "RawAlleleExport.java": {
+    "source": "tools/native-conversion/RawAlleleExport.java",
+    "source_sha256": "ca08e52632944688dca86a9f37cef47f6008b8761323f2fc45a4106132d27b59"
+  },
+  "MigrateAlleleStore.java": {
+    "source": "tools/native-conversion/MigrateAlleleStore.java",
+    "source_sha256": "e16adc06bf229903d0d0d98b6f8512e809d3739db91e51add9aee67b0270da0f"
+  },
+  "BuildClinVarStore.java": {
+    "source": "tools/native-conversion/BuildClinVarStore.java",
+    "source_sha256": "b60b6b595d26c0198ea717b11461c126763fd1a29040b58395f33cdd78a07da9"
+  },
+  "DumpTranscripts.java": {
+    "source": "tools/native-conversion/DumpTranscripts.java",
+    "source_sha256": "75417237731b131257efb5fb95d49323aa24f18f3dba460839192e9b5f13fb1f"
+  },
+  "BuildTranscriptDatabase.java": {
+    "source": "tools/native-conversion/BuildTranscriptDatabase.java",
+    "source_sha256": "bd081480e9a62072eeaf5ce5264b2bf1a352ebbaf77deca7cab7c6d1ab28d87b"
+  },
+  "DecodeLegacyAlleles.java": {
+    "source": "tools/native-conversion/DecodeLegacyAlleles.java",
+    "source_sha256": "712687a535ccb21ea7fd460a983fde969d0c75fcb79f40515d53189cb1df5347"
+  },
+  "DecodePinnedAlleles.java": {
+    "source": "tools/native-conversion/DecodePinnedAlleles.java",
+    "source_sha256": "10f7b0a144fdb6cd86223cdc8c5cfebc843ffd837242d5be76dd069aefcae50f"
+  },
+  "DescribeLegacyKeyTable.java": {
+    "source": "tools/native-conversion/DescribeLegacyKeyTable.java",
+    "source_sha256": "09fcb698a5bf1a11d1c357c8ad62ed51a98a3f5a13801236e22a9ddac2034b53"
+  },
+  "DescribeReviewStatusParse.java": {
+    "source": "tools/native-conversion/DescribeReviewStatusParse.java",
+    "source_sha256": "6879a76d816c823c0eff4be2de01de21cdc84b7502130cf68e6ddb4fa37d2755"
+  }
+}

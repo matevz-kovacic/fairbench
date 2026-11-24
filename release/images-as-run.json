@@ -1,0 +1,2066 @@
+{
+ "what": "The images of the reported run as they stood on its machine: docker image inspect (identity, layers, configuration) and docker history.",
+ "inspect_record_sha256": "cbe70881f54b17dafd96619886fdae882bb87fd768e76697da4157127a2945f9",
+ "history_record_sha256": "41ed26459cd59f4ffc8df76edbde875c357a4e4fe152d41a2f98d939fbec1dcf",
+ "images": [
+  {
+   "tag": "fairbench-release-analysis:code-only-20261116-r13",
+   "id": "sha256:6b68dc145af2644999827c02de32d9d6b604b005f982d4fe4d6ae580d7933380",
+   "created": "2026-11-18T23:54:59.520300852Z",
+   "architecture": "amd64",
+   "os": "linux",
+   "bytes": 119807070,
+   "layers": [
+    "sha256:9eb9a78eeb101ab215acf43ffb2a709d5fca9ca2a22178564c7ee5cc30774c60",
+    "sha256:9a0912b10e7336b5032c96abfaaad92f0fba6c03cbb315ea5f9ff37442520911",
+    "sha256:78a4eeeff9630145665d0439c75b49eb0fb4ae92de07a5fa541365d8587ac5aa",
+    "sha256:1f6b48d1b8f31d448ca0c4f981b51eaec48e38809d015e7d941534aa12c452b6",
+    "sha256:e73ad4ea5d930c37ce8dff5efc87af756f9b80b57524b0fdbf71e27edc9e0bf1",
+    "sha256:5af9854029bb0c86abb1df3ef0f59d09ca42941af66677d750cbe6abc6ab680a",
+    "sha256:77338782c48ce7942b97778499a55cf7f4cc6f87bd2a9616ab76292b715644d8",
+    "sha256:9b0e80204eb1d9b7b764fc3200d5e29f2c32130a7521a450ce96bf1755a93132",
+    "sha256:96218f370b849a738bc7145c96707460ac64339ece6342d004815f1da6bd6d67",
+    "sha256:1f8b1b061103342b7d0e1ee7334b629fbadc3c7bad0e7f870d7fb44a8152518f"
+   ],
+   "config": {
+    "Env": [
+     "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "LANG=C.UTF-8",
+     "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+     "PYTHON_VERSION=3.12.12",
+     "PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4",
+     "PYTHONDONTWRITEBYTECODE=1",
+     "PYTHONUNBUFFERED=1",
+     "PYTHONHASHSEED=0",
+     "OPENBLAS_NUM_THREADS=1",
+     "OMP_NUM_THREADS=1",
+     "MPLCONFIGDIR=/tmp/matplotlib",
+     "PYTHONPATH=/opt/analysis"
+    ],
+    "Entrypoint": [
+     "python",
+     "-B",
+     "/opt/release/control.py"
+    ],
+    "Cmd": [
+     "preflight",
+     "analysis"
+    ],
+    "WorkingDir": "/repository",
+    "User": null,
+    "Labels": {
+     "com.docker.compose.project": "fairbench-code-only-20261116",
+     "com.docker.compose.service": "analysis",
+     "com.docker.compose.version": "2.40.3"
+    }
+   },
+   "history": [
+    {
+     "size": "0B",
+     "step": "CMD [\"preflight\" \"analysis\"]"
+    },
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python\" \"-B\" \"/opt/release/control.py\"]"
+    },
+    {
+     "size": "8.19kB",
+     "step": "WORKDIR /repository"
+    },
+    {
+     "size": "401kB",
+     "step": "COPY release_tools /opt/release # buildkit"
+    },
+    {
+     "size": "1.52MB",
+     "step": "COPY original_benchmarks /opt/native_analysis/original_benchmarks # buildkit"
+    },
+    {
+     "size": "467kB",
+     "step": "COPY analysis /opt/analysis # buildkit"
+    },
+    {
+     "size": "258MB",
+     "step": "RUN /bin/sh -c python -m pip install --no-cache-dir -r /tmp/requirements.txt # buildkit"
+    },
+    {
+     "size": "12.3kB",
+     "step": "COPY analysis/paper/requirements.txt /tmp/requirements.txt # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/tmp/matplotlib PYTHONPATH=/opt/analysis"
+    },
+    {
+     "size": "0B",
+     "step": "CMD [\"python3\"]"
+    },
+    {
+     "size": "16.4kB",
+     "step": "RUN /bin/sh -c set -eux;  for src in idle3 pip3 pydoc3 python3 python3-config; do   dst=\"$(echo \"$src\" | tr -d 3)\";   [ -s \"/usr/local/bin/$src\" ];   [ ! -e \"/usr/local/bin/$dst\" ];   ln -svT \"$src\" \"/usr/local/bin/$dst\";  done # buildkit"
+    },
+    {
+     "size": "44.9MB",
+     "step": "RUN /bin/sh -c set -eux;   savedAptMark=\"$(apt-mark showmanual)\";  apt-get update;  apt-get install -y --no-install-recommends   dpkg-dev   gcc   gnupg   libbluetooth-dev   libbz2-dev   libc6-dev   libdb-dev   libffi-dev   libgdbm-dev   liblzma-dev   libncursesw5-dev   libreadline-dev   libsqlite3-dev   libssl-dev   make   tk-dev   uuid-dev   wget   xz-utils   zlib1g-dev  ;   wget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\";  echo \"$PYTHON_SHA256 *python.tar.xz\" | sha256sum -c -;  wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz.asc\";  GNUPGHOME=\"$(mktemp -d)\"; export GNUPGHOME;  gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$GPG_KEY\";  gpg --batch --verify python.tar.xz.asc python.tar.xz;  gpgconf --kill all;  rm -rf \"$GNUPGHOME\" python.tar.xz.asc;  mkdir -p /usr/src/python;  tar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz;  rm python.tar.xz;   cd /usr/src/python;  gnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\";  ./configure   --build=\"$gnuArch\"   --enable-loadable-sqlite-extensions   --enable-optimizations   --enable-option-checking=fatal   --enable-shared   $(test \"${gnuArch%%-*}\" != 'riscv64' && echo '--with-lto')   --with-ensurepip  ;  nproc=\"$(nproc)\";  EXTRA_CFLAGS=\"$(dpkg-buildflags --get CFLAGS)\";  LDFLAGS=\"$(dpkg-buildflags --get LDFLAGS)\";  LDFLAGS=\"${LDFLAGS:-} -Wl,--strip-all\";  arch=\"$(dpkg --print-architecture)\"; arch=\"${arch##*-}\";  case \"$arch\" in   amd64|arm64)    EXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer\";    ;;   i386)    ;;   *)    EXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer\";    ;;  esac;  make -j \"$nproc\"   \"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\"   \"LDFLAGS=${LDFLAGS:-}\"  ;  rm python;  make -j \"$nproc\"   \"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\"   \"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\\$\\$ORIGIN/../lib'\"   python  ;  make install;   cd /;  rm -rf /usr/src/python;   find /usr/local -depth   \\(    \\( -type d -a \\( -name test -o -name tests -o -name idle_test \\) \\)    -o \\( -type f -a \\( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \\) \\)   \\) -exec rm -rf '{}' +  ;   ldconfig;   apt-mark auto '.*' > /dev/null;  apt-mark manual $savedAptMark;  find /usr/local -type f -executable -not \\( -name '*tkinter*' \\) -exec ldd '{}' ';'   | awk '/=>/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }'   | sort -u   | xargs -rt dpkg-query --search   | awk 'sub(\":$\", \"\", $1) { print $1 }'   | sort -u   | xargs -r apt-mark manual  ;  apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;  rm -rf /var/lib/apt/lists/*;   export PYTHONDONTWRITEBYTECODE=1;  python3 --version;  pip3 --version # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHON_VERSION=3.12.12"
+    },
+    {
+     "size": "0B",
+     "step": "ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305"
+    },
+    {
+     "size": "10.4MB",
+     "step": "RUN /bin/sh -c set -eux;  apt-get update;  apt-get install -y --no-install-recommends   ca-certificates   netbase   tzdata  ;  rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV LANG=C.UTF-8"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "85.3MB",
+     "step": "# debian.sh --arch 'amd64' out/ 'bookworm' '@1771804800'"
+    }
+   ]
+  },
+  {
+   "tag": "fairbench-release-components-exomiser:code-only-20261116-r13",
+   "id": "sha256:a6950db0150d6ec2c7fe32c63fd793ff03ae297d96296a728aa8ce4d2192c348",
+   "created": "2026-11-18T23:54:59.810948422Z",
+   "architecture": "amd64",
+   "os": "linux",
+   "bytes": 397883731,
+   "layers": [
+    "sha256:32ab39660fd51c6dc3aae486b42d42bbe8fe4c1db78eaf57bb9c21198de48a16",
+    "sha256:da53521e8947a50a7adcc02df6456a5fb1f40d85802211cd8adf73f0d7d16e95",
+    "sha256:9ed81c211c20c34e04dac305d0299ff527f3fecb632713bc9ce72821b6a8ede6",
+    "sha256:86545e29061879d666697341e5d477063e26ef4fd824abb5c3ea7e9ae7d1b590",
+    "sha256:82730898be0df29b483eb82b6b559f48ac043f6a8d3ab8acae0e45e2ba589684",
+    "sha256:950ae59d6ab12b85cca1706d411c04023ea379782663c480e16b719604cbf67a",
+    "sha256:e4746c42e9be10c5aa97e045aba3ad3fec9b709877151b74992b4c8e83ddeee2",
+    "sha256:b9b73fdcad9a2bf43be60e6206124bd0ab407915c8cfa6811767881507c24d31",
+    "sha256:49075bdb7de8ffdfe7baf1b03330d21aaa76b9b95d6968665fd3555d0a5cdaf8",
+    "sha256:310e0c1eb26fca1479738d3d518786436b80872d0f9f1b1a2f7383ec95814a62",
+    "sha256:8ea415fb25efa4da1f9b8f7dab04c76585a81b4938c1a1affc30fd0394b1f76f",
+    "sha256:3583f77966d0d8207be1c06a14ebed23b2051655fe9c001fe70cce6e0ee0574b",
+    "sha256:c7a049ddeb1f77c4935b42751782ddaf82a0e5946990acf0f571824f028dcb38",
+    "sha256:1cbf525553f934910a0b3a5a7b30f539889ed8d6f156a5d39a11d09e3bc8c9c5",
+    "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "sha256:fceb860056114be239514aab4573f81a850cc6986936790cc0df404270662012",
+    "sha256:74d9dad715848fddbdccd0ad25c5b90b5a81fea9b3033b95339dafe8fb44dcff",
+    "sha256:d2215cb1095bf8960255254845c2091a1b1185464719df343c8516947fa543a2",
+    "sha256:67f2e4dc4e87a0750c317442a38d4a7eaa472dc131887de513fdd50e87586cce",
+    "sha256:54d168acbdfc3dc2b3856a85836902194852e2a8a3534780476805a957905e64",
+    "sha256:5a56b0a2c5405b90bd553b6632a5f83a0a597975053c34bde0d15812d8ea4d04",
+    "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+   ],
+   "config": {
+    "Env": [
+     "PATH=/usr/local/bin:/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "PYTHONDONTWRITEBYTECODE=1",
+     "PYTHONUNBUFFERED=1",
+     "PIP_DISABLE_PIP_VERSION_CHECK=1",
+     "PYTHONPATH=/app",
+     "OPENBLAS_NUM_THREADS=1",
+     "OMP_NUM_THREADS=1"
+    ],
+    "Entrypoint": [
+     "python3",
+     "-B",
+     "/opt/analysis/lirical_components.py"
+    ],
+    "Cmd": null,
+    "WorkingDir": "/app",
+    "User": "0:0",
+    "Labels": {
+     "com.docker.compose.project": "fairbench-code-only-20261116",
+     "com.docker.compose.service": "components-exomiser",
+     "com.docker.compose.version": "2.40.3",
+     "org.fairbench.phenotype-policy": "explicit-phenotype-signs-v1",
+     "org.opencontainers.image.version": "24.04"
+    }
+   },
+   "history": [
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python3\" \"-B\" \"/opt/analysis/lirical_components.py\"]"
+    },
+    {
+     "size": "4.1kB",
+     "step": "WORKDIR /app"
+    },
+    {
+     "size": "24.6kB",
+     "step": "COPY analysis/cohort_source/LiricalPhenotypeComponents.java analysis/cohort_source/NativeHumanProfiles.java analysis/cohort_source/ExomiserPhenotypeComponents.java /opt/analysis/ # buildkit"
+    },
+    {
+     "size": "57.3kB",
+     "step": "COPY analysis/lirical_components.py analysis/exomiser_components.py analysis/exomiser-source-pins.json analysis/cohort_source/hpo_source_reader.py /opt/analysis/ # buildkit"
+    },
+    {
+     "size": "16.4kB",
+     "step": "COPY analysis/proof_stats.py /opt/analysis/proof_stats.py # buildkit"
+    },
+    {
+     "size": "36.9kB",
+     "step": "COPY analysis/fresh_analysis.py /opt/analysis/fresh_analysis.py # buildkit"
+    },
+    {
+     "size": "90.1kB",
+     "step": "COPY source_proof/source_audit /opt/audit/source_audit # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PATH=/usr/local/bin:/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1"
+    },
+    {
+     "size": "222MB",
+     "step": "COPY /usr/local /usr/local # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ARG SYSTEM=exomiser"
+    },
+    {
+     "size": "4.1kB",
+     "step": "RUN /bin/sh -c python3 -B -m unittest patients.test_phenotypes # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "LABEL org.fairbench.phenotype-policy=explicit-phenotype-signs-v1"
+    },
+    {
+     "size": "20.5kB",
+     "step": "COPY scripts/verify_signed_phenotypes.py ./scripts/verify_signed_phenotypes.py # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python3\" \"-B\" \"-m\" \"container_storage\" \"exomiser\"]"
+    },
+    {
+     "size": "0B",
+     "step": "USER 0:0"
+    },
+    {
+     "size": "16.4kB",
+     "step": "RUN /bin/sh -c mkdir -p /app/data /app/results && chown 1000:1000 /app/data /app/results # buildkit"
+    },
+    {
+     "size": "12.3kB",
+     "step": "COPY run_exomiser.py ./run_exomiser.py # buildkit"
+    },
+    {
+     "size": "20.5kB",
+     "step": "COPY scripts/run_exomiser_study.py ./scripts/run_exomiser_study.py # buildkit"
+    },
+    {
+     "size": "160kB",
+     "step": "COPY configs/manifest.yaml ./configs/manifest.yaml # buildkit"
+    },
+    {
+     "size": "795kB",
+     "step": "COPY exomiser/ ./exomiser/ # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY measurements/ ./measurements/ # buildkit"
+    },
+    {
+     "size": "340kB",
+     "step": "COPY patients/ ./patients/ # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY container_storage/ ./container_storage/ # buildkit"
+    },
+    {
+     "size": "426kB",
+     "step": "COPY common/ ./common/ # buildkit"
+    },
+    {
+     "size": "8.19kB",
+     "step": "WORKDIR /app"
+    },
+    {
+     "size": "522MB",
+     "step": "COPY /opt/python /opt/python # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONPATH=/app PATH=/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "324MB",
+     "step": "RUN /bin/sh -c apt-get update     && apt-get install -y --no-install-recommends         curl ca-certificates bcftools openjdk-21-jdk-headless libssl3t64 zlib1g libbz2-1.0         libreadline8t64 libsqlite3-0 libffi8 liblzma5 libzstd1     && rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  CMD [\"/bin/bash\"]"
+    },
+    {
+     "size": "87.6MB",
+     "step": "/bin/sh -c #(nop) ADD file:7121eb4a5ba391efb4ba9a38c532d1c5dc2d22d276f04e062f357eea36ee62c4 in / "
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG RELEASE"
+    }
+   ]
+  },
+  {
+   "tag": "fairbench-release-components-lirical:code-only-20261116-r13",
+   "id": "sha256:388e643392e2a5957e620db6e759f2fa8feb2bbe98bde69acef293c860b4fde8",
+   "created": "2026-11-18T23:54:59.8146615Z",
+   "architecture": "amd64",
+   "os": "linux",
+   "bytes": 397787609,
+   "layers": [
+    "sha256:32ab39660fd51c6dc3aae486b42d42bbe8fe4c1db78eaf57bb9c21198de48a16",
+    "sha256:da53521e8947a50a7adcc02df6456a5fb1f40d85802211cd8adf73f0d7d16e95",
+    "sha256:9740fc83d3aaf137af9303326753835176e0d5025f91f63b6873714de74625fd",
+    "sha256:86545e29061879d666697341e5d477063e26ef4fd824abb5c3ea7e9ae7d1b590",
+    "sha256:82730898be0df29b483eb82b6b559f48ac043f6a8d3ab8acae0e45e2ba589684",
+    "sha256:950ae59d6ab12b85cca1706d411c04023ea379782663c480e16b719604cbf67a",
+    "sha256:790d6ec596ea83f5b0a02a70b6dc88fdf22757870307c1d3fc4c1e2437aef6ab",
+    "sha256:98047c9ffc40e12abdb2e631fa5ac82b453bc99341c824ad3712a5d0fd2eb78c",
+    "sha256:7559a21214b83102738e53481ba1799ead80dbb2b04a90cf838bbf4606aad48c",
+    "sha256:310e0c1eb26fca1479738d3d518786436b80872d0f9f1b1a2f7383ec95814a62",
+    "sha256:9d8e9c1d9501fb3e20b2d2796213b7fcfca21b0c835b179abb4e2e6b9ba5e9c5",
+    "sha256:7625c244d7ad860ea128bdb25001825b874582491fa64a0208923249ad8d657e",
+    "sha256:c7a049ddeb1f77c4935b42751782ddaf82a0e5946990acf0f571824f028dcb38",
+    "sha256:1cbf525553f934910a0b3a5a7b30f539889ed8d6f156a5d39a11d09e3bc8c9c5",
+    "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "sha256:fceb860056114be239514aab4573f81a850cc6986936790cc0df404270662012",
+    "sha256:74d9dad715848fddbdccd0ad25c5b90b5a81fea9b3033b95339dafe8fb44dcff",
+    "sha256:d2215cb1095bf8960255254845c2091a1b1185464719df343c8516947fa543a2",
+    "sha256:67f2e4dc4e87a0750c317442a38d4a7eaa472dc131887de513fdd50e87586cce",
+    "sha256:54d168acbdfc3dc2b3856a85836902194852e2a8a3534780476805a957905e64",
+    "sha256:5a56b0a2c5405b90bd553b6632a5f83a0a597975053c34bde0d15812d8ea4d04",
+    "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+   ],
+   "config": {
+    "Env": [
+     "PATH=/usr/local/bin:/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "PYTHONDONTWRITEBYTECODE=1",
+     "PYTHONUNBUFFERED=1",
+     "PIP_DISABLE_PIP_VERSION_CHECK=1",
+     "PYTHONPATH=/app",
+     "OPENBLAS_NUM_THREADS=1",
+     "OMP_NUM_THREADS=1"
+    ],
+    "Entrypoint": [
+     "python3",
+     "-B",
+     "/opt/analysis/lirical_components.py"
+    ],
+    "Cmd": null,
+    "WorkingDir": "/app",
+    "User": "0:0",
+    "Labels": {
+     "com.docker.compose.project": "fairbench-code-only-20261116",
+     "com.docker.compose.service": "components-lirical",
+     "com.docker.compose.version": "2.40.3",
+     "org.fairbench.phenotype-policy": "explicit-phenotype-signs-v1",
+     "org.opencontainers.image.version": "24.04"
+    }
+   },
+   "history": [
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python3\" \"-B\" \"/opt/analysis/lirical_components.py\"]"
+    },
+    {
+     "size": "4.1kB",
+     "step": "WORKDIR /app"
+    },
+    {
+     "size": "24.6kB",
+     "step": "COPY analysis/cohort_source/LiricalPhenotypeComponents.java analysis/cohort_source/NativeHumanProfiles.java analysis/cohort_source/ExomiserPhenotypeComponents.java /opt/analysis/ # buildkit"
+    },
+    {
+     "size": "57.3kB",
+     "step": "COPY analysis/lirical_components.py analysis/exomiser_components.py analysis/exomiser-source-pins.json analysis/cohort_source/hpo_source_reader.py /opt/analysis/ # buildkit"
+    },
+    {
+     "size": "16.4kB",
+     "step": "COPY analysis/proof_stats.py /opt/analysis/proof_stats.py # buildkit"
+    },
+    {
+     "size": "36.9kB",
+     "step": "COPY analysis/fresh_analysis.py /opt/analysis/fresh_analysis.py # buildkit"
+    },
+    {
+     "size": "90.1kB",
+     "step": "COPY source_proof/source_audit /opt/audit/source_audit # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PATH=/usr/local/bin:/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1"
+    },
+    {
+     "size": "222MB",
+     "step": "COPY /usr/local /usr/local # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ARG SYSTEM=lirical"
+    },
+    {
+     "size": "4.1kB",
+     "step": "RUN /bin/sh -c python3 -B -m unittest patients.test_phenotypes # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "LABEL org.fairbench.phenotype-policy=explicit-phenotype-signs-v1"
+    },
+    {
+     "size": "20.5kB",
+     "step": "COPY scripts/verify_signed_phenotypes.py ./scripts/verify_signed_phenotypes.py # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python3\" \"-B\" \"-m\" \"container_storage\" \"lirical\"]"
+    },
+    {
+     "size": "0B",
+     "step": "USER 0:0"
+    },
+    {
+     "size": "16.4kB",
+     "step": "RUN /bin/sh -c mkdir -p /app/data /app/results && chown 1000:1000 /app/data /app/results # buildkit"
+    },
+    {
+     "size": "12.3kB",
+     "step": "COPY run_lirical.py ./run_lirical.py # buildkit"
+    },
+    {
+     "size": "20.5kB",
+     "step": "COPY scripts/run_lirical_study.py ./scripts/run_lirical_study.py # buildkit"
+    },
+    {
+     "size": "160kB",
+     "step": "COPY configs/manifest.yaml ./configs/manifest.yaml # buildkit"
+    },
+    {
+     "size": "229kB",
+     "step": "COPY lirical/ ./lirical/ # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY measurements/ ./measurements/ # buildkit"
+    },
+    {
+     "size": "340kB",
+     "step": "COPY patients/ ./patients/ # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY container_storage/ ./container_storage/ # buildkit"
+    },
+    {
+     "size": "426kB",
+     "step": "COPY common/ ./common/ # buildkit"
+    },
+    {
+     "size": "8.19kB",
+     "step": "WORKDIR /app"
+    },
+    {
+     "size": "522MB",
+     "step": "COPY /opt/python /opt/python # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONPATH=/app PATH=/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "324MB",
+     "step": "RUN /bin/sh -c apt-get update     && apt-get install -y --no-install-recommends         curl ca-certificates bcftools openjdk-21-jdk-headless libssl3t64 zlib1g libbz2-1.0         libreadline8t64 libsqlite3-0 libffi8 liblzma5 libzstd1     && rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  CMD [\"/bin/bash\"]"
+    },
+    {
+     "size": "87.6MB",
+     "step": "/bin/sh -c #(nop) ADD file:7121eb4a5ba391efb4ba9a38c532d1c5dc2d22d276f04e062f357eea36ee62c4 in / "
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG RELEASE"
+    }
+   ]
+  },
+  {
+   "tag": "fairbench-release-exomiser:code-only-20261116-r13",
+   "id": "sha256:a66079635eacde0a1856e63ae2d8ccfdabefa8536704ac92f1fbd56978bde302",
+   "created": "2026-11-17T15:25:53.272070299Z",
+   "architecture": "amd64",
+   "os": "linux",
+   "bytes": 336106843,
+   "layers": [
+    "sha256:32ab39660fd51c6dc3aae486b42d42bbe8fe4c1db78eaf57bb9c21198de48a16",
+    "sha256:da53521e8947a50a7adcc02df6456a5fb1f40d85802211cd8adf73f0d7d16e95",
+    "sha256:9ed81c211c20c34e04dac305d0299ff527f3fecb632713bc9ce72821b6a8ede6",
+    "sha256:86545e29061879d666697341e5d477063e26ef4fd824abb5c3ea7e9ae7d1b590",
+    "sha256:82730898be0df29b483eb82b6b559f48ac043f6a8d3ab8acae0e45e2ba589684",
+    "sha256:950ae59d6ab12b85cca1706d411c04023ea379782663c480e16b719604cbf67a",
+    "sha256:e4746c42e9be10c5aa97e045aba3ad3fec9b709877151b74992b4c8e83ddeee2",
+    "sha256:b9b73fdcad9a2bf43be60e6206124bd0ab407915c8cfa6811767881507c24d31",
+    "sha256:49075bdb7de8ffdfe7baf1b03330d21aaa76b9b95d6968665fd3555d0a5cdaf8",
+    "sha256:310e0c1eb26fca1479738d3d518786436b80872d0f9f1b1a2f7383ec95814a62",
+    "sha256:8ea415fb25efa4da1f9b8f7dab04c76585a81b4938c1a1affc30fd0394b1f76f",
+    "sha256:3583f77966d0d8207be1c06a14ebed23b2051655fe9c001fe70cce6e0ee0574b",
+    "sha256:c7a049ddeb1f77c4935b42751782ddaf82a0e5946990acf0f571824f028dcb38",
+    "sha256:1cbf525553f934910a0b3a5a7b30f539889ed8d6f156a5d39a11d09e3bc8c9c5",
+    "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+   ],
+   "config": {
+    "Env": [
+     "PATH=/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "PYTHONDONTWRITEBYTECODE=1",
+     "PYTHONUNBUFFERED=1",
+     "PIP_DISABLE_PIP_VERSION_CHECK=1",
+     "PYTHONPATH=/app"
+    ],
+    "Entrypoint": [
+     "python3",
+     "-B",
+     "-m",
+     "container_storage",
+     "exomiser"
+    ],
+    "Cmd": null,
+    "WorkingDir": "/app",
+    "User": "0:0",
+    "Labels": {
+     "com.docker.compose.project": "fairbench-code-only-20261116",
+     "com.docker.compose.service": "exomiser",
+     "com.docker.compose.version": "2.40.3",
+     "org.fairbench.phenotype-policy": "explicit-phenotype-signs-v1",
+     "org.opencontainers.image.version": "24.04"
+    }
+   },
+   "history": [
+    {
+     "size": "4.1kB",
+     "step": "RUN /bin/sh -c python3 -B -m unittest patients.test_phenotypes # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "LABEL org.fairbench.phenotype-policy=explicit-phenotype-signs-v1"
+    },
+    {
+     "size": "20.5kB",
+     "step": "COPY scripts/verify_signed_phenotypes.py ./scripts/verify_signed_phenotypes.py # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python3\" \"-B\" \"-m\" \"container_storage\" \"exomiser\"]"
+    },
+    {
+     "size": "0B",
+     "step": "USER 0:0"
+    },
+    {
+     "size": "16.4kB",
+     "step": "RUN /bin/sh -c mkdir -p /app/data /app/results && chown 1000:1000 /app/data /app/results # buildkit"
+    },
+    {
+     "size": "12.3kB",
+     "step": "COPY run_exomiser.py ./run_exomiser.py # buildkit"
+    },
+    {
+     "size": "20.5kB",
+     "step": "COPY scripts/run_exomiser_study.py ./scripts/run_exomiser_study.py # buildkit"
+    },
+    {
+     "size": "160kB",
+     "step": "COPY configs/manifest.yaml ./configs/manifest.yaml # buildkit"
+    },
+    {
+     "size": "795kB",
+     "step": "COPY exomiser/ ./exomiser/ # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY measurements/ ./measurements/ # buildkit"
+    },
+    {
+     "size": "340kB",
+     "step": "COPY patients/ ./patients/ # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY container_storage/ ./container_storage/ # buildkit"
+    },
+    {
+     "size": "426kB",
+     "step": "COPY common/ ./common/ # buildkit"
+    },
+    {
+     "size": "8.19kB",
+     "step": "WORKDIR /app"
+    },
+    {
+     "size": "522MB",
+     "step": "COPY /opt/python /opt/python # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONPATH=/app PATH=/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "324MB",
+     "step": "RUN /bin/sh -c apt-get update     && apt-get install -y --no-install-recommends         curl ca-certificates bcftools openjdk-21-jdk-headless libssl3t64 zlib1g libbz2-1.0         libreadline8t64 libsqlite3-0 libffi8 liblzma5 libzstd1     && rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  CMD [\"/bin/bash\"]"
+    },
+    {
+     "size": "87.6MB",
+     "step": "/bin/sh -c #(nop) ADD file:7121eb4a5ba391efb4ba9a38c532d1c5dc2d22d276f04e062f357eea36ee62c4 in / "
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG RELEASE"
+    }
+   ]
+  },
+  {
+   "tag": "fairbench-release-lirical:code-only-20261116-r13",
+   "id": "sha256:17168fffb553dc5c62267fe1f91f132ec6549b14aa588358bc3ff74d25029d79",
+   "created": "2026-11-17T15:25:53.247047028Z",
+   "architecture": "amd64",
+   "os": "linux",
+   "bytes": 336010729,
+   "layers": [
+    "sha256:32ab39660fd51c6dc3aae486b42d42bbe8fe4c1db78eaf57bb9c21198de48a16",
+    "sha256:da53521e8947a50a7adcc02df6456a5fb1f40d85802211cd8adf73f0d7d16e95",
+    "sha256:9740fc83d3aaf137af9303326753835176e0d5025f91f63b6873714de74625fd",
+    "sha256:86545e29061879d666697341e5d477063e26ef4fd824abb5c3ea7e9ae7d1b590",
+    "sha256:82730898be0df29b483eb82b6b559f48ac043f6a8d3ab8acae0e45e2ba589684",
+    "sha256:950ae59d6ab12b85cca1706d411c04023ea379782663c480e16b719604cbf67a",
+    "sha256:790d6ec596ea83f5b0a02a70b6dc88fdf22757870307c1d3fc4c1e2437aef6ab",
+    "sha256:98047c9ffc40e12abdb2e631fa5ac82b453bc99341c824ad3712a5d0fd2eb78c",
+    "sha256:7559a21214b83102738e53481ba1799ead80dbb2b04a90cf838bbf4606aad48c",
+    "sha256:310e0c1eb26fca1479738d3d518786436b80872d0f9f1b1a2f7383ec95814a62",
+    "sha256:9d8e9c1d9501fb3e20b2d2796213b7fcfca21b0c835b179abb4e2e6b9ba5e9c5",
+    "sha256:7625c244d7ad860ea128bdb25001825b874582491fa64a0208923249ad8d657e",
+    "sha256:c7a049ddeb1f77c4935b42751782ddaf82a0e5946990acf0f571824f028dcb38",
+    "sha256:1cbf525553f934910a0b3a5a7b30f539889ed8d6f156a5d39a11d09e3bc8c9c5",
+    "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+   ],
+   "config": {
+    "Env": [
+     "PATH=/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "PYTHONDONTWRITEBYTECODE=1",
+     "PYTHONUNBUFFERED=1",
+     "PIP_DISABLE_PIP_VERSION_CHECK=1",
+     "PYTHONPATH=/app"
+    ],
+    "Entrypoint": [
+     "python3",
+     "-B",
+     "-m",
+     "container_storage",
+     "lirical"
+    ],
+    "Cmd": null,
+    "WorkingDir": "/app",
+    "User": "0:0",
+    "Labels": {
+     "com.docker.compose.project": "fairbench-code-only-20261116",
+     "com.docker.compose.service": "lirical",
+     "com.docker.compose.version": "2.40.3",
+     "org.fairbench.phenotype-policy": "explicit-phenotype-signs-v1",
+     "org.opencontainers.image.version": "24.04"
+    }
+   },
+   "history": [
+    {
+     "size": "4.1kB",
+     "step": "RUN /bin/sh -c python3 -B -m unittest patients.test_phenotypes # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "LABEL org.fairbench.phenotype-policy=explicit-phenotype-signs-v1"
+    },
+    {
+     "size": "20.5kB",
+     "step": "COPY scripts/verify_signed_phenotypes.py ./scripts/verify_signed_phenotypes.py # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python3\" \"-B\" \"-m\" \"container_storage\" \"lirical\"]"
+    },
+    {
+     "size": "0B",
+     "step": "USER 0:0"
+    },
+    {
+     "size": "16.4kB",
+     "step": "RUN /bin/sh -c mkdir -p /app/data /app/results && chown 1000:1000 /app/data /app/results # buildkit"
+    },
+    {
+     "size": "12.3kB",
+     "step": "COPY run_lirical.py ./run_lirical.py # buildkit"
+    },
+    {
+     "size": "20.5kB",
+     "step": "COPY scripts/run_lirical_study.py ./scripts/run_lirical_study.py # buildkit"
+    },
+    {
+     "size": "160kB",
+     "step": "COPY configs/manifest.yaml ./configs/manifest.yaml # buildkit"
+    },
+    {
+     "size": "229kB",
+     "step": "COPY lirical/ ./lirical/ # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY measurements/ ./measurements/ # buildkit"
+    },
+    {
+     "size": "340kB",
+     "step": "COPY patients/ ./patients/ # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY container_storage/ ./container_storage/ # buildkit"
+    },
+    {
+     "size": "426kB",
+     "step": "COPY common/ ./common/ # buildkit"
+    },
+    {
+     "size": "8.19kB",
+     "step": "WORKDIR /app"
+    },
+    {
+     "size": "522MB",
+     "step": "COPY /opt/python /opt/python # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONPATH=/app PATH=/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "324MB",
+     "step": "RUN /bin/sh -c apt-get update     && apt-get install -y --no-install-recommends         curl ca-certificates bcftools openjdk-21-jdk-headless libssl3t64 zlib1g libbz2-1.0         libreadline8t64 libsqlite3-0 libffi8 liblzma5 libzstd1     && rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  CMD [\"/bin/bash\"]"
+    },
+    {
+     "size": "87.6MB",
+     "step": "/bin/sh -c #(nop) ADD file:7121eb4a5ba391efb4ba9a38c532d1c5dc2d22d276f04e062f357eea36ee62c4 in / "
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG RELEASE"
+    }
+   ]
+  },
+  {
+   "tag": "fairbench-release-phen2disease:code-only-20261116-r13",
+   "id": "sha256:a0af6919c952e27179608e3e0fda867c2092544b891d1327bae28a86e6996895",
+   "created": "2026-11-17T15:25:53.232750624Z",
+   "architecture": "amd64",
+   "os": "linux",
+   "bytes": 179154267,
+   "layers": [
+    "sha256:32ab39660fd51c6dc3aae486b42d42bbe8fe4c1db78eaf57bb9c21198de48a16",
+    "sha256:81cb06440f2fd5363312acccab24dc07e0cadeb4a592b073ecbd1e553d8b7ac6",
+    "sha256:bdfcb7fad7b0e625845866a9eafae2062658299582d334780823c7cb8e441890",
+    "sha256:01b66966166ff3db98143ca656adbfe143d1fe2eba224a84ecdb10ccb6ec1dca",
+    "sha256:82730898be0df29b483eb82b6b559f48ac043f6a8d3ab8acae0e45e2ba589684",
+    "sha256:950ae59d6ab12b85cca1706d411c04023ea379782663c480e16b719604cbf67a",
+    "sha256:790d6ec596ea83f5b0a02a70b6dc88fdf22757870307c1d3fc4c1e2437aef6ab",
+    "sha256:b9b73fdcad9a2bf43be60e6206124bd0ab407915c8cfa6811767881507c24d31",
+    "sha256:250d6d88806ce582d0f0a61bce92b0bfb6e7f412ac77080a5dbfff38f1ecfbca",
+    "sha256:310e0c1eb26fca1479738d3d518786436b80872d0f9f1b1a2f7383ec95814a62",
+    "sha256:36941fc346d9526935f90dab3a53a40e5a0d360e0916789872782aa7a522d38a",
+    "sha256:6755fabd4e6ba0afc5bd26ddf479635ed37cfed6adcd1579f9d26924f6fa4266",
+    "sha256:c7a049ddeb1f77c4935b42751782ddaf82a0e5946990acf0f571824f028dcb38",
+    "sha256:1cbf525553f934910a0b3a5a7b30f539889ed8d6f156a5d39a11d09e3bc8c9c5",
+    "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+   ],
+   "config": {
+    "Env": [
+     "PATH=/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "PYTHONDONTWRITEBYTECODE=1",
+     "PYTHONUNBUFFERED=1",
+     "PYTHONHASHSEED=0",
+     "PIP_DISABLE_PIP_VERSION_CHECK=1",
+     "PYTHONPATH=/app"
+    ],
+    "Entrypoint": [
+     "python3",
+     "-B",
+     "-m",
+     "container_storage",
+     "phen2disease"
+    ],
+    "Cmd": null,
+    "WorkingDir": "/app",
+    "User": "0:0",
+    "Labels": {
+     "com.docker.compose.project": "fairbench-code-only-20261116",
+     "com.docker.compose.service": "phen2disease",
+     "com.docker.compose.version": "2.40.3",
+     "org.fairbench.phenotype-policy": "explicit-phenotype-signs-v1",
+     "org.opencontainers.image.version": "24.04"
+    }
+   },
+   "history": [
+    {
+     "size": "4.1kB",
+     "step": "RUN /bin/sh -c python3 -B -m unittest patients.test_phenotypes # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "LABEL org.fairbench.phenotype-policy=explicit-phenotype-signs-v1"
+    },
+    {
+     "size": "20.5kB",
+     "step": "COPY scripts/verify_signed_phenotypes.py ./scripts/verify_signed_phenotypes.py # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python3\" \"-B\" \"-m\" \"container_storage\" \"phen2disease\"]"
+    },
+    {
+     "size": "0B",
+     "step": "USER 0:0"
+    },
+    {
+     "size": "16.4kB",
+     "step": "RUN /bin/sh -c mkdir -p /app/data /app/results && chown 1000:1000 /app/data /app/results # buildkit"
+    },
+    {
+     "size": "12.3kB",
+     "step": "COPY run_phen2disease.py ./run_phen2disease.py # buildkit"
+    },
+    {
+     "size": "20.5kB",
+     "step": "COPY scripts/run_phen2disease_study.py ./scripts/run_phen2disease_study.py # buildkit"
+    },
+    {
+     "size": "160kB",
+     "step": "COPY configs/manifest.yaml ./configs/manifest.yaml # buildkit"
+    },
+    {
+     "size": "197kB",
+     "step": "COPY phen2disease/ ./phen2disease/ # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY measurements/ ./measurements/ # buildkit"
+    },
+    {
+     "size": "340kB",
+     "step": "COPY patients/ ./patients/ # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY container_storage/ ./container_storage/ # buildkit"
+    },
+    {
+     "size": "426kB",
+     "step": "COPY common/ ./common/ # buildkit"
+    },
+    {
+     "size": "8.19kB",
+     "step": "WORKDIR /app"
+    },
+    {
+     "size": "522MB",
+     "step": "COPY /opt/python /opt/python # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONHASHSEED=0 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONPATH=/app PATH=/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "17.3MB",
+     "step": "RUN /bin/sh -c apt-get update     && apt-get install -y --no-install-recommends         curl ca-certificates bcftools libssl3t64 zlib1g libbz2-1.0         libreadline8t64 libsqlite3-0 libffi8 liblzma5 libzstd1     && rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  CMD [\"/bin/bash\"]"
+    },
+    {
+     "size": "87.6MB",
+     "step": "/bin/sh -c #(nop) ADD file:7121eb4a5ba391efb4ba9a38c532d1c5dc2d22d276f04e062f357eea36ee62c4 in / "
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG RELEASE"
+    }
+   ]
+  },
+  {
+   "tag": "fairbench-release-phrank:code-only-20261116-r13",
+   "id": "sha256:dde31a47ab964faa3073dfa96210da1093241f5790ccc76e5cb6e0f63cb2f11c",
+   "created": "2026-11-17T15:25:53.271326703Z",
+   "architecture": "amd64",
+   "os": "linux",
+   "bytes": 179150986,
+   "layers": [
+    "sha256:32ab39660fd51c6dc3aae486b42d42bbe8fe4c1db78eaf57bb9c21198de48a16",
+    "sha256:81cb06440f2fd5363312acccab24dc07e0cadeb4a592b073ecbd1e553d8b7ac6",
+    "sha256:ca752fb94acb8e647272a12b555809bfbf75f1920bcb96092ddde948bf6aa954",
+    "sha256:01b66966166ff3db98143ca656adbfe143d1fe2eba224a84ecdb10ccb6ec1dca",
+    "sha256:82730898be0df29b483eb82b6b559f48ac043f6a8d3ab8acae0e45e2ba589684",
+    "sha256:950ae59d6ab12b85cca1706d411c04023ea379782663c480e16b719604cbf67a",
+    "sha256:790d6ec596ea83f5b0a02a70b6dc88fdf22757870307c1d3fc4c1e2437aef6ab",
+    "sha256:b9b73fdcad9a2bf43be60e6206124bd0ab407915c8cfa6811767881507c24d31",
+    "sha256:7a2857236a56c34447675682621bb1eff43d77444e6643dc2b4b7c94f7fa0a2e",
+    "sha256:310e0c1eb26fca1479738d3d518786436b80872d0f9f1b1a2f7383ec95814a62",
+    "sha256:938d37fe5056eee35ba5180d75525a1b58d5a1f06b995165cd13295da6b76908",
+    "sha256:e83e5c86c0ab92b7817dccb4412f84e8bdb2ba4a685049ba1a68c98043a4e8ed",
+    "sha256:c7a049ddeb1f77c4935b42751782ddaf82a0e5946990acf0f571824f028dcb38",
+    "sha256:1cbf525553f934910a0b3a5a7b30f539889ed8d6f156a5d39a11d09e3bc8c9c5",
+    "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+   ],
+   "config": {
+    "Env": [
+     "PATH=/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "PYTHONDONTWRITEBYTECODE=1",
+     "PYTHONUNBUFFERED=1",
+     "PYTHONHASHSEED=0",
+     "PIP_DISABLE_PIP_VERSION_CHECK=1",
+     "PYTHONPATH=/app"
+    ],
+    "Entrypoint": [
+     "python3",
+     "-B",
+     "-m",
+     "container_storage",
+     "phrank"
+    ],
+    "Cmd": null,
+    "WorkingDir": "/app",
+    "User": "0:0",
+    "Labels": {
+     "com.docker.compose.project": "fairbench-code-only-20261116",
+     "com.docker.compose.service": "phrank",
+     "com.docker.compose.version": "2.40.3",
+     "org.fairbench.phenotype-policy": "explicit-phenotype-signs-v1",
+     "org.opencontainers.image.version": "24.04"
+    }
+   },
+   "history": [
+    {
+     "size": "4.1kB",
+     "step": "RUN /bin/sh -c python3 -B -m unittest patients.test_phenotypes # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "LABEL org.fairbench.phenotype-policy=explicit-phenotype-signs-v1"
+    },
+    {
+     "size": "20.5kB",
+     "step": "COPY scripts/verify_signed_phenotypes.py ./scripts/verify_signed_phenotypes.py # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python3\" \"-B\" \"-m\" \"container_storage\" \"phrank\"]"
+    },
+    {
+     "size": "0B",
+     "step": "USER 0:0"
+    },
+    {
+     "size": "16.4kB",
+     "step": "RUN /bin/sh -c mkdir -p /app/data /app/results && chown 1000:1000 /app/data /app/results # buildkit"
+    },
+    {
+     "size": "12.3kB",
+     "step": "COPY run_phrank.py ./run_phrank.py # buildkit"
+    },
+    {
+     "size": "20.5kB",
+     "step": "COPY scripts/run_phrank_study.py ./scripts/run_phrank_study.py # buildkit"
+    },
+    {
+     "size": "160kB",
+     "step": "COPY configs/manifest.yaml ./configs/manifest.yaml # buildkit"
+    },
+    {
+     "size": "180kB",
+     "step": "COPY phrank/ ./phrank/ # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY measurements/ ./measurements/ # buildkit"
+    },
+    {
+     "size": "340kB",
+     "step": "COPY patients/ ./patients/ # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY container_storage/ ./container_storage/ # buildkit"
+    },
+    {
+     "size": "426kB",
+     "step": "COPY common/ ./common/ # buildkit"
+    },
+    {
+     "size": "8.19kB",
+     "step": "WORKDIR /app"
+    },
+    {
+     "size": "522MB",
+     "step": "COPY /opt/python /opt/python # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONHASHSEED=0 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONPATH=/app PATH=/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "17.3MB",
+     "step": "RUN /bin/sh -c apt-get update     && apt-get install -y --no-install-recommends         curl ca-certificates bcftools libssl3t64 zlib1g libbz2-1.0         libreadline8t64 libsqlite3-0 libffi8 liblzma5 libzstd1     && rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  CMD [\"/bin/bash\"]"
+    },
+    {
+     "size": "87.6MB",
+     "step": "/bin/sh -c #(nop) ADD file:7121eb4a5ba391efb4ba9a38c532d1c5dc2d22d276f04e062f357eea36ee62c4 in / "
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG RELEASE"
+    }
+   ]
+  },
+  {
+   "tag": "fairbench-release-prepare:code-only-20261116-r13",
+   "id": "sha256:0dbbefcc8b9345f97472461d10691c4e12297ef1cfc13dcdc1e3914e1f550a1d",
+   "created": "2026-11-17T15:25:52.777132341Z",
+   "architecture": "amd64",
+   "os": "linux",
+   "bytes": 179108010,
+   "layers": [
+    "sha256:32ab39660fd51c6dc3aae486b42d42bbe8fe4c1db78eaf57bb9c21198de48a16",
+    "sha256:81cb06440f2fd5363312acccab24dc07e0cadeb4a592b073ecbd1e553d8b7ac6",
+    "sha256:4c11924219d9e75b470850494110842b70efd9d6308662769fd53c5fcb3f4d2c",
+    "sha256:01b66966166ff3db98143ca656adbfe143d1fe2eba224a84ecdb10ccb6ec1dca",
+    "sha256:3a1636b2483a76269deea22b419c31ea66e8b4d2ba940b1dfc1e4aa237507900",
+    "sha256:af2b20e0e027c26f82c577439b05aa5d4e471bbd9f1449c4ae3ecc38463ca26d",
+    "sha256:e4746c42e9be10c5aa97e045aba3ad3fec9b709877151b74992b4c8e83ddeee2",
+    "sha256:310e0c1eb26fca1479738d3d518786436b80872d0f9f1b1a2f7383ec95814a62",
+    "sha256:c7a049ddeb1f77c4935b42751782ddaf82a0e5946990acf0f571824f028dcb38",
+    "sha256:1cbf525553f934910a0b3a5a7b30f539889ed8d6f156a5d39a11d09e3bc8c9c5",
+    "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+   ],
+   "config": {
+    "Env": [
+     "PATH=/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "PYTHONDONTWRITEBYTECODE=1",
+     "PYTHONUNBUFFERED=1",
+     "PYTHONHASHSEED=0",
+     "PIP_DISABLE_PIP_VERSION_CHECK=1",
+     "PYTHONPATH=/app"
+    ],
+    "Entrypoint": [
+     "python3",
+     "-B",
+     "-m",
+     "container_storage",
+     "prepare"
+    ],
+    "Cmd": null,
+    "WorkingDir": "/app",
+    "User": "0:0",
+    "Labels": {
+     "com.docker.compose.project": "fairbench-code-only-20261116",
+     "com.docker.compose.service": "prepare",
+     "com.docker.compose.version": "2.40.3",
+     "org.fairbench.phenotype-policy": "explicit-phenotype-signs-v1",
+     "org.opencontainers.image.version": "24.04"
+    }
+   },
+   "history": [
+    {
+     "size": "4.1kB",
+     "step": "RUN /bin/sh -c python3 -B -m unittest patients.test_phenotypes # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "LABEL org.fairbench.phenotype-policy=explicit-phenotype-signs-v1"
+    },
+    {
+     "size": "20.5kB",
+     "step": "COPY scripts/verify_signed_phenotypes.py ./scripts/verify_signed_phenotypes.py # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python3\" \"-B\" \"-m\" \"container_storage\" \"prepare\"]"
+    },
+    {
+     "size": "0B",
+     "step": "USER 0:0"
+    },
+    {
+     "size": "16.4kB",
+     "step": "RUN /bin/sh -c mkdir -p /app/data /app/results && chown 1000:1000 /app/data /app/results # buildkit"
+    },
+    {
+     "size": "160kB",
+     "step": "COPY configs/manifest.yaml ./configs/manifest.yaml # buildkit"
+    },
+    {
+     "size": "340kB",
+     "step": "COPY patients/ ./patients/ # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY container_storage/ ./container_storage/ # buildkit"
+    },
+    {
+     "size": "426kB",
+     "step": "COPY common/ ./common/ # buildkit"
+    },
+    {
+     "size": "8.19kB",
+     "step": "WORKDIR /app"
+    },
+    {
+     "size": "522MB",
+     "step": "COPY /opt/python /opt/python # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONHASHSEED=0 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONPATH=/app PATH=/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "17.3MB",
+     "step": "RUN /bin/sh -c apt-get update     && apt-get install -y --no-install-recommends         curl ca-certificates bcftools libssl3t64 zlib1g libbz2-1.0         libreadline8t64 libsqlite3-0 libffi8 liblzma5 libzstd1     && rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  CMD [\"/bin/bash\"]"
+    },
+    {
+     "size": "87.6MB",
+     "step": "/bin/sh -c #(nop) ADD file:7121eb4a5ba391efb4ba9a38c532d1c5dc2d22d276f04e062f357eea36ee62c4 in / "
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG RELEASE"
+    }
+   ]
+  },
+  {
+   "tag": "fairbench-release-reassessment-exomiser:code-only-20261116-r13",
+   "id": "sha256:88a9997325395dd75fdd7c07094adcc41cf0ed6f711163cdeb4ed0587186bfcc",
+   "created": "2026-11-17T15:25:52.365178214Z",
+   "architecture": "amd64",
+   "os": "linux",
+   "bytes": 214620414,
+   "layers": [
+    "sha256:32ab39660fd51c6dc3aae486b42d42bbe8fe4c1db78eaf57bb9c21198de48a16",
+    "sha256:d523002e8ae0a6e96ff1d188a1907d74f9e58e5ccad90b01d1c5970a1be61d1e",
+    "sha256:5d1637f403fb43702b7b1e936e62a87f5217674c3cdb002135601f9f95292b86",
+    "sha256:a56a836b1e7f828f043a1b04f258515daf91e4aac9d386ea23aa69a908c44284",
+    "sha256:902ac66c102aaf0e573d55f28d2b10c11859fc19837c4be9de016f65a1a97d10",
+    "sha256:82730898be0df29b483eb82b6b559f48ac043f6a8d3ab8acae0e45e2ba589684",
+    "sha256:12ea3aa075248c142ac8f4fbab10fdbb6b31ef71822b990a9f34f3bd8b53790a",
+    "sha256:950ae59d6ab12b85cca1706d411c04023ea379782663c480e16b719604cbf67a",
+    "sha256:790d6ec596ea83f5b0a02a70b6dc88fdf22757870307c1d3fc4c1e2437aef6ab",
+    "sha256:49075bdb7de8ffdfe7baf1b03330d21aaa76b9b95d6968665fd3555d0a5cdaf8",
+    "sha256:903e627f84bd8664014da3028a76a17260896fb078d9b2ef69b99d8047f04085",
+    "sha256:5b55a0b90ef568fd2f5b5ea83258806087d9f378d161f9f72c52a0b92bffd815",
+    "sha256:a2e0fedd47d1b71b512b47b21e92c1ae32834a42b602ffe6dc59b5691936d3cd"
+   ],
+   "config": {
+    "Env": [
+     "PATH=/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "PYTHONDONTWRITEBYTECODE=1",
+     "PYTHONUNBUFFERED=1",
+     "PYTHONHASHSEED=0",
+     "FAIRBENCH_STORAGE_SCOPE=original"
+    ],
+    "Entrypoint": [
+     "python",
+     "-B",
+     "-m",
+     "container_storage",
+     "exomiser"
+    ],
+    "Cmd": null,
+    "WorkingDir": "/app",
+    "User": null,
+    "Labels": {
+     "com.docker.compose.project": "fairbench-code-only-20261116",
+     "com.docker.compose.service": "reassessment-exomiser",
+     "com.docker.compose.version": "2.40.3",
+     "org.opencontainers.image.version": "24.04"
+    }
+   },
+   "history": [
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python\" \"-B\" \"-m\" \"container_storage\" \"exomiser\"]"
+    },
+    {
+     "size": "0B",
+     "step": "ENV FAIRBENCH_STORAGE_SCOPE=original"
+    },
+    {
+     "size": "16.4kB",
+     "step": "COPY original_benchmarks/compose.yaml /app/original_benchmarks/compose.yaml # buildkit"
+    },
+    {
+     "size": "24.6kB",
+     "step": "COPY original_benchmarks/reports.py original_benchmarks/metrics.py /app/original_benchmarks/ # buildkit"
+    },
+    {
+     "size": "377kB",
+     "step": "COPY original_benchmarks/exomiser /app/original_benchmarks/exomiser # buildkit"
+    },
+    {
+     "size": "795kB",
+     "step": "COPY exomiser /app/exomiser # buildkit"
+    },
+    {
+     "size": "340kB",
+     "step": "COPY patients /app/patients # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY container_storage /app/container_storage # buildkit"
+    },
+    {
+     "size": "160kB",
+     "step": "COPY configs /app/configs # buildkit"
+    },
+    {
+     "size": "426kB",
+     "step": "COPY common /app/common # buildkit"
+    },
+    {
+     "size": "17.5MB",
+     "step": "RUN /bin/sh -c pip install --no-cache-dir -r /app/requirements.txt # buildkit"
+    },
+    {
+     "size": "12.3kB",
+     "step": "COPY original_benchmarks/exomiser/requirements.txt /app/requirements.txt # buildkit"
+    },
+    {
+     "size": "8.19kB",
+     "step": "WORKDIR /app"
+    },
+    {
+     "size": "378MB",
+     "step": "RUN /bin/sh -c apt-get update && apt-get install -y --no-install-recommends         python3 python3-venv curl ca-certificates openjdk-21-jdk-headless     && rm -rf /var/lib/apt/lists/*     && python3 -m venv /opt/venv # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONHASHSEED=0 PATH=/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  CMD [\"/bin/bash\"]"
+    },
+    {
+     "size": "87.6MB",
+     "step": "/bin/sh -c #(nop) ADD file:7121eb4a5ba391efb4ba9a38c532d1c5dc2d22d276f04e062f357eea36ee62c4 in / "
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH"
+    },
+    {
+     "size": "0B",
+     "step": "/bin/sh -c #(nop)  ARG RELEASE"
+    }
+   ]
+  },
+  {
+   "tag": "fairbench-release-reassessment-lirical:code-only-20261116-r13",
+   "id": "sha256:107be9f118fddb620f9106131b55ed028c56cd66266d41db30b489d183842869",
+   "created": "2026-11-17T15:25:52.139931714Z",
+   "architecture": "amd64",
+   "os": "linux",
+   "bytes": 223242992,
+   "layers": [
+    "sha256:9eb9a78eeb101ab215acf43ffb2a709d5fca9ca2a22178564c7ee5cc30774c60",
+    "sha256:9a0912b10e7336b5032c96abfaaad92f0fba6c03cbb315ea5f9ff37442520911",
+    "sha256:78a4eeeff9630145665d0439c75b49eb0fb4ae92de07a5fa541365d8587ac5aa",
+    "sha256:1f6b48d1b8f31d448ca0c4f981b51eaec48e38809d015e7d941534aa12c452b6",
+    "sha256:7d3d71820a731ca3f2f045bb066197a95355e8daf0455726578f1d1add3452d2",
+    "sha256:86545e29061879d666697341e5d477063e26ef4fd824abb5c3ea7e9ae7d1b590",
+    "sha256:c263768615355d65ba602917cf91dabd81de7bf17dd1993912217e054d1b70a3",
+    "sha256:123630eff3ebae822baf413befa6018e0989acc0833a789cd9a387a6559a27c9",
+    "sha256:82730898be0df29b483eb82b6b559f48ac043f6a8d3ab8acae0e45e2ba589684",
+    "sha256:12ea3aa075248c142ac8f4fbab10fdbb6b31ef71822b990a9f34f3bd8b53790a",
+    "sha256:950ae59d6ab12b85cca1706d411c04023ea379782663c480e16b719604cbf67a",
+    "sha256:e4746c42e9be10c5aa97e045aba3ad3fec9b709877151b74992b4c8e83ddeee2",
+    "sha256:46d03ccb18237da529dede7ef012f8a938d03457638365597ae077ef507999c8",
+    "sha256:c4580977a5efebc59247019e54bbc19c29e2bcbed3d3329b0e2f0dec8cbe86a2",
+    "sha256:a2e0fedd47d1b71b512b47b21e92c1ae32834a42b602ffe6dc59b5691936d3cd"
+   ],
+   "config": {
+    "Env": [
+     "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "LANG=C.UTF-8",
+     "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+     "PYTHON_VERSION=3.12.12",
+     "PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4",
+     "PYTHONDONTWRITEBYTECODE=1",
+     "PYTHONUNBUFFERED=1",
+     "PYTHONHASHSEED=0",
+     "JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=2 -Xmx3g",
+     "OPENBLAS_NUM_THREADS=2",
+     "OMP_NUM_THREADS=2",
+     "FAIRBENCH_STORAGE_SCOPE=original"
+    ],
+    "Entrypoint": [
+     "python",
+     "-B",
+     "-m",
+     "container_storage",
+     "lirical"
+    ],
+    "Cmd": null,
+    "WorkingDir": "/app",
+    "User": null,
+    "Labels": {
+     "com.docker.compose.project": "fairbench-code-only-20261116",
+     "com.docker.compose.service": "reassessment-lirical",
+     "com.docker.compose.version": "2.40.3"
+    }
+   },
+   "history": [
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python\" \"-B\" \"-m\" \"container_storage\" \"lirical\"]"
+    },
+    {
+     "size": "0B",
+     "step": "ENV FAIRBENCH_STORAGE_SCOPE=original"
+    },
+    {
+     "size": "16.4kB",
+     "step": "COPY original_benchmarks/compose.yaml /app/original_benchmarks/compose.yaml # buildkit"
+    },
+    {
+     "size": "65.5kB",
+     "step": "COPY original_benchmarks/reports.py original_benchmarks/metrics.py original_benchmarks/checkpoints.py original_benchmarks/temporal.py original_benchmarks/fidelity.py original_benchmarks/test_checkpoints.py /app/original_benchmarks/ # buildkit"
+    },
+    {
+     "size": "410kB",
+     "step": "COPY original_benchmarks/lirical /app/original_benchmarks/lirical # buildkit"
+    },
+    {
+     "size": "340kB",
+     "step": "COPY patients /app/patients # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY container_storage /app/container_storage # buildkit"
+    },
+    {
+     "size": "160kB",
+     "step": "COPY configs /app/configs # buildkit"
+    },
+    {
+     "size": "426kB",
+     "step": "COPY common /app/common # buildkit"
+    },
+    {
+     "size": "95MB",
+     "step": "RUN /bin/sh -c pip install --no-cache-dir -r /app/requirements.txt # buildkit"
+    },
+    {
+     "size": "12.3kB",
+     "step": "COPY original_benchmarks/lirical/requirements.txt /app/requirements.txt # buildkit"
+    },
+    {
+     "size": "8.19kB",
+     "step": "WORKDIR /app"
+    },
+    {
+     "size": "300MB",
+     "step": "RUN /bin/sh -c apt-get update && apt-get install -y --no-install-recommends curl ca-certificates openjdk-17-jdk-headless     && rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONHASHSEED=0 JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=2 -Xmx3g OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2"
+    },
+    {
+     "size": "0B",
+     "step": "CMD [\"python3\"]"
+    },
+    {
+     "size": "16.4kB",
+     "step": "RUN /bin/sh -c set -eux;  for src in idle3 pip3 pydoc3 python3 python3-config; do   dst=\"$(echo \"$src\" | tr -d 3)\";   [ -s \"/usr/local/bin/$src\" ];   [ ! -e \"/usr/local/bin/$dst\" ];   ln -svT \"$src\" \"/usr/local/bin/$dst\";  done # buildkit"
+    },
+    {
+     "size": "44.9MB",
+     "step": "RUN /bin/sh -c set -eux;   savedAptMark=\"$(apt-mark showmanual)\";  apt-get update;  apt-get install -y --no-install-recommends   dpkg-dev   gcc   gnupg   libbluetooth-dev   libbz2-dev   libc6-dev   libdb-dev   libffi-dev   libgdbm-dev   liblzma-dev   libncursesw5-dev   libreadline-dev   libsqlite3-dev   libssl-dev   make   tk-dev   uuid-dev   wget   xz-utils   zlib1g-dev  ;   wget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\";  echo \"$PYTHON_SHA256 *python.tar.xz\" | sha256sum -c -;  wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz.asc\";  GNUPGHOME=\"$(mktemp -d)\"; export GNUPGHOME;  gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$GPG_KEY\";  gpg --batch --verify python.tar.xz.asc python.tar.xz;  gpgconf --kill all;  rm -rf \"$GNUPGHOME\" python.tar.xz.asc;  mkdir -p /usr/src/python;  tar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz;  rm python.tar.xz;   cd /usr/src/python;  gnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\";  ./configure   --build=\"$gnuArch\"   --enable-loadable-sqlite-extensions   --enable-optimizations   --enable-option-checking=fatal   --enable-shared   $(test \"${gnuArch%%-*}\" != 'riscv64' && echo '--with-lto')   --with-ensurepip  ;  nproc=\"$(nproc)\";  EXTRA_CFLAGS=\"$(dpkg-buildflags --get CFLAGS)\";  LDFLAGS=\"$(dpkg-buildflags --get LDFLAGS)\";  LDFLAGS=\"${LDFLAGS:-} -Wl,--strip-all\";  arch=\"$(dpkg --print-architecture)\"; arch=\"${arch##*-}\";  case \"$arch\" in   amd64|arm64)    EXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer\";    ;;   i386)    ;;   *)    EXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer\";    ;;  esac;  make -j \"$nproc\"   \"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\"   \"LDFLAGS=${LDFLAGS:-}\"  ;  rm python;  make -j \"$nproc\"   \"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\"   \"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\\$\\$ORIGIN/../lib'\"   python  ;  make install;   cd /;  rm -rf /usr/src/python;   find /usr/local -depth   \\(    \\( -type d -a \\( -name test -o -name tests -o -name idle_test \\) \\)    -o \\( -type f -a \\( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \\) \\)   \\) -exec rm -rf '{}' +  ;   ldconfig;   apt-mark auto '.*' > /dev/null;  apt-mark manual $savedAptMark;  find /usr/local -type f -executable -not \\( -name '*tkinter*' \\) -exec ldd '{}' ';'   | awk '/=>/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }'   | sort -u   | xargs -rt dpkg-query --search   | awk 'sub(\":$\", \"\", $1) { print $1 }'   | sort -u   | xargs -r apt-mark manual  ;  apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;  rm -rf /var/lib/apt/lists/*;   export PYTHONDONTWRITEBYTECODE=1;  python3 --version;  pip3 --version # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHON_VERSION=3.12.12"
+    },
+    {
+     "size": "0B",
+     "step": "ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305"
+    },
+    {
+     "size": "10.4MB",
+     "step": "RUN /bin/sh -c set -eux;  apt-get update;  apt-get install -y --no-install-recommends   ca-certificates   netbase   tzdata  ;  rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV LANG=C.UTF-8"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "85.3MB",
+     "step": "# debian.sh --arch 'amd64' out/ 'bookworm' '@1771804800'"
+    }
+   ]
+  },
+  {
+   "tag": "fairbench-release-reassessment-phen2disease:code-only-20261116-r13",
+   "id": "sha256:e7c5cf90de8211d8648ff3165313d30195deae0dc98d86f7c9e4f470b4b4f090",
+   "created": "2026-11-17T15:25:52.209962787Z",
+   "architecture": "amd64",
+   "os": "linux",
+   "bytes": 74033889,
+   "layers": [
+    "sha256:9eb9a78eeb101ab215acf43ffb2a709d5fca9ca2a22178564c7ee5cc30774c60",
+    "sha256:9a0912b10e7336b5032c96abfaaad92f0fba6c03cbb315ea5f9ff37442520911",
+    "sha256:78a4eeeff9630145665d0439c75b49eb0fb4ae92de07a5fa541365d8587ac5aa",
+    "sha256:1f6b48d1b8f31d448ca0c4f981b51eaec48e38809d015e7d941534aa12c452b6",
+    "sha256:e07a2ea71b4c7967efd3beb078f2bbb0c2d07f16ec4a2fe862eb9bf512f8f9b7",
+    "sha256:fe591f8e2a962e0c4c47bc8a24947ff2896a44dd95a0c60da7e1177e375298ee",
+    "sha256:54af1e28f68f46a69bb3a27dc79cf63d7fe1af975a6e0f800ae4e80cd1051c83",
+    "sha256:eb91b9d8f427f29dabad1c985e17086d636e96b5639a8e798eeafc7679684547",
+    "sha256:3a1636b2483a76269deea22b419c31ea66e8b4d2ba940b1dfc1e4aa237507900",
+    "sha256:bdb209efd56e760ac02b56b747e9d234d88ae1410384e3de372fc840b4522147",
+    "sha256:af2b20e0e027c26f82c577439b05aa5d4e471bbd9f1449c4ae3ecc38463ca26d",
+    "sha256:e4746c42e9be10c5aa97e045aba3ad3fec9b709877151b74992b4c8e83ddeee2",
+    "sha256:b576e7e1996560d3c6af5680b93b4893dd953a3266305f76573a33c3c81b6677",
+    "sha256:c4580977a5efebc59247019e54bbc19c29e2bcbed3d3329b0e2f0dec8cbe86a2",
+    "sha256:a2e0fedd47d1b71b512b47b21e92c1ae32834a42b602ffe6dc59b5691936d3cd"
+   ],
+   "config": {
+    "Env": [
+     "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "LANG=C.UTF-8",
+     "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+     "PYTHON_VERSION=3.12.12",
+     "PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4",
+     "PYTHONDONTWRITEBYTECODE=1",
+     "PYTHONUNBUFFERED=1",
+     "PYTHONHASHSEED=0",
+     "OPENBLAS_NUM_THREADS=2",
+     "OMP_NUM_THREADS=2",
+     "FAIRBENCH_STORAGE_SCOPE=original"
+    ],
+    "Entrypoint": [
+     "python",
+     "-B",
+     "-m",
+     "container_storage",
+     "phen2disease"
+    ],
+    "Cmd": null,
+    "WorkingDir": "/app",
+    "User": null,
+    "Labels": {
+     "com.docker.compose.project": "fairbench-code-only-20261116",
+     "com.docker.compose.service": "reassessment-phen2disease",
+     "com.docker.compose.version": "2.40.3"
+    }
+   },
+   "history": [
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python\" \"-B\" \"-m\" \"container_storage\" \"phen2disease\"]"
+    },
+    {
+     "size": "0B",
+     "step": "ENV FAIRBENCH_STORAGE_SCOPE=original"
+    },
+    {
+     "size": "16.4kB",
+     "step": "COPY original_benchmarks/compose.yaml /app/original_benchmarks/compose.yaml # buildkit"
+    },
+    {
+     "size": "65.5kB",
+     "step": "COPY original_benchmarks/reports.py original_benchmarks/metrics.py original_benchmarks/checkpoints.py original_benchmarks/temporal.py original_benchmarks/fidelity.py original_benchmarks/test_checkpoints.py /app/original_benchmarks/ # buildkit"
+    },
+    {
+     "size": "410kB",
+     "step": "COPY original_benchmarks/phen2disease /app/original_benchmarks/phen2disease # buildkit"
+    },
+    {
+     "size": "340kB",
+     "step": "COPY patients /app/patients # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY container_storage /app/container_storage # buildkit"
+    },
+    {
+     "size": "160kB",
+     "step": "COPY configs /app/configs # buildkit"
+    },
+    {
+     "size": "426kB",
+     "step": "COPY common /app/common # buildkit"
+    },
+    {
+     "size": "95MB",
+     "step": "RUN /bin/sh -c pip install --no-cache-dir -r /app/requirements.txt # buildkit"
+    },
+    {
+     "size": "12.3kB",
+     "step": "COPY original_benchmarks/phen2disease/requirements.txt /app/requirements.txt # buildkit"
+    },
+    {
+     "size": "8.19kB",
+     "step": "WORKDIR /app"
+    },
+    {
+     "size": "6.71MB",
+     "step": "RUN /bin/sh -c apt-get update && apt-get install -y --no-install-recommends curl ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2"
+    },
+    {
+     "size": "0B",
+     "step": "CMD [\"python3\"]"
+    },
+    {
+     "size": "16.4kB",
+     "step": "RUN /bin/sh -c set -eux;  for src in idle3 pip3 pydoc3 python3 python3-config; do   dst=\"$(echo \"$src\" | tr -d 3)\";   [ -s \"/usr/local/bin/$src\" ];   [ ! -e \"/usr/local/bin/$dst\" ];   ln -svT \"$src\" \"/usr/local/bin/$dst\";  done # buildkit"
+    },
+    {
+     "size": "44.9MB",
+     "step": "RUN /bin/sh -c set -eux;   savedAptMark=\"$(apt-mark showmanual)\";  apt-get update;  apt-get install -y --no-install-recommends   dpkg-dev   gcc   gnupg   libbluetooth-dev   libbz2-dev   libc6-dev   libdb-dev   libffi-dev   libgdbm-dev   liblzma-dev   libncursesw5-dev   libreadline-dev   libsqlite3-dev   libssl-dev   make   tk-dev   uuid-dev   wget   xz-utils   zlib1g-dev  ;   wget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\";  echo \"$PYTHON_SHA256 *python.tar.xz\" | sha256sum -c -;  wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz.asc\";  GNUPGHOME=\"$(mktemp -d)\"; export GNUPGHOME;  gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$GPG_KEY\";  gpg --batch --verify python.tar.xz.asc python.tar.xz;  gpgconf --kill all;  rm -rf \"$GNUPGHOME\" python.tar.xz.asc;  mkdir -p /usr/src/python;  tar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz;  rm python.tar.xz;   cd /usr/src/python;  gnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\";  ./configure   --build=\"$gnuArch\"   --enable-loadable-sqlite-extensions   --enable-optimizations   --enable-option-checking=fatal   --enable-shared   $(test \"${gnuArch%%-*}\" != 'riscv64' && echo '--with-lto')   --with-ensurepip  ;  nproc=\"$(nproc)\";  EXTRA_CFLAGS=\"$(dpkg-buildflags --get CFLAGS)\";  LDFLAGS=\"$(dpkg-buildflags --get LDFLAGS)\";  LDFLAGS=\"${LDFLAGS:-} -Wl,--strip-all\";  arch=\"$(dpkg --print-architecture)\"; arch=\"${arch##*-}\";  case \"$arch\" in   amd64|arm64)    EXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer\";    ;;   i386)    ;;   *)    EXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer\";    ;;  esac;  make -j \"$nproc\"   \"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\"   \"LDFLAGS=${LDFLAGS:-}\"  ;  rm python;  make -j \"$nproc\"   \"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\"   \"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\\$\\$ORIGIN/../lib'\"   python  ;  make install;   cd /;  rm -rf /usr/src/python;   find /usr/local -depth   \\(    \\( -type d -a \\( -name test -o -name tests -o -name idle_test \\) \\)    -o \\( -type f -a \\( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \\) \\)   \\) -exec rm -rf '{}' +  ;   ldconfig;   apt-mark auto '.*' > /dev/null;  apt-mark manual $savedAptMark;  find /usr/local -type f -executable -not \\( -name '*tkinter*' \\) -exec ldd '{}' ';'   | awk '/=>/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }'   | sort -u   | xargs -rt dpkg-query --search   | awk 'sub(\":$\", \"\", $1) { print $1 }'   | sort -u   | xargs -r apt-mark manual  ;  apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;  rm -rf /var/lib/apt/lists/*;   export PYTHONDONTWRITEBYTECODE=1;  python3 --version;  pip3 --version # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHON_VERSION=3.12.12"
+    },
+    {
+     "size": "0B",
+     "step": "ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305"
+    },
+    {
+     "size": "10.4MB",
+     "step": "RUN /bin/sh -c set -eux;  apt-get update;  apt-get install -y --no-install-recommends   ca-certificates   netbase   tzdata  ;  rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV LANG=C.UTF-8"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "85.3MB",
+     "step": "# debian.sh --arch 'amd64' out/ 'bookworm' '@1771804800'"
+    }
+   ]
+  },
+  {
+   "tag": "fairbench-release-reassessment-phen2gene:code-only-20261116-r13",
+   "id": "sha256:a2c2feaa66be3b49d6ac3a32496c6f75b2a3d50487b04b41e3a46504acf2ff5f",
+   "created": "2026-11-17T15:25:52.208766665Z",
+   "architecture": "amd64",
+   "os": "linux",
+   "bytes": 87757439,
+   "layers": [
+    "sha256:9eb9a78eeb101ab215acf43ffb2a709d5fca9ca2a22178564c7ee5cc30774c60",
+    "sha256:9a0912b10e7336b5032c96abfaaad92f0fba6c03cbb315ea5f9ff37442520911",
+    "sha256:78a4eeeff9630145665d0439c75b49eb0fb4ae92de07a5fa541365d8587ac5aa",
+    "sha256:1f6b48d1b8f31d448ca0c4f981b51eaec48e38809d015e7d941534aa12c452b6",
+    "sha256:36b62e1a029c63afccefcbb916447d411d1e6ec90907b2b64b21be061ca9f95d",
+    "sha256:8c84a2bba5695b618a4720fb77358d110497110e8935c554b2f7699266cc5286",
+    "sha256:b198807713ec558942fe35858a9affd1c298d03932f2a7812c92cb50e159d9a9",
+    "sha256:fd773e6db964f5e8286f9a61b34876f7b067fcc4765ebd1ae15d89206494aa1f",
+    "sha256:82730898be0df29b483eb82b6b559f48ac043f6a8d3ab8acae0e45e2ba589684",
+    "sha256:12ea3aa075248c142ac8f4fbab10fdbb6b31ef71822b990a9f34f3bd8b53790a",
+    "sha256:950ae59d6ab12b85cca1706d411c04023ea379782663c480e16b719604cbf67a",
+    "sha256:e4746c42e9be10c5aa97e045aba3ad3fec9b709877151b74992b4c8e83ddeee2",
+    "sha256:872bc94527a91fbe07c94c4b6b40439e9a31953a7f9203756bb927035a4ecc48",
+    "sha256:c4580977a5efebc59247019e54bbc19c29e2bcbed3d3329b0e2f0dec8cbe86a2",
+    "sha256:a2e0fedd47d1b71b512b47b21e92c1ae32834a42b602ffe6dc59b5691936d3cd"
+   ],
+   "config": {
+    "Env": [
+     "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "LANG=C.UTF-8",
+     "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+     "PYTHON_VERSION=3.12.12",
+     "PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4",
+     "PYTHONDONTWRITEBYTECODE=1",
+     "PYTHONUNBUFFERED=1",
+     "PYTHONHASHSEED=0",
+     "PERL_HASH_SEED=0",
+     "PERL_PERTURB_KEYS=0",
+     "FAIRBENCH_STORAGE_SCOPE=original"
+    ],
+    "Entrypoint": [
+     "python",
+     "-B",
+     "-m",
+     "container_storage",
+     "phen2gene"
+    ],
+    "Cmd": null,
+    "WorkingDir": "/app",
+    "User": null,
+    "Labels": {
+     "com.docker.compose.project": "fairbench-code-only-20261116",
+     "com.docker.compose.service": "reassessment-phen2gene",
+     "com.docker.compose.version": "2.40.3"
+    }
+   },
+   "history": [
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python\" \"-B\" \"-m\" \"container_storage\" \"phen2gene\"]"
+    },
+    {
+     "size": "0B",
+     "step": "ENV FAIRBENCH_STORAGE_SCOPE=original"
+    },
+    {
+     "size": "16.4kB",
+     "step": "COPY original_benchmarks/compose.yaml /app/original_benchmarks/compose.yaml # buildkit"
+    },
+    {
+     "size": "65.5kB",
+     "step": "COPY original_benchmarks/reports.py original_benchmarks/metrics.py original_benchmarks/checkpoints.py original_benchmarks/temporal.py original_benchmarks/fidelity.py original_benchmarks/test_checkpoints.py /app/original_benchmarks/ # buildkit"
+    },
+    {
+     "size": "279kB",
+     "step": "COPY original_benchmarks/phen2gene /app/original_benchmarks/phen2gene # buildkit"
+    },
+    {
+     "size": "340kB",
+     "step": "COPY patients /app/patients # buildkit"
+    },
+    {
+     "size": "115kB",
+     "step": "COPY container_storage /app/container_storage # buildkit"
+    },
+    {
+     "size": "160kB",
+     "step": "COPY configs /app/configs # buildkit"
+    },
+    {
+     "size": "426kB",
+     "step": "COPY common /app/common # buildkit"
+    },
+    {
+     "size": "95MB",
+     "step": "RUN /bin/sh -c pip install --no-cache-dir -r /app/requirements.txt # buildkit"
+    },
+    {
+     "size": "12.3kB",
+     "step": "COPY original_benchmarks/phen2gene/requirements.txt /app/requirements.txt # buildkit"
+    },
+    {
+     "size": "8.19kB",
+     "step": "WORKDIR /app"
+    },
+    {
+     "size": "69.2MB",
+     "step": "RUN /bin/sh -c apt-get update && apt-get install -y --no-install-recommends perl curl ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONHASHSEED=0 PERL_HASH_SEED=0 PERL_PERTURB_KEYS=0"
+    },
+    {
+     "size": "0B",
+     "step": "CMD [\"python3\"]"
+    },
+    {
+     "size": "16.4kB",
+     "step": "RUN /bin/sh -c set -eux;  for src in idle3 pip3 pydoc3 python3 python3-config; do   dst=\"$(echo \"$src\" | tr -d 3)\";   [ -s \"/usr/local/bin/$src\" ];   [ ! -e \"/usr/local/bin/$dst\" ];   ln -svT \"$src\" \"/usr/local/bin/$dst\";  done # buildkit"
+    },
+    {
+     "size": "44.9MB",
+     "step": "RUN /bin/sh -c set -eux;   savedAptMark=\"$(apt-mark showmanual)\";  apt-get update;  apt-get install -y --no-install-recommends   dpkg-dev   gcc   gnupg   libbluetooth-dev   libbz2-dev   libc6-dev   libdb-dev   libffi-dev   libgdbm-dev   liblzma-dev   libncursesw5-dev   libreadline-dev   libsqlite3-dev   libssl-dev   make   tk-dev   uuid-dev   wget   xz-utils   zlib1g-dev  ;   wget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\";  echo \"$PYTHON_SHA256 *python.tar.xz\" | sha256sum -c -;  wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz.asc\";  GNUPGHOME=\"$(mktemp -d)\"; export GNUPGHOME;  gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$GPG_KEY\";  gpg --batch --verify python.tar.xz.asc python.tar.xz;  gpgconf --kill all;  rm -rf \"$GNUPGHOME\" python.tar.xz.asc;  mkdir -p /usr/src/python;  tar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz;  rm python.tar.xz;   cd /usr/src/python;  gnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\";  ./configure   --build=\"$gnuArch\"   --enable-loadable-sqlite-extensions   --enable-optimizations   --enable-option-checking=fatal   --enable-shared   $(test \"${gnuArch%%-*}\" != 'riscv64' && echo '--with-lto')   --with-ensurepip  ;  nproc=\"$(nproc)\";  EXTRA_CFLAGS=\"$(dpkg-buildflags --get CFLAGS)\";  LDFLAGS=\"$(dpkg-buildflags --get LDFLAGS)\";  LDFLAGS=\"${LDFLAGS:-} -Wl,--strip-all\";  arch=\"$(dpkg --print-architecture)\"; arch=\"${arch##*-}\";  case \"$arch\" in   amd64|arm64)    EXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer\";    ;;   i386)    ;;   *)    EXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer\";    ;;  esac;  make -j \"$nproc\"   \"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\"   \"LDFLAGS=${LDFLAGS:-}\"  ;  rm python;  make -j \"$nproc\"   \"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\"   \"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\\$\\$ORIGIN/../lib'\"   python  ;  make install;   cd /;  rm -rf /usr/src/python;   find /usr/local -depth   \\(    \\( -type d -a \\( -name test -o -name tests -o -name idle_test \\) \\)    -o \\( -type f -a \\( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \\) \\)   \\) -exec rm -rf '{}' +  ;   ldconfig;   apt-mark auto '.*' > /dev/null;  apt-mark manual $savedAptMark;  find /usr/local -type f -executable -not \\( -name '*tkinter*' \\) -exec ldd '{}' ';'   | awk '/=>/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }'   | sort -u   | xargs -rt dpkg-query --search   | awk 'sub(\":$\", \"\", $1) { print $1 }'   | sort -u   | xargs -r apt-mark manual  ;  apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;  rm -rf /var/lib/apt/lists/*;   export PYTHONDONTWRITEBYTECODE=1;  python3 --version;  pip3 --version # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHON_VERSION=3.12.12"
+    },
+    {
+     "size": "0B",
+     "step": "ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305"
+    },
+    {
+     "size": "10.4MB",
+     "step": "RUN /bin/sh -c set -eux;  apt-get update;  apt-get install -y --no-install-recommends   ca-certificates   netbase   tzdata  ;  rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV LANG=C.UTF-8"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "85.3MB",
+     "step": "# debian.sh --arch 'amd64' out/ 'bookworm' '@1771804800'"
+    }
+   ]
+  },
+  {
+   "tag": "fairbench-release-reviewer:code-only-20261116-r13",
+   "id": "sha256:f1e15e5212cf2ef3438534f6416d2c97c749f381eaf5bad3a9e85af71c61e88d",
+   "created": "2026-11-18T23:54:58.997084458Z",
+   "architecture": "amd64",
+   "os": "linux",
+   "bytes": 45510541,
+   "layers": [
+    "sha256:9eb9a78eeb101ab215acf43ffb2a709d5fca9ca2a22178564c7ee5cc30774c60",
+    "sha256:9a0912b10e7336b5032c96abfaaad92f0fba6c03cbb315ea5f9ff37442520911",
+    "sha256:78a4eeeff9630145665d0439c75b49eb0fb4ae92de07a5fa541365d8587ac5aa",
+    "sha256:1f6b48d1b8f31d448ca0c4f981b51eaec48e38809d015e7d941534aa12c452b6",
+    "sha256:fa00e076d6d625937baf4fc0a422f2f69eefd706bcb551990dc0f64aa68503ef",
+    "sha256:eb2475594517f51e723768cd41be9e57bd1b6c70e19b7ee10a22a50a854fdd47"
+   ],
+   "config": {
+    "Env": [
+     "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "LANG=C.UTF-8",
+     "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+     "PYTHON_VERSION=3.12.12",
+     "PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4",
+     "PYTHONDONTWRITEBYTECODE=1",
+     "PYTHONUNBUFFERED=1"
+    ],
+    "Entrypoint": [
+     "python",
+     "-B",
+     "/opt/release/control.py"
+    ],
+    "Cmd": [
+     "plan"
+    ],
+    "WorkingDir": "/repository",
+    "User": null,
+    "Labels": {
+     "com.docker.compose.project": "fairbench-code-only-20261116",
+     "com.docker.compose.service": "reviewer",
+     "com.docker.compose.version": "2.40.3"
+    }
+   },
+   "history": [
+    {
+     "size": "0B",
+     "step": "CMD [\"plan\"]"
+    },
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python\" \"-B\" \"/opt/release/control.py\"]"
+    },
+    {
+     "size": "8.19kB",
+     "step": "WORKDIR /repository"
+    },
+    {
+     "size": "401kB",
+     "step": "COPY release_tools /opt/release # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1"
+    },
+    {
+     "size": "0B",
+     "step": "CMD [\"python3\"]"
+    },
+    {
+     "size": "16.4kB",
+     "step": "RUN /bin/sh -c set -eux;  for src in idle3 pip3 pydoc3 python3 python3-config; do   dst=\"$(echo \"$src\" | tr -d 3)\";   [ -s \"/usr/local/bin/$src\" ];   [ ! -e \"/usr/local/bin/$dst\" ];   ln -svT \"$src\" \"/usr/local/bin/$dst\";  done # buildkit"
+    },
+    {
+     "size": "44.9MB",
+     "step": "RUN /bin/sh -c set -eux;   savedAptMark=\"$(apt-mark showmanual)\";  apt-get update;  apt-get install -y --no-install-recommends   dpkg-dev   gcc   gnupg   libbluetooth-dev   libbz2-dev   libc6-dev   libdb-dev   libffi-dev   libgdbm-dev   liblzma-dev   libncursesw5-dev   libreadline-dev   libsqlite3-dev   libssl-dev   make   tk-dev   uuid-dev   wget   xz-utils   zlib1g-dev  ;   wget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\";  echo \"$PYTHON_SHA256 *python.tar.xz\" | sha256sum -c -;  wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz.asc\";  GNUPGHOME=\"$(mktemp -d)\"; export GNUPGHOME;  gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$GPG_KEY\";  gpg --batch --verify python.tar.xz.asc python.tar.xz;  gpgconf --kill all;  rm -rf \"$GNUPGHOME\" python.tar.xz.asc;  mkdir -p /usr/src/python;  tar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz;  rm python.tar.xz;   cd /usr/src/python;  gnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\";  ./configure   --build=\"$gnuArch\"   --enable-loadable-sqlite-extensions   --enable-optimizations   --enable-option-checking=fatal   --enable-shared   $(test \"${gnuArch%%-*}\" != 'riscv64' && echo '--with-lto')   --with-ensurepip  ;  nproc=\"$(nproc)\";  EXTRA_CFLAGS=\"$(dpkg-buildflags --get CFLAGS)\";  LDFLAGS=\"$(dpkg-buildflags --get LDFLAGS)\";  LDFLAGS=\"${LDFLAGS:-} -Wl,--strip-all\";  arch=\"$(dpkg --print-architecture)\"; arch=\"${arch##*-}\";  case \"$arch\" in   amd64|arm64)    EXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer\";    ;;   i386)    ;;   *)    EXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer\";    ;;  esac;  make -j \"$nproc\"   \"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\"   \"LDFLAGS=${LDFLAGS:-}\"  ;  rm python;  make -j \"$nproc\"   \"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\"   \"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\\$\\$ORIGIN/../lib'\"   python  ;  make install;   cd /;  rm -rf /usr/src/python;   find /usr/local -depth   \\(    \\( -type d -a \\( -name test -o -name tests -o -name idle_test \\) \\)    -o \\( -type f -a \\( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \\) \\)   \\) -exec rm -rf '{}' +  ;   ldconfig;   apt-mark auto '.*' > /dev/null;  apt-mark manual $savedAptMark;  find /usr/local -type f -executable -not \\( -name '*tkinter*' \\) -exec ldd '{}' ';'   | awk '/=>/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }'   | sort -u   | xargs -rt dpkg-query --search   | awk 'sub(\":$\", \"\", $1) { print $1 }'   | sort -u   | xargs -r apt-mark manual  ;  apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;  rm -rf /var/lib/apt/lists/*;   export PYTHONDONTWRITEBYTECODE=1;  python3 --version;  pip3 --version # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHON_VERSION=3.12.12"
+    },
+    {
+     "size": "0B",
+     "step": "ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305"
+    },
+    {
+     "size": "10.4MB",
+     "step": "RUN /bin/sh -c set -eux;  apt-get update;  apt-get install -y --no-install-recommends   ca-certificates   netbase   tzdata  ;  rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV LANG=C.UTF-8"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "85.3MB",
+     "step": "# debian.sh --arch 'amd64' out/ 'bookworm' '@1771804800'"
+    }
+   ]
+  },
+  {
+   "tag": "fairbench-release-source-proof:code-only-20261116-r13",
+   "id": "sha256:5c871d5b92f787e07738b9b7891a5f523a8a5dc6159098917ad76bd8a51c9f42",
+   "created": "2026-11-17T21:17:59.680299595Z",
+   "architecture": "amd64",
+   "os": "linux",
+   "bytes": 88152849,
+   "layers": [
+    "sha256:9eb9a78eeb101ab215acf43ffb2a709d5fca9ca2a22178564c7ee5cc30774c60",
+    "sha256:9a0912b10e7336b5032c96abfaaad92f0fba6c03cbb315ea5f9ff37442520911",
+    "sha256:78a4eeeff9630145665d0439c75b49eb0fb4ae92de07a5fa541365d8587ac5aa",
+    "sha256:1f6b48d1b8f31d448ca0c4f981b51eaec48e38809d015e7d941534aa12c452b6",
+    "sha256:22cfa2dcb74300550142dc235791e01f78816067efcb09d41c2fee9cc5723ff4",
+    "sha256:502e388d9d12fad146e26c18a403fe6cd6caf1dcd256bdeef8f693a91af47ded",
+    "sha256:0bb847a6a1b18ac6e1390bd9e4d6146cd68a93e706557dd0c35fa03dc73b306f",
+    "sha256:bc4404035a125b0eae9664a177dfbef6c82266535a9232c47206669a235a798b",
+    "sha256:13c887071f0505aa5d0fba10ed2a270331c18b1d715f7881a4b939201df9511a",
+    "sha256:18d4c2b6590c10a8a8677d0abe82213a115bc1151aaab3a773f1f74c314a7b6f",
+    "sha256:9cfeb7561b6b4bbbc10de58cd3daf6309a864e95798f4dffa6ef590156ad9cfc",
+    "sha256:22a79decf3204d8e9c1ba78274fae054ae9a04ac8c483019de53801e05743e98",
+    "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+   ],
+   "config": {
+    "Env": [
+     "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "LANG=C.UTF-8",
+     "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+     "PYTHON_VERSION=3.12.12",
+     "PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4",
+     "PYTHONDONTWRITEBYTECODE=1",
+     "PYTHONUNBUFFERED=1",
+     "PYTHONHASHSEED=0",
+     "OPENBLAS_NUM_THREADS=1",
+     "OMP_NUM_THREADS=1"
+    ],
+    "Entrypoint": [
+     "python",
+     "-B",
+     "-m",
+     "source_audit"
+    ],
+    "Cmd": [
+     "--help"
+    ],
+    "WorkingDir": "/opt/audit",
+    "User": null,
+    "Labels": {
+     "com.docker.compose.project": "fairbench-code-only-20261116",
+     "com.docker.compose.service": "source-proof",
+     "com.docker.compose.version": "2.40.3"
+    }
+   },
+   "history": [
+    {
+     "size": "0B",
+     "step": "CMD [\"--help\"]"
+    },
+    {
+     "size": "0B",
+     "step": "ENTRYPOINT [\"python\" \"-B\" \"-m\" \"source_audit\"]"
+    },
+    {
+     "size": "4.1kB",
+     "step": "WORKDIR /opt/audit"
+    },
+    {
+     "size": "16.4kB",
+     "step": "COPY release_tools/proof-upstream.json /opt/release/proof-upstream.json # buildkit"
+    },
+    {
+     "size": "16.4kB",
+     "step": "COPY analysis/proof_stats.py /opt/analysis/proof_stats.py # buildkit"
+    },
+    {
+     "size": "36.9kB",
+     "step": "COPY analysis/fresh_analysis.py /opt/analysis/fresh_analysis.py # buildkit"
+    },
+    {
+     "size": "36.9kB",
+     "step": "COPY source_proof/proof_profiles.py source_proof/proof_verify.py /opt/audit/ # buildkit"
+    },
+    {
+     "size": "20.5kB",
+     "step": "COPY source_proof/capture_entry.py source_proof/capture_run.py /opt/audit/ # buildkit"
+    },
+    {
+     "size": "36.9kB",
+     "step": "COPY source_proof/tests /opt/audit/tests # buildkit"
+    },
+    {
+     "size": "90.1kB",
+     "step": "COPY source_proof/source_audit /opt/audit/source_audit # buildkit"
+    },
+    {
+     "size": "158MB",
+     "step": "RUN /bin/sh -c python -m pip install --no-cache-dir numpy==2.4.4 pandas==2.3.3 python-dateutil==4.0.0 pytz==2026.6 tzdata==2026.6 # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1"
+    },
+    {
+     "size": "0B",
+     "step": "CMD [\"python3\"]"
+    },
+    {
+     "size": "16.4kB",
+     "step": "RUN /bin/sh -c set -eux;  for src in idle3 pip3 pydoc3 python3 python3-config; do   dst=\"$(echo \"$src\" | tr -d 3)\";   [ -s \"/usr/local/bin/$src\" ];   [ ! -e \"/usr/local/bin/$dst\" ];   ln -svT \"$src\" \"/usr/local/bin/$dst\";  done # buildkit"
+    },
+    {
+     "size": "44.9MB",
+     "step": "RUN /bin/sh -c set -eux;   savedAptMark=\"$(apt-mark showmanual)\";  apt-get update;  apt-get install -y --no-install-recommends   dpkg-dev   gcc   gnupg   libbluetooth-dev   libbz2-dev   libc6-dev   libdb-dev   libffi-dev   libgdbm-dev   liblzma-dev   libncursesw5-dev   libreadline-dev   libsqlite3-dev   libssl-dev   make   tk-dev   uuid-dev   wget   xz-utils   zlib1g-dev  ;   wget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\";  echo \"$PYTHON_SHA256 *python.tar.xz\" | sha256sum -c -;  wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz.asc\";  GNUPGHOME=\"$(mktemp -d)\"; export GNUPGHOME;  gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$GPG_KEY\";  gpg --batch --verify python.tar.xz.asc python.tar.xz;  gpgconf --kill all;  rm -rf \"$GNUPGHOME\" python.tar.xz.asc;  mkdir -p /usr/src/python;  tar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz;  rm python.tar.xz;   cd /usr/src/python;  gnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\";  ./configure   --build=\"$gnuArch\"   --enable-loadable-sqlite-extensions   --enable-optimizations   --enable-option-checking=fatal   --enable-shared   $(test \"${gnuArch%%-*}\" != 'riscv64' && echo '--with-lto')   --with-ensurepip  ;  nproc=\"$(nproc)\";  EXTRA_CFLAGS=\"$(dpkg-buildflags --get CFLAGS)\";  LDFLAGS=\"$(dpkg-buildflags --get LDFLAGS)\";  LDFLAGS=\"${LDFLAGS:-} -Wl,--strip-all\";  arch=\"$(dpkg --print-architecture)\"; arch=\"${arch##*-}\";  case \"$arch\" in   amd64|arm64)    EXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer\";    ;;   i386)    ;;   *)    EXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer\";    ;;  esac;  make -j \"$nproc\"   \"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\"   \"LDFLAGS=${LDFLAGS:-}\"  ;  rm python;  make -j \"$nproc\"   \"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\"   \"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\\$\\$ORIGIN/../lib'\"   python  ;  make install;   cd /;  rm -rf /usr/src/python;   find /usr/local -depth   \\(    \\( -type d -a \\( -name test -o -name tests -o -name idle_test \\) \\)    -o \\( -type f -a \\( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \\) \\)   \\) -exec rm -rf '{}' +  ;   ldconfig;   apt-mark auto '.*' > /dev/null;  apt-mark manual $savedAptMark;  find /usr/local -type f -executable -not \\( -name '*tkinter*' \\) -exec ldd '{}' ';'   | awk '/=>/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }'   | sort -u   | xargs -rt dpkg-query --search   | awk 'sub(\":$\", \"\", $1) { print $1 }'   | sort -u   | xargs -r apt-mark manual  ;  apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;  rm -rf /var/lib/apt/lists/*;   export PYTHONDONTWRITEBYTECODE=1;  python3 --version;  pip3 --version # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PYTHON_VERSION=3.12.12"
+    },
+    {
+     "size": "0B",
+     "step": "ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305"
+    },
+    {
+     "size": "10.4MB",
+     "step": "RUN /bin/sh -c set -eux;  apt-get update;  apt-get install -y --no-install-recommends   ca-certificates   netbase   tzdata  ;  rm -rf /var/lib/apt/lists/* # buildkit"
+    },
+    {
+     "size": "0B",
+     "step": "ENV LANG=C.UTF-8"
+    },
+    {
+     "size": "0B",
+     "step": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "85.3MB",
+     "step": "# debian.sh --arch 'amd64' out/ 'bookworm' '@1771804800'"
+    }
+   ]
+  }
+ ]
+}

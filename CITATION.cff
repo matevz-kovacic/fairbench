@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code or these records, please cite the paper named under preferred-citation."
+title: "Fairbench: code and records for 'Standard benchmarking inflates gene-prioritization accuracy estimates'"
+type: software
+authors:
+  - family-names: "Kovačič"
+    given-names: "Matevž"
+    affiliation: "Inetis Ltd., Celje, Slovenia"
+    email: "matevz@inetis.com"
+    orcid: "https://orcid.org/0000-0001-8917-2164"
+license:
+  - MIT
+  - CC-BY-4.0
+version: "1.0.0"
+# [TO BE ASSIGNED: date-released]
+repository-code: "https://github.com/matevz-kovacic/fairbench"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24503734"
+    description: "Archived release: this repository and the result files of the reported run"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Kovačič"
+      given-names: "Matevž"
+  title: "Standard benchmarking inflates gene-prioritization accuracy estimates"
+  year: 2026
+  journal: "bioRxiv"
+  # [TO BE ASSIGNED: doi: the bioRxiv DOI of the paper]

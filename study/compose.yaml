@@ -1,0 +1,613 @@
+{
+  "name": "fairbench-code-only-20261116",
+  "services": {
+    "analysis": {
+      "build": {
+        "context": "./code",
+        "dockerfile": "release_tools/analysis.Dockerfile"
+      },
+      "command": [
+        "preflight",
+        "analysis"
+      ],
+      "image": "fairbench-release-analysis:code-only-20261116-r13",
+      "network_mode": "none",
+      "platform": "linux/amd64",
+      "read_only": true,
+      "tmpfs": [
+        "/tmp"
+      ],
+      "volumes": [
+        ".:/repository:ro",
+        "./results/release-checks:/output"
+      ]
+    },
+    "components-exomiser": {
+      "build": {
+        "additional_contexts": {
+          "native_base": "service:exomiser"
+        },
+        "args": {
+          "SYSTEM": "exomiser"
+        },
+        "context": "./code",
+        "dockerfile": "release_tools/components.Dockerfile"
+      },
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/release/acquisition_entry.py",
+        "--write-root",
+        "/proof-work",
+        "--write-root",
+        "/output",
+        "--",
+        "python3",
+        "-B",
+        "/opt/analysis/exomiser_components.py"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-components-exomiser:code-only-20261116-r13",
+      "init": true,
+      "platform": "linux/amd64",
+      "volumes": [
+        "./results/native/main:/runs:ro",
+        "./data/source-components/exomiser:/proof-work",
+        "./results/source-components:/output",
+        "./data/control/downloads:/download-control",
+        "./code/release_tools:/release:ro"
+      ]
+    },
+    "components-lirical": {
+      "build": {
+        "additional_contexts": {
+          "native_base": "service:lirical"
+        },
+        "args": {
+          "SYSTEM": "lirical"
+        },
+        "context": "./code",
+        "dockerfile": "release_tools/components.Dockerfile"
+      },
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/release/acquisition_entry.py",
+        "--write-root",
+        "/proof-work",
+        "--write-root",
+        "/output",
+        "--",
+        "python3",
+        "-B",
+        "/opt/analysis/lirical_components.py"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-components-lirical:code-only-20261116-r13",
+      "init": true,
+      "platform": "linux/amd64",
+      "volumes": [
+        "./results/native/main:/runs:ro",
+        "./data/source-components/lirical:/proof-work",
+        "./results/source-components:/output",
+        "./data/control/downloads:/download-control",
+        "./code/release_tools:/release:ro"
+      ]
+    },
+    "date-evidence": {
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/release/acquisition_entry.py",
+        "--write-root",
+        "/date-evidence",
+        "--",
+        "python3",
+        "-B",
+        "/release/acquire_dates.py"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-prepare:code-only-20261116-r13",
+      "init": true,
+      "platform": "linux/amd64",
+      "volumes": [
+        "./code/release_tools:/release:ro",
+        "./data/date-evidence:/date-evidence",
+        "./data/control/downloads:/download-control"
+      ]
+    },
+    "exomiser": {
+      "build": {
+        "context": "./code",
+        "dockerfile": "exomiser/Dockerfile"
+      },
+      "cpus": "${FAIRBENCH_CPUS:-24}",
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/release/gate.py",
+        "exomiser"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-exomiser:code-only-20261116-r13",
+      "init": true,
+      "mem_limit": "${FAIRBENCH_MEMORY:-384g}",
+      "platform": "linux/amd64",
+      "stop_grace_period": "2m",
+      "volumes": [
+        "./code/release_tools:/release:ro",
+        "./code:/host/project:ro",
+        "./data/control/downloads:/download-control",
+        "./data/control/main:/storage",
+        "./data/patients:/app/data/patients:ro",
+        "./data/exomiser:/app/data/exomiser",
+        "./results/native/main/exomiser:/app/results/exomiser",
+        "./results/exports/main/exomiser:/host/results/exomiser"
+      ]
+    },
+    "lirical": {
+      "build": {
+        "context": "./code",
+        "dockerfile": "lirical/Dockerfile"
+      },
+      "cpus": "${FAIRBENCH_CPUS:-24}",
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/release/gate.py",
+        "lirical"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-lirical:code-only-20261116-r13",
+      "init": true,
+      "mem_limit": "${FAIRBENCH_MEMORY:-384g}",
+      "platform": "linux/amd64",
+      "stop_grace_period": "2m",
+      "volumes": [
+        "./code/release_tools:/release:ro",
+        "./code:/host/project:ro",
+        "./data/control/downloads:/download-control",
+        "./data/control/main:/storage",
+        "./data/patients:/app/data/patients:ro",
+        "./data/lirical:/app/data/lirical",
+        "./results/native/main/lirical:/app/results/lirical",
+        "./results/exports/main/lirical:/host/results/lirical"
+      ]
+    },
+    "phen2disease": {
+      "build": {
+        "context": "./code",
+        "dockerfile": "phen2disease/Dockerfile"
+      },
+      "command": [
+        "--deep-inspection"
+      ],
+      "cpus": "${FAIRBENCH_CPUS:-24}",
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/release/gate.py",
+        "phen2disease"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-phen2disease:code-only-20261116-r13",
+      "init": true,
+      "mem_limit": "${FAIRBENCH_MEMORY:-384g}",
+      "platform": "linux/amd64",
+      "stop_grace_period": "2m",
+      "volumes": [
+        "./code/release_tools:/release:ro",
+        "./code:/host/project:ro",
+        "./data/control/downloads:/download-control",
+        "./data/control/main:/storage",
+        "./data/patients:/app/data/patients:ro",
+        "./data/phen2disease:/app/data/phen2disease",
+        "./results/native/main/phen2disease:/app/results/phen2disease",
+        "./results/exports/main/phen2disease:/host/results/phen2disease"
+      ]
+    },
+    "phrank": {
+      "build": {
+        "context": "./code",
+        "dockerfile": "phrank/Dockerfile"
+      },
+      "command": [
+        "--deep-inspection"
+      ],
+      "cpus": "${FAIRBENCH_CPUS:-24}",
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/release/gate.py",
+        "phrank"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-phrank:code-only-20261116-r13",
+      "init": true,
+      "mem_limit": "${FAIRBENCH_MEMORY:-384g}",
+      "platform": "linux/amd64",
+      "stop_grace_period": "2m",
+      "volumes": [
+        "./code/release_tools:/release:ro",
+        "./code:/host/project:ro",
+        "./data/control/downloads:/download-control",
+        "./data/control/main:/storage",
+        "./data/patients:/app/data/patients:ro",
+        "./data/phrank:/app/data/phrank",
+        "./results/native/main/phrank:/app/results/phrank",
+        "./results/exports/main/phrank:/host/results/phrank"
+      ]
+    },
+    "prepare": {
+      "build": {
+        "context": "./code",
+        "dockerfile": "common/data/Dockerfile"
+      },
+      "cpus": "${FAIRBENCH_CPUS:-24}",
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/release/gate.py",
+        "prepare"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-prepare:code-only-20261116-r13",
+      "init": true,
+      "mem_limit": "${FAIRBENCH_MEMORY:-384g}",
+      "platform": "linux/amd64",
+      "stop_grace_period": "2m",
+      "volumes": [
+        "./code/release_tools:/release:ro",
+        "./code:/host/project:ro",
+        "./data/control/downloads:/download-control",
+        "./data/control/main:/storage",
+        "./data/patients:/app/data/patients"
+      ]
+    },
+    "proof-acquire": {
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/release/acquisition_entry.py",
+        "--write-root",
+        "/proof-inputs",
+        "--",
+        "python3",
+        "-B",
+        "/release/acquire_proof.py"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-prepare:code-only-20261116-r13",
+      "init": true,
+      "platform": "linux/amd64",
+      "volumes": [
+        "./code/release_tools:/release:ro",
+        "./data/source-proof:/proof-inputs",
+        "./data/control/downloads:/download-control"
+      ]
+    },
+    "reassessment-exomiser": {
+      "build": {
+        "context": "./code",
+        "dockerfile": "original_benchmarks/exomiser/Dockerfile"
+      },
+      "command": [
+        "--deep-inspection"
+      ],
+      "cpus": "${FAIRBENCH_CPUS:-24}",
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/release/gate.py",
+        "reassessment-exomiser"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-reassessment-exomiser:code-only-20261116-r13",
+      "init": true,
+      "mem_limit": "${FAIRBENCH_MEMORY:-384g}",
+      "platform": "linux/amd64",
+      "stop_grace_period": "2m",
+      "volumes": [
+        "./code/release_tools:/release:ro",
+        "./code:/host/project:ro",
+        "./data/control/downloads:/download-control",
+        "./data/control/reassessments:/storage",
+        "./data/reassessments/exomiser:/app/data/original_benchmarks/exomiser",
+        "./results/native/reassessments/exomiser:/app/results/original_benchmarks/exomiser",
+        "./results/exports/reassessments/exomiser:/host/results/exomiser"
+      ]
+    },
+    "reassessment-lirical": {
+      "build": {
+        "context": "./code",
+        "dockerfile": "original_benchmarks/lirical/Dockerfile"
+      },
+      "cpus": "${FAIRBENCH_CPUS:-24}",
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/release/gate.py",
+        "reassessment-lirical"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-reassessment-lirical:code-only-20261116-r13",
+      "init": true,
+      "mem_limit": "${FAIRBENCH_MEMORY:-384g}",
+      "platform": "linux/amd64",
+      "stop_grace_period": "2m",
+      "volumes": [
+        "./code/release_tools:/release:ro",
+        "./code:/host/project:ro",
+        "./data/control/downloads:/download-control",
+        "./data/control/reassessments:/storage",
+        "./data/reassessments/lirical:/app/data/original_benchmarks/lirical",
+        "./results/native/reassessments/lirical:/app/results/original_benchmarks/lirical",
+        "./results/exports/reassessments/lirical:/host/results/lirical"
+      ]
+    },
+    "reassessment-phen2disease": {
+      "build": {
+        "context": "./code",
+        "dockerfile": "original_benchmarks/phen2disease/Dockerfile"
+      },
+      "cpus": "${FAIRBENCH_CPUS:-24}",
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/release/gate.py",
+        "reassessment-phen2disease"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-reassessment-phen2disease:code-only-20261116-r13",
+      "init": true,
+      "mem_limit": "${FAIRBENCH_MEMORY:-384g}",
+      "platform": "linux/amd64",
+      "stop_grace_period": "2m",
+      "volumes": [
+        "./code/release_tools:/release:ro",
+        "./code:/host/project:ro",
+        "./data/control/downloads:/download-control",
+        "./data/control/reassessments:/storage",
+        "./data/reassessments/phen2disease:/app/data/original_benchmarks/phen2disease",
+        "./results/native/reassessments/phen2disease:/app/results/original_benchmarks/phen2disease",
+        "./results/exports/reassessments/phen2disease:/host/results/phen2disease"
+      ]
+    },
+    "reassessment-phen2gene": {
+      "build": {
+        "context": "./code",
+        "dockerfile": "original_benchmarks/phen2gene/Dockerfile"
+      },
+      "cpus": "${FAIRBENCH_CPUS:-24}",
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/release/gate.py",
+        "reassessment-phen2gene"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-reassessment-phen2gene:code-only-20261116-r13",
+      "init": true,
+      "mem_limit": "${FAIRBENCH_MEMORY:-384g}",
+      "platform": "linux/amd64",
+      "stop_grace_period": "2m",
+      "volumes": [
+        "./code/release_tools:/release:ro",
+        "./code:/host/project:ro",
+        "./data/control/downloads:/download-control",
+        "./data/control/reassessments:/storage",
+        "./data/reassessments/phen2gene:/app/data/original_benchmarks/phen2gene",
+        "./results/native/reassessments/phen2gene:/app/results/original_benchmarks/phen2gene",
+        "./results/exports/reassessments/phen2gene:/host/results/phen2gene"
+      ]
+    },
+    "reviewer": {
+      "build": {
+        "context": "./code",
+        "dockerfile": "release_tools/Dockerfile"
+      },
+      "command": [
+        "plan"
+      ],
+      "image": "fairbench-release-reviewer:code-only-20261116-r13",
+      "network_mode": "none",
+      "platform": "linux/amd64",
+      "read_only": true,
+      "tmpfs": [
+        "/tmp"
+      ],
+      "volumes": [
+        ".:/repository:ro",
+        "./results/release-checks:/output"
+      ]
+    },
+    "source-proof": {
+      "build": {
+        "context": "./code",
+        "dockerfile": "source_proof/Dockerfile"
+      },
+      "command": [
+        "--help"
+      ],
+      "image": "fairbench-release-source-proof:code-only-20261116-r13",
+      "network_mode": "none",
+      "platform": "linux/amd64",
+      "read_only": true,
+      "tmpfs": [
+        "/tmp"
+      ],
+      "volumes": [
+        "./results/native/main:/runs:ro",
+        "./data/source-proof:/proof-inputs:ro",
+        "./results/source-traces:/traces:ro",
+        "./results/source-components:/components:ro",
+        "./results/source-proof:/output"
+      ]
+    },
+    "source-trace-exomiser": {
+      "cpus": "${FAIRBENCH_CPUS:-24}",
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/audit/capture_entry.py",
+        "exomiser"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-exomiser:code-only-20261116-r13",
+      "init": true,
+      "mem_limit": "${FAIRBENCH_MEMORY:-384g}",
+      "platform": "linux/amd64",
+      "profiles": [
+        "trace"
+      ],
+      "stop_grace_period": "2m",
+      "volumes": [
+        "./code/release_tools:/release:ro",
+        "./code:/host/project:ro",
+        "./data/control/downloads:/download-control",
+        "./data/control/main:/storage",
+        "./data/patients:/app/data/patients:ro",
+        "./data/exomiser:/app/data/exomiser",
+        "./results/native/main/exomiser:/app/results/exomiser",
+        "./results/exports/main/exomiser:/host/results/exomiser",
+        "./code/source_proof:/audit:ro",
+        "./results/source-traces:/traces"
+      ]
+    },
+    "source-trace-lirical": {
+      "cpus": "${FAIRBENCH_CPUS:-24}",
+      "entrypoint": [
+        "python3",
+        "-B",
+        "/audit/capture_entry.py",
+        "lirical"
+      ],
+      "environment": {
+        "FAIRBENCH_DOWNLOADS_PER_HOST": "${FAIRBENCH_DOWNLOADS_PER_HOST:-2}",
+        "FAIRBENCH_DOWNLOAD_CONTROL": "/download-control",
+        "FAIRBENCH_DOWNLOAD_FILES": "${FAIRBENCH_DOWNLOAD_FILES:-4}",
+        "FAIRBENCH_DOWNLOAD_RANGES": "${FAIRBENCH_DOWNLOAD_RANGES:-4}",
+        "FAIRBENCH_DOWNLOAD_RESERVE_BYTES": "${FAIRBENCH_DOWNLOAD_RESERVE_BYTES:-21474836480}",
+        "FAIRBENCH_PARALLEL_DOWNLOADS": "1"
+      },
+      "image": "fairbench-release-lirical:code-only-20261116-r13",
+      "init": true,
+      "mem_limit": "${FAIRBENCH_MEMORY:-384g}",
+      "platform": "linux/amd64",
+      "profiles": [
+        "trace"
+      ],
+      "stop_grace_period": "2m",
+      "volumes": [
+        "./code/release_tools:/release:ro",
+        "./code:/host/project:ro",
+        "./data/control/downloads:/download-control",
+        "./data/control/main:/storage",
+        "./data/patients:/app/data/patients:ro",
+        "./data/lirical:/app/data/lirical",
+        "./results/native/main/lirical:/app/results/lirical",
+        "./results/exports/main/lirical:/host/results/lirical",
+        "./code/source_proof:/audit:ro",
+        "./results/source-traces:/traces"
+      ]
+    }
+  }
+}

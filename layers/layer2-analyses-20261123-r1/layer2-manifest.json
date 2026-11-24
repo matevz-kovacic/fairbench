@@ -1,0 +1,68 @@
+{
+  "base": {
+    "candidate": "github-r13",
+    "images_used_unchanged": {
+      "components-exomiser": "fairbench-release-components-exomiser:code-only-20261116-r13",
+      "components-lirical": "fairbench-release-components-lirical:code-only-20261116-r13"
+    },
+    "source_manifest_sha256": "e9a55f2e08846fe9fb6d3c4d3653184c021f6fd2849de0ab17dffb633ad26ceb"
+  },
+  "files": {
+    "layer2/README.txt": {
+      "bytes": 4252,
+      "sha256": "28edec08fd0895abc77bdca48d6d65292e9f0d120e6e6d20707d9750e1bc6a56"
+    },
+    "layer2/analysis_c.py": {
+      "bytes": 28806,
+      "sha256": "8741d7b669781c14e8e385c714367dc88be32bf46a5d2c55f7b77dfe3b9db362"
+    },
+    "layer2/analysis_d.py": {
+      "bytes": 24312,
+      "sha256": "e1b3eef0e636e7cd761daa2059d7a9655773d7edbcdbb7f5e3f88bf13583e8ce"
+    },
+    "layer2/analysis_e.py": {
+      "bytes": 17056,
+      "sha256": "5bfdb74404c9d78f3f3cac7af7769502f5b31ffd1f356d09cd5a3eaff6514ca9"
+    },
+    "layer2/baseline_originals.py": {
+      "bytes": 6953,
+      "sha256": "befe5bcd88aade940919940c7a230afcce166c65b23de13e0a721c6b54f207d4"
+    },
+    "layer2/deposit_files.py": {
+      "bytes": 4960,
+      "sha256": "0206e898d0fdbbf2896e682a39325846590cb4f5be47507bfec0e3bf80c161f6"
+    },
+    "layer2/exomiser_tables.py": {
+      "bytes": 10598,
+      "sha256": "bac29247e849afdc7bd78878eb8f6ec4b4b9f167943d4a4c46e3e1ee7e3bc7a3"
+    },
+    "layer2/layer2_displays.py": {
+      "bytes": 22675,
+      "sha256": "890c03fab46b341e036cba24fc32dc9cecfb7c2d5c6da749fb450b02150bd488"
+    },
+    "layer2/removal_displays.py": {
+      "bytes": 14743,
+      "sha256": "0bf7e5dc2e5701b0b9804a49e7c138c805b61951be7006f7ca724db57a4b4173"
+    },
+    "layer2/run-layer2.sh": {
+      "bytes": 1797,
+      "sha256": "cf7414d06ddc895fee0d7f3f7f2eda11ede1ae5bc4cd5469930b5cda1a794119"
+    },
+    "layer2/tests/test_analysis_c.py": {
+      "bytes": 15120,
+      "sha256": "944bdd473573ca72734f82ca9e0b539b82c24f71af5dc693ea60dd3373ec98b4"
+    },
+    "layer2/tests/test_analysis_d.py": {
+      "bytes": 5873,
+      "sha256": "70d53df661dff7b46881c68dd7542027222343505c4733811249f22926ae1a0d"
+    },
+    "layer2/tests/test_analysis_e.py": {
+      "bytes": 5617,
+      "sha256": "d28bec3eef47e065237c1486ddb375440cef03aaa8e4fbcfd9f414a3087d0374"
+    }
+  },
+  "layer": "post-sealing-analyses",
+  "schema": 1,
+  "scope": "code that reads a temporal run's saved outputs and public original files; no data, no result, no image",
+  "tag": "layer2-analyses-20261123-r1"
+}

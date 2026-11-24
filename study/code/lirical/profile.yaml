@@ -1,0 +1,18 @@
+study:
+  as_of: "2026-10-23"
+data:
+  root: "../data"
+common: "../common/data/profile.yaml"
+resources: "resources.json"
+execution:
+  # Each concurrent patient needs its own Java heap plus overhead.
+  patient_workers: 6
+analysis:
+  # Native defaults, with four disease-scoring workers per patient.
+  transcripts: REFSEQ
+  parallelism: 4
+  java_memory_gb: 8
+  timeout_seconds: 3600
+  # Use LIRICAL's sanitizer for each historical ontology; retain its warnings with the result.
+  validation_policy: LENIENT
+  global: false

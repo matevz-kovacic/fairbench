@@ -1,0 +1,44 @@
+{
+ "what": "The manuscript and its supplement compiled from this tree by the steps of paper/README.md, with the engine that compiled the two PDFs in paper/, and compared with those PDFs. The steps ran on the authors' workstation; the README shows them for a Linux shell, where only the separator of the TeX input path differs.",
+ "status": "passed",
+ "checked_utc": "2026-11-24T14:50:49+00:00",
+ "study_manifest_sha256": "b0632042698986043212bdb352cd5cf62ef614295b2678da9b97b8d359ff0c95",
+ "commands_sha256": "0d034ed92cd6287e2bf61cb1cc212aea4bfbe0a9068f2c36bdb61a8c8d7b2bb4",
+ "class_file": {
+  "file": "sn-jnl.cls",
+  "sha256": "36d0c3273a59d48dc6a9c7b080dfa1ec50dc10229d8751568d1f2e490ffa5ecc",
+  "from": "the template package paper/README.md names; not part of this repository",
+  "other_files_of_the_template_used": "none"
+ },
+ "engine": "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)",
+ "rounds": 3,
+ "comparison": "pages by pdfinfo; text by pdftotext -layout, the whole document",
+ "documents": [
+  {
+   "document": "manuscript",
+   "handed_pdf": "paper/build/manuscript.pdf",
+   "handed_pdf_sha256": "42825e0e7e6e1139d15c2862c393b1c6d3185e73e950e0553a29ef6e4bb1e0d6",
+   "compiled": true,
+   "pages": 22,
+   "handed_pages": 22,
+   "producer": "MiKTeX pdfTeX-1.40.28",
+   "handed_producer": "MiKTeX pdfTeX-1.40.28",
+   "characters_of_text": 66708,
+   "text_identical": true,
+   "log_lines_asking_for_another_run_or_naming_an_undefined_reference": []
+  },
+  {
+   "document": "supplementary",
+   "handed_pdf": "paper/results-work/supplementary.pdf",
+   "handed_pdf_sha256": "5ac0d0381f01fe2089b2b8bd7554c2be311cabf2aac18efc611d04ad5df14984",
+   "compiled": true,
+   "pages": 23,
+   "handed_pages": 23,
+   "producer": "MiKTeX pdfTeX-1.40.28",
+   "handed_producer": "MiKTeX pdfTeX-1.40.28",
+   "characters_of_text": 74507,
+   "text_identical": true,
+   "log_lines_asking_for_another_run_or_naming_an_undefined_reference": []
+  }
+ ]
+}

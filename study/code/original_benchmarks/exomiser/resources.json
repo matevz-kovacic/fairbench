@@ -1,0 +1,393 @@
+{
+  "scope": "PhEval 2025 Exomiser phenotype-only reproduction and historical-coverage audit",
+  "paper": "https://doi.org/10.1186/s12859-025-06105-4",
+  "deposit": "https://zenodo.org/records/14679713",
+  "recipe": "https://github.com/monarch-initiative/pheval-paper/blob/main/src/tools/exomiser.mk",
+  "cohort": "phenopacket_store_0.1.11_phenotypes",
+  "corpus": {
+    "url": "https://zenodo.org/records/14679713/files/pheval-paper-corpora.tar.gz",
+    "bytes": 5672971,
+    "sha256": "b64ac03660ed28978911cf2dfcced665d7d91b7811b50b8034259a64fc81482a",
+    "md5": "0bebaaa74fa92d02110d1a71f53a0699"
+  },
+  "released_results": {
+    "url": "https://zenodo.org/records/14679713/files/pheval-paper-results.tar.gz",
+    "bytes": 5580067516,
+    "sha256": "aeefd88eb8d0001911e48fed80484d1d2ffa8a5d98a53d01c09d2a1627ac2207",
+    "md5": "ace8c0fc7b886f3f31bac6df462e89b7"
+  },
+  "software": {
+    "url": "https://github.com/exomiser/Exomiser/releases/download/14.0.2/exomiser-cli-14.0.2-distribution.zip",
+    "bytes": 75878152,
+    "sha256": "b5a6ab784bb0b7c1a814ff6fcddc9f649ed0f95d062172d310aec6ba0ae17d34",
+    "version": "14.0.2",
+    "jar": "exomiser-cli-14.0.2/exomiser-cli-14.0.2.jar"
+  },
+  "databases": [
+    {
+      "name": "2406_phenotype.zip",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2406_phenotype.zip",
+      "bytes": 6236618638,
+      "sha256": "ce471ab12a608732b36ee106b042e5cbb16452dcd334d745b65f1b0eed76d47b"
+    },
+    {
+      "name": "2406_hg19.zip",
+      "url": "https://g-879a9f.f5dc97.75bc.dn.glob.us/data/2406_hg19.zip",
+      "bytes": 19329398823,
+      "sha256": "aec3963feaff9fdf6f9d4ec6e7b006531193d6fc1305fbe5b9fbe5fba92d28cd"
+    }
+  ],
+  "published": {
+    "total": 4677,
+    "found": 4674,
+    "top_k": {
+      "1": 1828,
+      "3": 2295,
+      "5": 2422,
+      "10": 2646
+    },
+    "source": "https://static-content.springer.com/esm/art%3A10.1186%2Fs12859-025-06105-4/MediaObjects/12859_2025_6105_MOESM1_ESM.docx"
+  },
+  "evaluation": {
+    "plugin": "pheval-exomiser 0.2.7",
+    "evaluator": "PhEval 0.4.7",
+    "score": "combinedScore",
+    "decimals": 4,
+    "ties": "max",
+    "truth_match": "gene_identifier OR gene_symbol"
+  },
+  "dry_run_patients": [
+    "PMID_37919452_Family1patient1",
+    "PMID_37919452_Family1patient2"
+  ],
+  "historical": [
+    {
+      "release": "1711",
+      "component": "phenotype",
+      "available_by": "2017-12-12",
+      "url": "https://data.monarchinitiative.org/exomiser/data/1711_phenotype.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/releases/tag/9.0.0"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "1802",
+      "component": "phenotype",
+      "available_by": "2018-03-07",
+      "url": "https://data.monarchinitiative.org/exomiser/data/1802_phenotype.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/releases/tag/10.0.0"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "1807",
+      "component": "phenotype",
+      "available_by": "2018-09-21",
+      "url": "https://data.monarchinitiative.org/exomiser/data/1807_phenotype.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/issues/293",
+        "https://github.com/exomiser/Exomiser/releases/tag/11.0.0",
+        "https://raw.githubusercontent.com/exomiser/Exomiser/11.0.0/exomiser-cli/src/main/resources/application.properties"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "1811",
+      "component": "phenotype",
+      "available_by": "2018-12-12",
+      "url": "https://data.monarchinitiative.org/exomiser/data/1811_phenotype.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/issues/301"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "1902",
+      "component": "phenotype",
+      "available_by": "2019-03-13",
+      "url": "https://data.monarchinitiative.org/exomiser/data/1902_phenotype.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/issues/325#issuecomment-532210576",
+        "https://github.com/exomiser/Exomiser/releases/tag/12.0.0",
+        "https://raw.githubusercontent.com/exomiser/Exomiser/12.0.0/exomiser-cli/src/main/resources/application.properties"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "1909",
+      "component": "phenotype",
+      "available_by": "2022-06-16",
+      "url": "https://data.monarchinitiative.org/exomiser/data/1909_phenotype.zip",
+      "availability_evidence": [
+        "https://web.archive.org/web/20220616132628/https://data.monarchinitiative.org/exomiser/data/"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2003",
+      "component": "phenotype",
+      "available_by": "2020-04-09",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2003_phenotype.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/issues/376"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2007",
+      "component": "phenotype",
+      "available_by": "2021-03-30",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2007_phenotype.zip",
+      "availability_evidence": [
+        "https://github.com/lgmgeo/AnnotSV/issues/44"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2102",
+      "component": "phenotype",
+      "available_by": "2021-02-10",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2102_phenotype.zip",
+      "availability_evidence": [
+        "https://web.archive.org/web/20210210164537/https://data.monarchinitiative.org/exomiser/latest/"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2109",
+      "component": "phenotype",
+      "available_by": "2021-09-23",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2109_phenotype.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/releases/tag/13.0.0"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2202",
+      "component": "phenotype",
+      "available_by": "2022-03-03",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2202_phenotype.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/discussions/424"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2209",
+      "component": "phenotype",
+      "available_by": "2022-09-26",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2209_phenotype.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/discussions/452"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2302",
+      "component": "phenotype",
+      "available_by": "2023-03-21",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2302_phenotype.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/discussions/487"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2309",
+      "component": "phenotype",
+      "available_by": "2023-10-26",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2309_phenotype.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/discussions/527"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2402",
+      "component": "phenotype",
+      "available_by": "2024-02-29",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2402_phenotype.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/discussions/543"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2406",
+      "component": "phenotype",
+      "available_by": "2024-07-01",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2406_phenotype.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/discussions/562"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "1711",
+      "component": "hg19",
+      "available_by": "2017-12-12",
+      "url": "https://data.monarchinitiative.org/exomiser/data/1711_hg19.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/releases/tag/9.0.0"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "1802",
+      "component": "hg19",
+      "available_by": "2018-03-07",
+      "url": "https://data.monarchinitiative.org/exomiser/data/1802_hg19.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/releases/tag/10.0.0"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "1805",
+      "component": "hg19",
+      "available_by": "2018-09-21",
+      "url": "https://data.monarchinitiative.org/exomiser/data/1805_hg19.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/issues/293",
+        "https://github.com/exomiser/Exomiser/releases/tag/11.0.0",
+        "https://raw.githubusercontent.com/exomiser/Exomiser/11.0.0/exomiser-cli/src/main/resources/application.properties"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "1811",
+      "component": "hg19",
+      "available_by": "2018-12-12",
+      "url": "https://data.monarchinitiative.org/exomiser/data/1811_hg19.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/issues/301"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "1902",
+      "component": "hg19",
+      "available_by": "2019-03-13",
+      "url": "https://data.monarchinitiative.org/exomiser/data/1902_hg19.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/issues/325#issuecomment-532210576",
+        "https://github.com/exomiser/Exomiser/releases/tag/12.0.0",
+        "https://raw.githubusercontent.com/exomiser/Exomiser/12.0.0/exomiser-cli/src/main/resources/application.properties"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "1909",
+      "component": "hg19",
+      "available_by": "2022-06-16",
+      "url": "https://data.monarchinitiative.org/exomiser/data/1909_hg19.zip",
+      "availability_evidence": [
+        "https://web.archive.org/web/20220616132628/https://data.monarchinitiative.org/exomiser/data/"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2003",
+      "component": "hg19",
+      "available_by": "2022-06-16",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2003_hg19.zip",
+      "availability_evidence": [
+        "https://web.archive.org/web/20220616132628/https://data.monarchinitiative.org/exomiser/data/"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2007",
+      "component": "hg19",
+      "available_by": "2022-06-16",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2007_hg19.zip",
+      "availability_evidence": [
+        "https://web.archive.org/web/20220616132628/https://data.monarchinitiative.org/exomiser/data/"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2102",
+      "component": "hg19",
+      "available_by": "2021-02-10",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2102_hg19.zip",
+      "availability_evidence": [
+        "https://web.archive.org/web/20210210164537/https://data.monarchinitiative.org/exomiser/latest/"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2109",
+      "component": "hg19",
+      "available_by": "2021-09-23",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2109_hg19.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/releases/tag/13.0.0"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2202",
+      "component": "hg19",
+      "available_by": "2022-03-03",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2202_hg19.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/discussions/424"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2209",
+      "component": "hg19",
+      "available_by": "2022-09-26",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2209_hg19.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/discussions/452"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2302",
+      "component": "hg19",
+      "available_by": "2023-03-21",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2302_hg19.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/discussions/487"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2309",
+      "component": "hg19",
+      "available_by": "2023-10-26",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2309_hg19.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/discussions/527"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2402",
+      "component": "hg19",
+      "available_by": "2024-02-29",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2402_hg19.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/discussions/543"
+      ],
+      "bound_is_exact_release_date": false
+    },
+    {
+      "release": "2406",
+      "component": "hg19",
+      "available_by": "2024-07-01",
+      "url": "https://data.monarchinitiative.org/exomiser/data/2406_hg19.zip",
+      "availability_evidence": [
+        "https://github.com/exomiser/Exomiser/discussions/562"
+      ],
+      "bound_is_exact_release_date": false
+    }
+  ]
+}

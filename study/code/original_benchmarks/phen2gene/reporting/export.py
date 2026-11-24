@@ -1,0 +1,117 @@
+"""
+Unit: original_benchmarks.phen2gene.reporting.export
+Layer: Adapter
+Purpose: Publish editable tables, manuscript text and a standalone HTML report.
+Contract: Atomic writes; HTML and LaTeX escape source values; CSV keeps precision.
+"""
+
+import csv
+import html
+
+from common import files
+
+from . import manuscript
+
+
+def write(directory, tables, text):
+    # Phase 1: Export numerical tables and patient-level supporting data.
+    for name in ("primary", "comparisons", "cohort_flow", "patients", "replay", "snapshots"):
+        _csv(directory / (name + ".csv"), tables[name])
+
+    # Phase 2: Export editable prose and LaTeX tables for the manuscript.
+    sections = [("Scope", [text["scope"]]), *[(name.title(), text[name]) for name in ("results", "methods", "limitations", "captions")]]
+    content = "\n\n".join(title + "\n" + "\n\n".join(paragraphs) for title, paragraphs in sections)
+    _text(directory / "manuscript.txt", content + "\n")
+    _latex(directory / "tables.tex", tables, text)
+
+    # Phase 3: Render the same values in a readable, printable study report.
+    _html(directory.parent / "report.html", tables, text, sections)
+
+
+def _csv(path, rows):
+    with files.atomic_file(path) as temporary:
+        with temporary.open("w", encoding="utf-8", newline="") as stream:
+            if not rows:
+                stream.write("no_rows\n")
+
+                return
+
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+
+
+def _text(path, content):
+    with files.atomic_file(path) as temporary:
+        temporary.write_text(content, encoding="utf-8")
+
+
+def _display(rows):
+    return [{"Comparison": manuscript.LABELS[row["comparison"]], "Top k": row["top_k"],
+             "N": row["n"], "Publications": row["publication_clusters"],
+             "Reference n/N (%)": manuscript.accuracy(row, "reference"),
+             "Comparator n/N (%)": manuscript.accuracy(row, "comparator"),
+             "Difference (pp)": manuscript.number(row["difference_pp"], signed=True),
+             "95% CI (pp)": manuscript.interval(row)} for row in rows]
+
+
+def _html(path, tables, text, sections):
+    document = "<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Original Phen2Gene reconstruction</title>"
+    document += "<style>body{font:16px system-ui;line-height:1.5;max-width:1200px;margin:2em auto;padding:1em;color:#18232e}table{border-collapse:collapse;font-size:14px}th,td{padding:.5em;text-align:left;border-bottom:1px solid #ccd}th{background:#edf1f5}.scroll{overflow:auto}.scope{border:2px solid #846221;padding:1em}h2{margin-top:2em}@media print{body{font-size:11pt;margin:0;max-width:none}.scroll{overflow:visible}thead{display:table-header-group}tr{break-inside:avoid}}</style></head><body>"
+    document += "<h1>Original Phen2Gene benchmark reconstruction</h1><p class='scope'>" + html.escape(text["scope"]) + "</p>"
+    document += "<p>The report is generated before cleanup. Run completion is certified by <a href='complete.json'>complete.json</a>; a missing marker means the run did not finish.</p>"
+    document += "<p>Editable <a href='publication/manuscript.txt'>manuscript text and captions</a>, <a href='publication/tables.tex'>LaTeX tables</a>, <a href='publication/manifest.json'>artifact manifest</a>.</p>"
+    document += "<h2>Paired Top 1/3/10 results</h2>" + _table(_display(tables["primary"]))
+    document += "<p>" + html.escape(text["captions"][0]) + "</p>"
+
+    for name, title in (("cohort_flow", "Cohort accounting"), ("snapshots", "Historical states used")):
+        document += "<h2>" + title + "</h2>" + _table(tables[name])
+
+    for title, paragraphs in sections[1:]:
+        document += "<h2>" + html.escape(title) + "</h2>" + "".join("<p>" + html.escape(value) + "</p>" for value in paragraphs)
+
+    document += "<h2>Supplementary data</h2><ul>"
+
+    for name in ("primary", "comparisons", "cohort_flow", "patients", "replay", "snapshots"):
+        document += "<li><a href='publication/" + name + ".csv'>" + name + ".csv</a></li>"
+
+    document += "</ul><p><a href='publication/publication-evidence.zip'>Publication metadata evidence</a>; <a href='measurements.jsonl'>complete paired measurements</a>; <a href='plan.json'>frozen eligibility plan</a>; <a href='implementation.zip'>implementation</a>.</p></body></html>"
+    _text(path, document)
+
+
+def _table(rows):
+    if not rows:
+        return "<p>No rows.</p>"
+
+    headers = "".join("<th>" + html.escape(key) + "</th>" for key in rows[0])
+    body = "".join("<tr>" + "".join("<td>" + html.escape(str(value) if value is not None else "NA") + "</td>"
+                                  for value in row.values()) + "</tr>" for row in rows)
+
+    return "<div class='scroll'><table><thead><tr>" + headers + "</tr></thead><tbody>" + body + "</tbody></table></div>"
+
+
+def _latex(path, tables, text):
+    parts = ["% Generated by the coordinator; include with \\input{publication/tables.tex}.",
+             "% Scope: " + text["scope"]]
+
+    for name in manuscript.LABELS:
+        rows = _display([row for row in tables["primary"] if row["comparison"] == name])
+        columns = ("Top k", "N", "Reference n/N (%)", "Comparator n/N (%)", "Difference (pp)", "95% CI (pp)")
+        parts.extend([r"\begin{table}[htbp]", r"\centering\small",
+                      r"\caption{" + _escape(manuscript.LABELS[name] + ". " + text["captions"][0] + " " + text["scope"]) + "}",
+                      r"\begin{tabular}{rrp{2.4cm}p{2.4cm}rp{3.1cm}}", r"\hline",
+                      " & ".join(_escape(key) for key in columns) + r" \\", r"\hline"])
+
+        for row in rows:
+            parts.append(" & ".join(_escape(str(row[key])) for key in columns) + r" \\")
+
+        parts.extend([r"\hline", r"\end{tabular}", r"\end{table}", ""])
+
+    _text(path, "\n".join(parts))
+
+
+def _escape(value):
+    mapping = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",
+               "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
+
+    return "".join(mapping.get(character, character) for character in value)

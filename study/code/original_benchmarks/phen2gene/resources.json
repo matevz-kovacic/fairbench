@@ -1,0 +1,282 @@
+{
+  "engine": {
+    "artifacts": {
+      "BioPerl.tar.gz": {
+        "bytes": 7527658,
+        "sha256": "c490a3be7715ea6e4305efd9710e5edab82dabc55fd786b6505b550a30d71738",
+        "url": "https://cpan.metacpan.org/authors/id/C/CJ/CJFIELDS/BioPerl-1.7.8.tar.gz"
+      },
+      "Graph-0.9704.tar.gz": {
+        "bytes": 146930,
+        "sha256": "325e8eb07be2d09a909e450c13d3a42dcb2a2e96cc3ac780fe4572a0d80b2a25",
+        "url": "https://cpan.metacpan.org/authors/id/J/JH/JHI/Graph-0.9704.tar.gz"
+      },
+      "JSON.tar.gz": {
+        "bytes": 92419,
+        "sha256": "713bdbe724dbb915ed50265ffe47e079a511980cb2427aa19076788bb64c3182",
+        "url": "https://cpan.metacpan.org/authors/id/I/IS/ISHIGAKI/JSON-4.11.tar.gz"
+      },
+      "Pod-Escapes.tar.gz": {
+        "bytes": 11652,
+        "sha256": "dbf7c827984951fb248907f940fd8f19f2696bc5545c0a15287e0fbe56a52308",
+        "url": "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Pod-Escapes-1.07.tar.gz"
+      },
+      "Pod-Simple.tar.gz": {
+        "bytes": 306398,
+        "sha256": "3297cf3c078de9d8297942423ec6ab59e85e30dfb38b782242699e386727c63a",
+        "url": "https://cpan.metacpan.org/authors/id/K/KH/KHW/Pod-Simple-3.48.tar.gz"
+      },
+      "Pod-Usage.tar.gz": {
+        "bytes": 42464,
+        "sha256": "100c27908757c56ebfeca8b7bf15a9867e449df663ff013de3855d183dfbea30",
+        "url": "https://cpan.metacpan.org/authors/id/M/MA/MAREKR/Pod-Usage-2.05.tar.gz"
+      },
+      "generator.zip": {
+        "bytes": 42690752,
+        "sha256": "d4a6105f01748d0cd6d4958da05a9aa64bed49a2f6e7315db714b76cff859f2d",
+        "url": "https://codeload.github.com/WGLab/phenolyzer/zip/4be8d9b69f19874c405571777e49815a655586a7"
+      },
+      "podlators.tar.gz": {
+        "bytes": 160845,
+        "sha256": "709a7dc4a2259683eb2f89e085ec70cf743710d950510e489ec6ddca3eb80c68",
+        "url": "https://cpan.metacpan.org/authors/id/R/RR/RRA/podlators-v6.1.1.tar.gz"
+      },
+      "scorer.zip": {
+        "bytes": 100096,
+        "sha256": "fb8e5f9750b2548892a067317104f5072aab13e2b8f99b9c90e1954f1f7e0c53",
+        "url": "https://codeload.github.com/WGLab/Phen2Gene/zip/10755379a0824300a8bdceda7489cf8dc922645b"
+      }
+    },
+    "benchmark_commit": "47ab30af0751ff4d2060e9bf241c0a758cd0d7a3",
+    "generator_commit": "4be8d9b69f19874c405571777e49815a655586a7",
+    "generator_repository": "https://github.com/WGLab/phenolyzer",
+    "release": "1.1.0",
+    "repository": "https://github.com/WGLab/Phen2Gene",
+    "scoring_commit": "10755379a0824300a8bdceda7489cf8dc922645b"
+  },
+  "history": {
+    "date_policy": "Verify each consumed component; a bundle commit date alone does not certify complete historical coverage.",
+    "hpo_commit": "183af7cd7c015c81e36b8a949ec212daa55dad5e",
+    "hpo_repository": "https://github.com/drseb/HPO-archive",
+    "phenolyzer_bundles": [
+      {
+        "bytes": 20569776,
+        "commit": "a399e37d4028421baa43c675969f697162d0def5",
+        "commit_date": "2015-11-19",
+        "sha256": "054d5ce963ac62f7e4b0f56603c37b064ee86914cf373ac32ec060ad38e5bdf2",
+        "url": "https://codeload.github.com/WGLab/phenolyzer/zip/a399e37d4028421baa43c675969f697162d0def5"
+      },
+      {
+        "bytes": 21507359,
+        "commit": "0435f4ae4ca40714ccd6472ab76ac55dec27fb8c",
+        "commit_date": "2017-05-26",
+        "sha256": "59eafb84ba17b69cf7318da6dc72675bf559a8cfb4f27043d2971f0f5bb21a50",
+        "url": "https://codeload.github.com/WGLab/phenolyzer/zip/0435f4ae4ca40714ccd6472ab76ac55dec27fb8c"
+      }
+    ],
+    "profiles": [
+      {
+        "bytes": 883563,
+        "date": "2015-02-26",
+        "date_basis": "Dated archive folder; same-day use excluded",
+        "kind": "profiles",
+        "path": "hpo.annotations.monthly/2015-02-26_12-23-53/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+        "sha256": "709210d80ce670270fa4c58ede8fe2fcf1627f63be8430757fc04e0141b280c6",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-02-26_12-23-53/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz"
+      },
+      {
+        "bytes": 894418,
+        "date": "2015-05-01",
+        "date_basis": "Dated archive folder; same-day use excluded",
+        "kind": "profiles",
+        "path": "hpo.annotations.monthly/2015-05-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+        "sha256": "c010635b847582bb4a843bd999f53ffd2ff2c8e7bf86db43f0f2700f19144955",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-05-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz"
+      },
+      {
+        "bytes": 894833,
+        "date": "2015-06-01",
+        "date_basis": "Dated archive folder; same-day use excluded",
+        "kind": "profiles",
+        "path": "hpo.annotations.monthly/2015-06-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+        "sha256": "8112b71b0f21c57f3a992e71342012d9928056a58aed0e9d6c993f6250ed62fc",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-06-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz"
+      },
+      {
+        "bytes": 905146,
+        "date": "2015-07-21",
+        "date_basis": "Dated archive folder; same-day use excluded",
+        "kind": "profiles",
+        "path": "hpo.annotations.monthly/2015-07-21_12-54-39/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+        "sha256": "b5e456d61c3e07e440d96f310880f98243cce160f3118b4a0753ff649de5dd9b",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-07-21_12-54-39/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz"
+      },
+      {
+        "bytes": 916486,
+        "date": "2015-09-01",
+        "date_basis": "Dated archive folder; same-day use excluded",
+        "kind": "profiles",
+        "path": "hpo.annotations.monthly/2015-09-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+        "sha256": "42cd67c18f93096cecd2691b4e7ef3e5c0b3d9890d3e39aed5317eee2120a4ba",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-09-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz"
+      },
+      {
+        "bytes": 925218,
+        "date": "2015-10-09",
+        "date_basis": "Dated archive folder; same-day use excluded",
+        "kind": "profiles",
+        "path": "hpo.annotations.monthly/2015-10-09_15-53-58/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+        "sha256": "a71052508d3d938d7757772c6417bca2ec47d2dda4d53e51341a222f4b6d760f",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-10-09_15-53-58/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz"
+      },
+      {
+        "bytes": 924948,
+        "date": "2015-11-01",
+        "date_basis": "Dated archive folder; same-day use excluded",
+        "kind": "profiles",
+        "path": "hpo.annotations.monthly/2015-11-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+        "sha256": "80ddae13a7e05cab7e226cfaa15cc12c46ab904c75954b59f89122978b4e7c0e",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/2015-11-01_00-00-05/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz"
+      },
+      {
+        "bytes": 17917626,
+        "date": "2015-12-02",
+        "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+        "kind": "profiles",
+        "member": "archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt",
+        "path": "hpo.annotations.monthly/101/archive.zip",
+        "sha256": "a4c3fc16d342fe9d5410b074612665064c084cfd82fe92c7a4dd67006b70acaf",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/101/archive.zip"
+      },
+      {
+        "bytes": 17920498,
+        "date": "2015-12-15",
+        "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+        "kind": "profiles",
+        "member": "archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt",
+        "path": "hpo.annotations.monthly/102/archive.zip",
+        "sha256": "3a65a31c0163585ef1d027ab21fa8e36fd9bd99d57f0a8bd075add921efaaf88",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/102/archive.zip"
+      },
+      {
+        "bytes": 929862,
+        "date": "2015-12-31",
+        "date_basis": "Latest dated SQL filename in this build; conservative month end",
+        "kind": "profiles",
+        "path": "hpo.annotations.monthly/100/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz",
+        "sha256": "feb43671a0d4fdf9dfaa33c28ca660827da9c5d0624628c5c5d0634c02a7fc4e",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/100/archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt.gz"
+      },
+      {
+        "bytes": 17971951,
+        "date": "2016-01-13",
+        "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+        "kind": "profiles",
+        "member": "archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt",
+        "path": "hpo.annotations.monthly/103/archive.zip",
+        "sha256": "013a2b394f6f10de388447b4819dcdb4ebe38c5b35073ba579b42a35ecec862b",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/103/archive.zip"
+      },
+      {
+        "bytes": 29905979,
+        "date": "2016-01-25",
+        "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+        "kind": "profiles",
+        "member": "archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt",
+        "path": "hpo.annotations.monthly/110/archive.zip",
+        "sha256": "fab70e1fb9cabf3c02581aba599cb8f0a8dba78cce8e64ad7e572b498376dba0",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/110/archive.zip"
+      },
+      {
+        "bytes": 21335332,
+        "date": "2017-01-23",
+        "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+        "kind": "profiles",
+        "member": "archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt",
+        "path": "hpo.annotations.monthly/115/archive.zip",
+        "sha256": "31a0d3c0c5f8cb823c48b7008422557c8b7da2c23409a2a082361aec7694f47e",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/115/archive.zip"
+      },
+      {
+        "bytes": 21382011,
+        "date": "2017-02-15",
+        "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+        "kind": "profiles",
+        "member": "archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt",
+        "path": "hpo.annotations.monthly/116/archive.zip",
+        "sha256": "1f630f81b8000191e025e8aa04e354501d3dbe77bb37bf1652a48de3ce1072d7",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/116/archive.zip"
+      },
+      {
+        "bytes": 21602580,
+        "date": "2017-02-24",
+        "date_basis": "Archived ZIP member timestamp; same-day use excluded",
+        "kind": "profiles",
+        "member": "archive/annotation/ALL_SOURCES_ALL_FREQUENCIES_diseases_to_genes_to_phenotypes.txt",
+        "path": "hpo.annotations.monthly/117/archive.zip",
+        "sha256": "9433891a8277dc06846c40fee8d5909daf32a7f4184d5a94c21116cb5007aa1a",
+        "url": "https://raw.githubusercontent.com/drseb/HPO-archive/183af7cd7c015c81e36b8a949ec212daa55dad5e/hpo.annotations.monthly/117/archive.zip"
+      }
+    ]
+  },
+  "patients": {
+    "bytes": 110091,
+    "expected_input_files": 281,
+    "groups": [
+      "AJHG",
+      "CSH",
+      "TAF1",
+      "DGD",
+      "ColumbiaU"
+    ],
+    "sha256": "7083d4405f6ee1684ba94dfa637d510d93abe28342e2d33d552d5a536ba5822a",
+    "truth_member": "testing_data/probe_info",
+    "url": "https://github.com/WGLab/Phen2Gene/releases/download/1.1.0/testing_data.zip"
+  },
+  "protocol": {
+    "absent_historical_causal_gene": "retain_as_failed_retrieval",
+    "additional_paper_top_k": [
+      50,
+      100,
+      250
+    ],
+    "candidate_policy": "preserve_original_backgrounds_and_author_aggregation",
+    "comparison": "same_patients_same_software_reference_vs_prepublication_knowledge",
+    "dating_method": "shared_patients_publications_and_publication_resolver",
+    "historical_derived_scores_and_weights": "regenerate_from_historical_inputs",
+    "incomplete_historical_states": "exclude_with_reason",
+    "partial_annotation_removal": false,
+    "partial_publication_dates": "require_same_snapshot_throughout_date_bounds",
+    "primary_top_k": [
+      1,
+      3,
+      10
+    ],
+    "publication_cutoff": "strictly_before_earliest_source_publication_bound_with_documented_earlier_case_corrections",
+    "strata": [
+      "new_disease_gene",
+      "new_association_in_known_gene",
+      "established_association",
+      "unresolved"
+    ],
+    "unresolved_publication_dates": "exclude_with_reason"
+  },
+  "reference": {
+    "background_genes_per_set": 999,
+    "candidate_sets": 10,
+    "candidate_sets_member_prefix": "testing_data/random_gene_sets/unirandomselect_",
+    "candidate_sets_source": "patients",
+    "knowledge": {
+      "bytes": 597808012,
+      "sha256": "d4b9dafca83aafac17e49b6ed7fa949572dc11fa565ec082a38b0b2819aabee0",
+      "url": "https://github.com/WGLab/Phen2Gene/releases/download/1.1.0/H2GKBs.zip"
+    },
+    "outputs": {
+      "bytes": 56221956,
+      "sha256": "adb2082199bf924e0ec28016b0391ddcaf12ec2e73653a0063177c1eaa57fb8b",
+      "url": "https://github.com/WGLab/Phen2Gene/releases/download/1.1.0/p2goutput.zip"
+    }
+  },
+  "schema": 1,
+  "study": "original_phen2gene_benchmark"
+}

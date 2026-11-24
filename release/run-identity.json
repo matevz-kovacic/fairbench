@@ -1,0 +1,550 @@
+{
+ "source": {
+  "frozen_manifest_sha256": "e9a55f2e08846fe9fb6d3c4d3653184c021f6fd2849de0ab17dffb633ad26ceb",
+  "source_archive_sha256": "b7ee01d7089f86ea238eb43618d72842cbf6bb83bbbf4c2cd6158ff0049f6525",
+  "label_in_image_tags": "code-only-20261116-r13",
+  "public_manifest_sha256": "b0632042698986043212bdb352cd5cf62ef614295b2678da9b97b8d359ff0c95",
+  "relation": "release/source-equivalence.json"
+ },
+ "freeze_before_scoring": {
+  "identity": {
+   "source_manifest_sha256": "e9a55f2e08846fe9fb6d3c4d3653184c021f6fd2849de0ab17dffb633ad26ceb",
+   "plan_sha256": "d995d4a1643cb9c872389f8347756170b74dec23a1203281b67afc6f9013564c"
+  },
+  "frozen_utc": "2026-11-19T14:39:16.197484+00:00",
+  "status": "frozen_before_native_rerun",
+  "prior_exploratory_results_exist": true,
+  "independent_confirmatory_sample": false
+ },
+ "launch": {
+  "bootstrap-run.sh": {
+   "file": "operations/bootstrap-run.sh",
+   "sha256": "4b27e42040848e7d27a544de988903c2c0472cf44e876f1c4bfc1365819da72c"
+  },
+  "run_queue_v3.py": {
+   "file": "operations/run_queue_v3.py",
+   "sha256": "3a1269d1651b53961ed960469e7716d6b2dfbfea1fc7b26a61f10a3eb341b6b9"
+  },
+  "plan-as-launched.json": {
+   "file": "operations/plan-as-launched.json",
+   "sha256": "410d7cd7d666774f6af52055c0af7f8e8a440b1035110c94ec1869f24d83de96"
+  }
+ },
+ "main_experiment": {
+  "status": "complete",
+  "started_utc": "2026-11-19T14:39:16.674623+00:00",
+  "completed_utc": "2026-11-23T06:19:59.018156+00:00",
+  "budget": {
+   "cpus": 44,
+   "memory_gib": 432
+  },
+  "jobs": 24,
+  "jobs_with_exit_code_0": 24,
+  "job_table": [
+   {
+    "job": "dates",
+    "command": "bash -c for delay in 0 60 120 300 600 900 1800 1800 3600 3600; do sleep \"$delay\"; if bash code/release_tools/review.sh dates; then exit 0; fi; done; exit 1",
+    "depends_on": [],
+    "cpus": 2,
+    "memory_gib": 16,
+    "status": "complete",
+    "started_utc": "2026-11-19T14:39:16.674802+00:00",
+    "ended_utc": "2026-11-19T16:25:58.057935+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "common",
+    "command": "bash code/release_tools/review.sh download",
+    "depends_on": [],
+    "cpus": 24,
+    "memory_gib": 96,
+    "status": "complete",
+    "started_utc": "2026-11-19T14:39:16.681099+00:00",
+    "ended_utc": "2026-11-19T16:06:55.113115+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "reassessment-exomiser",
+    "command": "bash code/release_tools/review.sh run reassessment-exomiser, under the plan's download retry",
+    "depends_on": [],
+    "cpus": 4,
+    "memory_gib": 64,
+    "status": "complete",
+    "started_utc": "2026-11-19T14:39:16.700020+00:00",
+    "ended_utc": "2026-11-22T18:51:26.282512+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "reassessment-lirical",
+    "command": "bash code/release_tools/review.sh run reassessment-lirical",
+    "depends_on": [],
+    "cpus": 2,
+    "memory_gib": 32,
+    "status": "complete",
+    "started_utc": "2026-11-19T14:39:16.705789+00:00",
+    "ended_utc": "2026-11-19T14:52:33.327394+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "reassessment-phen2disease",
+    "command": "bash code/release_tools/review.sh run reassessment-phen2disease",
+    "depends_on": [],
+    "cpus": 2,
+    "memory_gib": 32,
+    "status": "complete",
+    "started_utc": "2026-11-19T14:39:16.711595+00:00",
+    "ended_utc": "2026-11-19T14:45:47.579128+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "reassessment-phen2gene",
+    "command": "bash code/release_tools/review.sh run reassessment-phen2gene",
+    "depends_on": [],
+    "cpus": 2,
+    "memory_gib": 16,
+    "status": "complete",
+    "started_utc": "2026-11-19T14:39:16.716876+00:00",
+    "ended_utc": "2026-11-19T17:58:25.527702+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "acquire-proof",
+    "command": "docker compose -f compose.yaml run --rm --no-deps proof-acquire",
+    "depends_on": [],
+    "cpus": 2,
+    "memory_gib": 16,
+    "status": "complete",
+    "started_utc": "2026-11-19T14:39:16.721899+00:00",
+    "ended_utc": "2026-11-19T14:39:31.761746+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "exomiser",
+    "command": "bash code/release_tools/review.sh run exomiser, under the plan's download retry",
+    "depends_on": [
+     "common"
+    ],
+    "cpus": 14,
+    "memory_gib": 128,
+    "status": "complete",
+    "started_utc": "2026-11-19T16:06:55.124897+00:00",
+    "ended_utc": "2026-11-22T09:16:40.187191+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "lirical",
+    "command": "bash code/release_tools/review.sh run lirical, under the plan's download retry",
+    "depends_on": [
+     "common"
+    ],
+    "cpus": 12,
+    "memory_gib": 96,
+    "status": "complete",
+    "started_utc": "2026-11-19T16:06:55.130754+00:00",
+    "ended_utc": "2026-11-20T13:51:45.791439+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "phrank",
+    "command": "bash code/release_tools/review.sh run phrank",
+    "depends_on": [
+     "common"
+    ],
+    "cpus": 2,
+    "memory_gib": 16,
+    "status": "complete",
+    "started_utc": "2026-11-19T16:06:55.151956+00:00",
+    "ended_utc": "2026-11-20T17:29:38.575757+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "phen2disease",
+    "command": "bash code/release_tools/review.sh run phen2disease",
+    "depends_on": [
+     "common"
+    ],
+    "cpus": 4,
+    "memory_gib": 32,
+    "status": "complete",
+    "started_utc": "2026-11-19T16:06:55.156957+00:00",
+    "ended_utc": "2026-11-23T06:09:13.602124+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "components-exomiser",
+    "command": "bash code/release_tools/review.sh components exomiser",
+    "depends_on": [
+     "exomiser"
+    ],
+    "cpus": 4,
+    "memory_gib": 48,
+    "status": "complete",
+    "started_utc": "2026-11-22T09:16:40.193847+00:00",
+    "ended_utc": "2026-11-22T09:58:14.233613+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "trace-exomiser",
+    "command": "bash code/release_tools/review.sh trace exomiser",
+    "depends_on": [
+     "exomiser"
+    ],
+    "cpus": 4,
+    "memory_gib": 48,
+    "status": "complete",
+    "started_utc": "2026-11-22T09:16:40.199635+00:00",
+    "ended_utc": "2026-11-22T10:15:00.439122+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "components-lirical",
+    "command": "bash code/release_tools/review.sh components lirical",
+    "depends_on": [
+     "lirical"
+    ],
+    "cpus": 4,
+    "memory_gib": 48,
+    "status": "complete",
+    "started_utc": "2026-11-20T13:51:45.802871+00:00",
+    "ended_utc": "2026-11-20T13:54:46.221180+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "trace-lirical",
+    "command": "bash code/release_tools/review.sh trace lirical",
+    "depends_on": [
+     "lirical"
+    ],
+    "cpus": 4,
+    "memory_gib": 48,
+    "status": "complete",
+    "started_utc": "2026-11-20T13:51:45.808902+00:00",
+    "ended_utc": "2026-11-20T14:13:19.613789+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "profiles",
+    "command": "bash code/release_tools/review.sh proof-profiles",
+    "depends_on": [
+     "exomiser",
+     "lirical",
+     "phrank",
+     "phen2disease",
+     "acquire-proof"
+    ],
+    "cpus": 2,
+    "memory_gib": 32,
+    "status": "complete",
+    "started_utc": "2026-11-23T06:09:13.602544+00:00",
+    "ended_utc": "2026-11-23T06:09:43.640276+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "proof-verification",
+    "command": "bash code/release_tools/review.sh verify-proofs",
+    "depends_on": [
+     "profiles",
+     "components-exomiser",
+     "components-lirical",
+     "trace-exomiser",
+     "trace-lirical"
+    ],
+    "cpus": 2,
+    "memory_gib": 16,
+    "status": "complete",
+    "started_utc": "2026-11-23T06:09:43.647015+00:00",
+    "ended_utc": "2026-11-23T06:11:13.740625+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "main-analysis",
+    "command": "bash code/release_tools/review.sh analyze-main",
+    "depends_on": [
+     "exomiser",
+     "lirical",
+     "phrank",
+     "phen2disease",
+     "dates"
+    ],
+    "cpus": 2,
+    "memory_gib": 16,
+    "status": "complete",
+    "started_utc": "2026-11-23T06:09:13.608913+00:00",
+    "ended_utc": "2026-11-23T06:10:58.710967+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "supplement-analysis",
+    "command": "bash code/release_tools/review.sh analyze-supplement",
+    "depends_on": [
+     "main-analysis"
+    ],
+    "cpus": 2,
+    "memory_gib": 32,
+    "status": "complete",
+    "started_utc": "2026-11-23T06:10:58.711413+00:00",
+    "ended_utc": "2026-11-23T06:12:28.819837+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "established-analysis",
+    "command": "bash code/release_tools/review.sh analyze-established",
+    "depends_on": [
+     "main-analysis"
+    ],
+    "cpus": 2,
+    "memory_gib": 32,
+    "status": "complete",
+    "started_utc": "2026-11-23T06:10:58.718101+00:00",
+    "ended_utc": "2026-11-23T06:11:58.800844+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "reassessment-analysis",
+    "command": "bash code/release_tools/review.sh analyze-reassessments",
+    "depends_on": [
+     "reassessment-exomiser",
+     "reassessment-lirical",
+     "reassessment-phen2disease",
+     "reassessment-phen2gene"
+    ],
+    "cpus": 2,
+    "memory_gib": 16,
+    "status": "complete",
+    "started_utc": "2026-11-22T18:51:26.288734+00:00",
+    "ended_utc": "2026-11-22T18:51:41.301482+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "review-analysis",
+    "command": "bash code/release_tools/review.sh analyze-review",
+    "depends_on": [
+     "proof-verification",
+     "main-analysis"
+    ],
+    "cpus": 2,
+    "memory_gib": 32,
+    "status": "complete",
+    "started_utc": "2026-11-23T06:11:13.753266+00:00",
+    "ended_utc": "2026-11-23T06:12:28.819895+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "displays",
+    "command": "bash code/release_tools/review.sh render-paper",
+    "depends_on": [
+     "main-analysis",
+     "supplement-analysis",
+     "established-analysis",
+     "reassessment-analysis",
+     "review-analysis"
+    ],
+    "cpus": 2,
+    "memory_gib": 16,
+    "status": "complete",
+    "started_utc": "2026-11-23T06:12:28.820227+00:00",
+    "ended_utc": "2026-11-23T06:12:43.826862+00:00",
+    "exit_code": 0
+   },
+   {
+    "job": "final-verification",
+    "command": "bash code/release_tools/review.sh verify",
+    "depends_on": [
+     "displays",
+     "proof-verification"
+    ],
+    "cpus": 4,
+    "memory_gib": 32,
+    "status": "complete",
+    "started_utc": "2026-11-23T06:12:43.827346+00:00",
+    "ended_utc": "2026-11-23T06:19:59.018111+00:00",
+    "exit_code": 0
+   }
+  ],
+  "attempts_of_the_three_jobs_under_download_retry": {
+   "exomiser": [
+    {
+     "attempt": 1,
+     "attempts_allowed": 9,
+     "ended_utc": "2026-11-22T09:16:36+00:00",
+     "exit_code": 0,
+     "job": "exomiser",
+     "outcome": "complete",
+     "started_utc": "2026-11-19T16:06:55+00:00"
+    }
+   ],
+   "lirical": [
+    {
+     "attempt": 1,
+     "attempts_allowed": 9,
+     "ended_utc": "2026-11-20T13:51:40+00:00",
+     "exit_code": 0,
+     "job": "lirical",
+     "outcome": "complete",
+     "started_utc": "2026-11-19T16:06:55+00:00"
+    }
+   ],
+   "reassessment-exomiser": [
+    {
+     "attempt": 1,
+     "attempts_allowed": 9,
+     "ended_utc": "2026-11-22T18:51:18+00:00",
+     "exit_code": 0,
+     "job": "reassessment-exomiser",
+     "outcome": "complete",
+     "started_utc": "2026-11-19T14:39:16+00:00"
+    }
+   ]
+  }
+ },
+ "images_recorded_before_scoring": {
+  "analysis": {
+   "tag": "fairbench-release-analysis:code-only-20261116-r13",
+   "id": "sha256:6b68dc145af2644999827c02de32d9d6b604b005f982d4fe4d6ae580d7933380",
+   "bytes": 119807070
+  },
+  "components-exomiser": {
+   "tag": "fairbench-release-components-exomiser:code-only-20261116-r13",
+   "id": "sha256:a6950db0150d6ec2c7fe32c63fd793ff03ae297d96296a728aa8ce4d2192c348",
+   "bytes": 397883731
+  },
+  "components-lirical": {
+   "tag": "fairbench-release-components-lirical:code-only-20261116-r13",
+   "id": "sha256:388e643392e2a5957e620db6e759f2fa8feb2bbe98bde69acef293c860b4fde8",
+   "bytes": 397787609
+  },
+  "date-evidence": {
+   "tag": "fairbench-release-prepare:code-only-20261116-r13",
+   "id": "sha256:0dbbefcc8b9345f97472461d10691c4e12297ef1cfc13dcdc1e3914e1f550a1d",
+   "bytes": 179108010
+  },
+  "exomiser": {
+   "tag": "fairbench-release-exomiser:code-only-20261116-r13",
+   "id": "sha256:f2d280297ceb7773c92fc84e596577bd28681aab92e66e92c3287d136108b9e0",
+   "bytes": 336106843
+  },
+  "lirical": {
+   "tag": "fairbench-release-lirical:code-only-20261116-r13",
+   "id": "sha256:7d4b9401ef583e7e035ace63252cd8262b1985b2f8684c99ecc491afb869a708",
+   "bytes": 336010729
+  },
+  "phen2disease": {
+   "tag": "fairbench-release-phen2disease:code-only-20261116-r13",
+   "id": "sha256:a0af6919c952e27179608e3e0fda867c2092544b891d1327bae28a86e6996895",
+   "bytes": 179154267
+  },
+  "phrank": {
+   "tag": "fairbench-release-phrank:code-only-20261116-r13",
+   "id": "sha256:dde31a47ab964faa3073dfa96210da1093241f5790ccc76e5cb6e0f63cb2f11c",
+   "bytes": 179150986
+  },
+  "prepare": {
+   "tag": "fairbench-release-prepare:code-only-20261116-r13",
+   "id": "sha256:0dbbefcc8b9345f97472461d10691c4e12297ef1cfc13dcdc1e3914e1f550a1d",
+   "bytes": 179108010
+  },
+  "proof-acquire": {
+   "tag": "fairbench-release-prepare:code-only-20261116-r13",
+   "id": "sha256:0dbbefcc8b9345f97472461d10691c4e12297ef1cfc13dcdc1e3914e1f550a1d",
+   "bytes": 179108010
+  },
+  "reassessment-exomiser": {
+   "tag": "fairbench-release-reassessment-exomiser:code-only-20261116-r13",
+   "id": "sha256:88a9997325395dd75fdd7c07094adcc41cf0ed6f711163cdeb4ed0587186bfcc",
+   "bytes": 214620414
+  },
+  "reassessment-lirical": {
+   "tag": "fairbench-release-reassessment-lirical:code-only-20261116-r13",
+   "id": "sha256:107be9f118fddb620f9106131b55ed028c56cd66266d41db30b489d183842869",
+   "bytes": 223242992
+  },
+  "reassessment-phen2disease": {
+   "tag": "fairbench-release-reassessment-phen2disease:code-only-20261116-r13",
+   "id": "sha256:e7c5cf90de8211d8648ff3165313d30195deae0dc98d86f7c9e4f470b4b4f090",
+   "bytes": 74033889
+  },
+  "reassessment-phen2gene": {
+   "tag": "fairbench-release-reassessment-phen2gene:code-only-20261116-r13",
+   "id": "sha256:a2c2feaa66be3b49d6ac3a32496c6f75b2a3d50487b04b41e3a46504acf2ff5f",
+   "bytes": 87757439
+  },
+  "reviewer": {
+   "tag": "fairbench-release-reviewer:code-only-20261116-r13",
+   "id": "sha256:f1e15e5212cf2ef3438534f6416d2c97c749f381eaf5bad3a9e85af71c61e88d",
+   "bytes": 45510541
+  },
+  "source-proof": {
+   "tag": "fairbench-release-source-proof:code-only-20261116-r13",
+   "id": "sha256:5c871d5b92f787e07738b9b7891a5f523a8a5dc6159098917ad76bd8a51c9f42",
+   "bytes": 88152849
+  },
+  "source-trace-exomiser": {
+   "tag": "fairbench-release-exomiser:code-only-20261116-r13",
+   "id": "sha256:f2d280297ceb7773c92fc84e596577bd28681aab92e66e92c3287d136108b9e0",
+   "bytes": 336106843
+  },
+  "source-trace-lirical": {
+   "tag": "fairbench-release-lirical:code-only-20261116-r13",
+   "id": "sha256:7d4b9401ef583e7e035ace63252cd8262b1985b2f8684c99ecc491afb869a708",
+   "bytes": 336010729
+  }
+ },
+ "removal_experiment": {
+  "layer": {
+   "tag": "phrank-removal-20261119-r1",
+   "sealed_manifest_sha256": "f21451c1f94c218f0c6271ee0bd47db351fa1fd39b534d36c8eacd2d0c79bfe1",
+   "manifest_sha256_here": "15271ba7bdf6535a623e2e28397179369b36f9806168a68838b91d97a98db4f5",
+   "files": 10
+  },
+  "frozen_utc": "2026-11-23T07:48:10.188813+00:00",
+  "completed_utc": "2026-11-23T08:23:04.806212+00:00",
+  "status": "sealed_execution_complete",
+  "mode": "sealed",
+  "verification": "verified",
+  "freeze_sha256": "4ed38be6c32bfe95e4b918233156ebade28ef4faa1864cd4ddfc4fd2708e773e"
+ },
+ "runtimes_recorded_by_the_run": {
+  "lirical": {
+   "java": "openjdk version \"21.0.13.0.3\" 2026-10-24"
+  },
+  "phrank": {
+   "python": "3.15.1 (main, Nov 16 2026, 14:26:19) [GCC 13.3.0]"
+  }
+ },
+ "follow_up_analyses": {
+  "layer": {
+   "tag": "layer2-analyses-20261123-r1",
+   "manifest_sha256": "2854e4d455dc1fdfa9d1f8fd878032cb59b2c224fcdb307a6e7a68e2e2f81363",
+   "files": 13
+  },
+  "acceptance": "passed",
+  "accepted_utc": "2026-11-23T18:27:19.106679+00:00",
+  "unit_tests": {
+   "components-exomiser": {
+    "summary": "Ran 42 tests in 0.114s",
+    "outcome": "OK (skipped=1)"
+   },
+   "components-lirical": {
+    "summary": "Ran 42 tests in 0.119s",
+    "outcome": "OK (skipped=1)"
+   }
+  },
+  "tables_regenerated_identically": {
+   "analysis_c.py": {
+    "status": "passed",
+    "recalculated_files": 11,
+    "code_sha256": "8741d7b669781c14e8e385c714367dc88be32bf46a5d2c55f7b77dfe3b9db362"
+   },
+   "analysis_e.py": {
+    "status": "passed",
+    "recalculated_files": 4,
+    "code_sha256": "5bfdb74404c9d78f3f3cac7af7769502f5b31ffd1f356d09cd5a3eaff6514ca9"
+   },
+   "analysis_d.py": {
+    "status": "passed",
+    "recalculated_files": 2,
+    "code_sha256": "e1b3eef0e636e7cd761daa2059d7a9655773d7edbcdbb7f5e3f88bf13583e8ce"
+   }
+  }
+ }
+}

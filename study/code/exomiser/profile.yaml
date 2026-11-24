@@ -1,0 +1,10 @@
+# Unit: exomiser.profile
+# Purpose: Fix the study date and locate the shared project data directory.
+# Contract: Preserve the study date when reproducing the study. Resolve data.root
+#          relative to this profile; each system owns a subdirectory below it.
+study:
+  as_of: "2026-10-23"
+data:
+  root: "../data"
+  local_manifest: "../configs/manifest.yaml"
+common: "../common/data/profile.yaml"

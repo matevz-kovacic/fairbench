@@ -1,0 +1,29 @@
+[
+  {
+    "approval": "User explicitly selected the verified 2017 conference report in this session.",
+    "date": "2017-06",
+    "external_publication": {
+      "authors": "Gustavsson E, Follett J, Ramirez CM, Trinh J, Fox J, Aasly J, Pourcher E, Hentati F, Farrer M",
+      "date_basis": "Public disclosure at the June 4-8, 2017 congress. June-level precision is retained because the exact initial abstract release day has not been verified; this is not a verified online publication day.",
+      "locator": "LBA 02; PDF pages 4-5",
+      "sha256": "54a83be301b71611d963349424f665173d1ae9bd10685a7d25a3d4f3b0f4541d",
+      "title": "RAB32 as a cause of familial Parkinson\u2019s disease",
+      "type": "conference_abstract",
+      "url": "https://www.mdscongress.org/Congress-2017-Files/PDF/LBASGGPT.pdf"
+    },
+    "pmid": "",
+    "reason": "User approved replacing the signed 2019 secondary citation with the verified original 2017 conference report. RAB32 p.S71R segregated with autosomal dominant Parkinson disease in three unrelated families with incomplete penetrance, and the authors explicitly proposed causality.",
+    "reviewer": "Matev\u017e Kova\u010di\u010d",
+    "subject": [
+      "gene",
+      "HGNC:9772"
+    ],
+    "supersedes": {
+      "date": "2019-01-14",
+      "pmid": "30640902",
+      "signed_export_sha256": "387a690ec6dc82c2e26b94735828cf7f878568ae573ec1a41f69a0e7d138d6bf"
+    },
+    "symbol": "RAB32",
+    "verdict": "corrected"
+  }
+]

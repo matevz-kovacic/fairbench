@@ -1,0 +1,93 @@
+{
+  "AJHG/PMID28686854_p1": {
+    "evidence": [
+      {
+        "locator": "Family 2 explicitly described as previously reported",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5501868/"
+      },
+      {
+        "locator": "Earlier Turkish family report; individual-level correspondence remains unresolved",
+        "url": "https://doi.org/10.2485/jhtb.18.131"
+      }
+    ],
+    "input_sha256": "6ea12e2b795115bf37570db56af9980b9c20c92ee03a851196fe490c61db310e",
+    "reason": "The 2017 REST paper reuses a previously reported family. The released anonymous patient inputs have not been unambiguously matched to the earlier clinical individuals, so all three REST inputs are excluded until resolved.",
+    "status": "unresolved_prior_case_identity"
+  },
+  "AJHG/PMID28686854_p2": {
+    "evidence": [
+      {
+        "locator": "Family 2 explicitly described as previously reported",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5501868/"
+      },
+      {
+        "locator": "Earlier Turkish family report; individual-level correspondence remains unresolved",
+        "url": "https://doi.org/10.2485/jhtb.18.131"
+      }
+    ],
+    "input_sha256": "140f705985a95d9ebb8a07e9bac997d41ef78c9aa4f9244817df1578831a5ff3",
+    "reason": "The 2017 REST paper reuses a previously reported family. The released anonymous patient inputs have not been unambiguously matched to the earlier clinical individuals, so all three REST inputs are excluded until resolved.",
+    "status": "unresolved_prior_case_identity"
+  },
+  "AJHG/PMID28686854_p3": {
+    "evidence": [
+      {
+        "locator": "Family 2 explicitly described as previously reported",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5501868/"
+      },
+      {
+        "locator": "Earlier Turkish family report; individual-level correspondence remains unresolved",
+        "url": "https://doi.org/10.2485/jhtb.18.131"
+      }
+    ],
+    "input_sha256": "73b01aea702d6c5354d208d85e450042ef2c656e4e51dcaa81961914950633f2",
+    "reason": "The 2017 REST paper reuses a previously reported family. The released anonymous patient inputs have not been unambiguously matched to the earlier clinical individuals, so all three REST inputs are excluded until resolved.",
+    "status": "unresolved_prior_case_identity"
+  },
+  "TAF1/case1": {
+    "evidence": [
+      {
+        "doi": "10.1101/014050",
+        "locator": "Version 1 publication date; two affected Utah brothers and TAF1 c.4010T>C / p.Ile1337Thr",
+        "url": "https://www.biorxiv.org/content/early/2015/01/21/014050"
+      },
+      {
+        "locator": "Tables 1 and 2, family 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4678794/"
+      },
+      {
+        "locator": "Phenotype column D / proband 1A",
+        "sha256": "0f06a4f183a13573295896ed092a804c273524f171a6eb61ec4ca207a95936cf",
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0002929715004504-mmc2.xlsx"
+      }
+    ],
+    "input_sha256": "d5d94393fcce491d14bc811ef4732d631766f474887297a85803e58d6ed9b013",
+    "lower": "2015-01-21",
+    "reason": "Earlier public preprint describes the same Utah family and TAF1 Ile1337Thr variant; original input matches the corresponding clinical phenotype column. This establishes an earlier report, not an exhaustive absence of still earlier reports.",
+    "status": "earlier_case_report",
+    "upper": "2015-01-21"
+  },
+  "TAF1/case2": {
+    "evidence": [
+      {
+        "doi": "10.1101/014050",
+        "locator": "Version 1 publication date; two affected Utah brothers and TAF1 c.4010T>C / p.Ile1337Thr",
+        "url": "https://www.biorxiv.org/content/early/2015/01/21/014050"
+      },
+      {
+        "locator": "Tables 1 and 2, family 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4678794/"
+      },
+      {
+        "locator": "Phenotype column E / proband 1B",
+        "sha256": "0f06a4f183a13573295896ed092a804c273524f171a6eb61ec4ca207a95936cf",
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0002929715004504-mmc2.xlsx"
+      }
+    ],
+    "input_sha256": "76cff3a17914823d85a35b8b5c0d381d0a0c6b2e381d5b51454c3e4c38014592",
+    "lower": "2015-01-21",
+    "reason": "Earlier public preprint describes the same Utah family and TAF1 Ile1337Thr variant; original input matches the corresponding clinical phenotype column. This establishes an earlier report, not an exhaustive absence of still earlier reports.",
+    "status": "earlier_case_report",
+    "upper": "2015-01-21"
+  }
+}
