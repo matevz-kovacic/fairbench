@@ -12,7 +12,7 @@ license:
   - MIT
   - CC-BY-4.0
 version: "1.0.0"
-# [TO BE ASSIGNED: date-released]
+date-released: "2026-11-28"
 repository-code: "https://github.com/matevz-kovacic/fairbench"
 identifiers:
   - type: doi
@@ -26,4 +26,4 @@ preferred-citation:
   title: "Standard benchmarking inflates gene-prioritization accuracy estimates"
   year: 2026
   journal: "bioRxiv"
-  # [TO BE ASSIGNED: doi: the bioRxiv DOI of the paper]
+  doi: "10.64898/2026.11.24.768897"

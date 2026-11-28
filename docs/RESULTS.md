@@ -42,5 +42,5 @@ SHA-256. `docs/EXCLUSIONS.md` lists everything else that is left out.
 ## Checking a file
 
 ```sh
-sha256sum main/phrank/records.csv      # compare with release/deposit-manifest.json
+sha256sum main-experiment/main/phrank/records.csv      # compare with release/deposit-manifest.json
 ```

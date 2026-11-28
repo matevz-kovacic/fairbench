@@ -1,4 +1,4 @@
-# Fairbench: code and records for "Standard benchmarking inflates gene-prioritization accuracy estimates" ([TO BE ASSIGNED: link to the paper])
+# Fairbench: code and records for "Standard benchmarking inflates gene-prioritization accuracy estimates" ([paper](https://www.biorxiv.org/content/10.64898/2026.11.24.768897v1))
 
 Fairbench is a protocol for benchmarking rare-disease gene-prioritization
 systems. A system is tested on a published patient using only the knowledge
@@ -8,7 +8,7 @@ and the records of the run the paper reports. It is not related to the
 machine-learning fairness library that is also called FairBench.
 
 - **Paper.** Kovačič M. *Standard benchmarking inflates gene-prioritization accuracy estimates.*
-  [TO BE ASSIGNED: bioRxiv DOI]
+  bioRxiv (2026). https://doi.org/10.64898/2026.11.24.768897
 - **Results.** Case-level results, figure source data and verification
   records: https://doi.org/10.5281/zenodo.24503734
 - **Citing.** Please cite the paper. `CITATION.cff` carries the reference.
@@ -87,11 +87,6 @@ Code is released under the MIT licence (`LICENSE`). Data and records, which
 are the files under `release/` and `study/code/common/data/authored/` and the
 result files of the deposit, are released under CC BY 4.0 (`LICENSE-DATA`).
 Third-party inputs keep their own licences and are not redistributed here.
-
-The typeface files in `study/paper/results-work/fonts/` are not ours. They
-are distributed under the SIL Open Font License 1.1, whose text lies beside
-them (`OFL.txt`, which begins "Copyright 2017 The Barlow Project Authors
-(https://github.com/jpt/barlow)").
 
 The text of the paper (`study/paper/build/manuscript.tex` and
 `study/paper/results-work/supplementary.tex`) and the compiled documents and
